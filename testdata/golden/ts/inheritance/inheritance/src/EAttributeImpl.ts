@@ -60,7 +60,7 @@ export class EAttributeImpl extends ecore.EObjectImpl implements EAttribute {
             newHolder != this.eInternalContainer() ||
             (newHolder != null && this.eContainerFeatureID() != InheritanceConstants.EATTRIBUTE__HOLDER)
         ) {
-            if (newHolder != null && ecore.EcoreUtils.isAncestor(this, newHolder)) {
+            if (ecore.EcoreUtils.isAncestor(this, newHolder)) {
                 throw new Error("Recursive containment not allowed")
             }
             let notifications: ecore.ENotificationChain | null = null

@@ -137,7 +137,7 @@ export class ProductImpl extends core.EObjectImpl implements Product {
             newShop != this.eInternalContainer() ||
             (newShop != null && this.eContainerFeatureID() != ShopConstants.PRODUCT__SHOP)
         ) {
-            if (newShop != null && core.EcoreUtils.isAncestor(this, newShop)) {
+            if (core.EcoreUtils.isAncestor(this, newShop)) {
                 throw new Error("Recursive containment not allowed")
             }
             let notifications: core.ENotificationChain | null = null

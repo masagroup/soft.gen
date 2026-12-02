@@ -35,7 +35,7 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
             newParent != this.eInternalContainer() ||
             (newParent != null && this.eContainerFeatureID() != ReferencesConstants.CHILD__PARENT)
         ) {
-            if (newParent != null && ecore.EcoreUtils.isAncestor(this, newParent)) {
+            if (ecore.EcoreUtils.isAncestor(this, newParent)) {
                 throw new Error("Recursive containment not allowed")
             }
             let notifications: ecore.ENotificationChain | null = null
