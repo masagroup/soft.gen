@@ -53,7 +53,7 @@ return this.{{ .Var }}{{ .Assert }}
 if (this.{{ .Var }} == null) {
     this.{{ .Var }} = {{ .Constructor }}
 }
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .ListAssert }}
 {{- end }}
 
 {{/* A plain field. */}}

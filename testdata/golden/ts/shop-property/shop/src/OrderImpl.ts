@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { Customer, Order, Product, ShopConstants, getShopPackage } from "./internal.js"
 
 export class OrderImpl extends ecore.EObjectImpl implements Order {
-    protected _date: Date
+    protected _date: Date | null
     protected _products: ecore.EList<Product> | null
 
     constructor() {
@@ -109,11 +109,11 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
 
     // get the value of date
     getDate(): Date {
-        return this._date
+        return this._date!
     }
 
     // set the value of date
-    setDate(newDate: Date): void {
+    setDate(newDate: Date | null): void {
         const oldDate = this._date
         this._date = newDate
         if (this.eNotificationRequired()) {

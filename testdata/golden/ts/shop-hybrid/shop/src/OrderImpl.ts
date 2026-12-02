@@ -111,7 +111,7 @@ export class OrderImpl extends ecore.HybridEObjectImpl implements Order {
     }
 
     // set the value of date
-    setDate(newDate: Date): void {
+    setDate(newDate: Date | null): void {
         this.eSetFromID(ShopConstants.ORDER__DATE, newDate)
     }
 

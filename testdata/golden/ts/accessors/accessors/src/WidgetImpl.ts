@@ -177,7 +177,7 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
         if (this._mixed == null) {
             this._mixed = null
         }
-        return this._mixed
+        return this._mixed!
     }
 
     // set the value of mixed

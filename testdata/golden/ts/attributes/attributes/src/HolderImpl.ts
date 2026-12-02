@@ -16,7 +16,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _anything: any
     protected _count: number
     protected _countESet: boolean = false
-    protected _data: Uint8Array
+    protected _data: Uint8Array | null
     protected _func: number
     protected _isEnabled: boolean
     protected _kind: any
@@ -31,7 +31,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _temperature: number
     protected _type: string
     protected _values!: ecore.EList<number> | null
-    protected _when: Date
+    protected _when: Date | null
 
     constructor() {
         super()
@@ -114,11 +114,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // get the value of data
     getData(): Uint8Array {
-        return this._data
+        return this._data!
     }
 
     // set the value of data
-    setData(newData: Uint8Array): void {
+    setData(newData: Uint8Array | null): void {
         const oldData = this._data
         this._data = newData
         if (this.eNotificationRequired()) {
@@ -225,7 +225,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
         if (this._mixed == null) {
             this._mixed = null
         }
-        return this._mixed
+        return this._mixed!
     }
 
     // set the value of mixed
@@ -381,11 +381,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // get the value of when
     getWhen(): Date {
-        return this._when
+        return this._when!
     }
 
     // set the value of when
-    setWhen(newWhen: Date): void {
+    setWhen(newWhen: Date | null): void {
         const oldWhen = this._when
         this._when = newWhen
         if (this.eNotificationRequired()) {

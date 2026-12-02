@@ -435,8 +435,8 @@ Annotation keys of the GenTS annotation on the elements of the model:
 The generated code compiles with `strictNullChecks`. A single reference with
 a lower bound of 1 keeps its type `T` in the interface, but its field is
 `T | null` (null until set, as in EMF): its getter reads it with `!`, and its
-setter and basic setter take `T | null` (the reflective unset sets null). A
-list or a map built on first read is `EList<T> | null` until then. The tests
+setter and basic setter take `T | null` (the reflective unset sets null); so does a single attribute of an object data type whose default is null (`Date`, not `any`). A
+list or a map built on first read is `EList<T> | null` until then (a feature map, never built, is read with `!`). The tests
 give null to a mock or an operation where the type does not allow it with
 `null!`.
 

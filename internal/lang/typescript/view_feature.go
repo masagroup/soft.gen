@@ -392,13 +392,27 @@ func (v *featureView) Type() string { return v.s.valueType(v.f) }
 
 // isNullField reports whether the field of the feature holds null although
 // its type is not nullable: a single reference with a lower bound, null until
-// set as in EMF, or a list or a map built on first read.
+// set as in EMF, a single attribute whose default is null (an object data
+// type, but any), or a list or a map built on first read.
 func (v *featureView) isNullField() bool {
-	if v.s.g.isNullable(v.f) {
+	g := v.s.g
+	if g.isNullable(v.f) {
 		return false
 	}
-	info := v.s.g.m.Feature(v.f)
+	info := g.m.Feature(v.f)
+	if info.Attribute != nil && !info.IsList && !info.IsMap {
+		return v.Default() == "null" && v.Type() != "any"
+	}
 	return info.IsList || info.IsMap || info.Reference != nil
+}
+
+// ListAssert is the non-null assertion of the list getter of a feature map,
+// whose constructor is null (v1): "!", else "".
+func (v *featureView) ListAssert() string {
+	if v.Constructor() == "null" {
+		return "!"
+	}
+	return ""
 }
 
 // FieldType is the type of the field of the feature: its type, or null.
