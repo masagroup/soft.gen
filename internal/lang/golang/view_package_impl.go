@@ -444,15 +444,17 @@ func (g *gen) elementGetter(el ecore.ENamedElement) string {
 }
 
 // classifierGetter is the getter of a classifier seen from the package of a
-// classifier: p.Get<X>() when both packages have the same name (v1 compares
-// the names, kept), else <package>.GetPackage().Get<X>(); nil without a
-// classifier (v1 getPackageGetter(EClassifier, EClassifier)).
+// classifier: p.Get<X>() when both are of the same package, else
+// <package>.GetPackage().Get<X>(); nil without a classifier (v1
+// getPackageGetter(EClassifier, EClassifier), which compared the package
+// names: a classifier of another package of the same name got p.Get<X>(),
+// which does not exist).
 func (g *gen) classifierGetter(c ecore.EClassifier, from ecore.EClassifier, scope *fileScope) string {
 	if c == nil {
 		return "nil"
 	}
 	instance := "p"
-	if c.GetEPackage().GetName() != from.GetEPackage().GetName() {
+	if !g.m.SamePackage(c.GetEPackage(), from.GetEPackage()) {
 		instance = scope.qualify(g.packageInstance(c.GetEPackage()))
 	}
 	return instance + "." + g.reflectiveGetterName(c) + "()"
@@ -751,7 +753,7 @@ func (g *gen) contentAccessor(owner string, f ecore.EStructuralFeature) string {
 // annotations of the package p: GetFactory() of the package of c. A class of
 // p itself is refused: p is not ready while it initializes.
 func (g *gen) contentFactory(c ecore.EClass, p ecore.EPackage, scope *fileScope) (string, error) {
-	if c.GetEPackage().GetNsURI() == p.GetNsURI() {
+	if g.m.SamePackage(c.GetEPackage(), p) {
 		return "", fmt.Errorf("the class %s is of the package %s itself", c.GetName(), p.GetName())
 	}
 	return scope.qualify(g.qualifiedImplementationIdentifier(c.GetEPackage(), "GetFactory()")), nil
@@ -814,7 +816,7 @@ func (g *gen) contentValueFromString(dt ecore.EDataType, s, goType string, p eco
 		return "", fmt.Errorf("the value %q of %s has no Go literal", s, dt.GetName())
 	}
 	instance := "p"
-	if dt.GetEPackage().GetNsURI() != p.GetNsURI() {
+	if !g.m.SamePackage(dt.GetEPackage(), p) {
 		instance = scope.qualify(g.packageInstance(dt.GetEPackage()))
 	}
 	value := instance + ".GetEFactoryInstance().CreateFromString(" + instance + "." + g.reflectiveGetterName(dt) + "(), " + strconv.Quote(s) + ")"
