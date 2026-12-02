@@ -39,6 +39,9 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
             newOwner != this.eInternalContainer() ||
             (newOwner != null && this.eContainerFeatureID() != NamingValues.PART__OWNER)
         ) {
+            if (newOwner != null && ecore.EcoreUtils.isAncestor(this, newOwner)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)

@@ -38,6 +38,9 @@ export class EOperationImpl extends ecore.EObjectImpl implements EOperation {
             newHolder != this.eInternalContainer() ||
             (newHolder != null && this.eContainerFeatureID() != InheritanceConstants.EOPERATION__HOLDER)
         ) {
+            if (newHolder != null && ecore.EcoreUtils.isAncestor(this, newHolder)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)

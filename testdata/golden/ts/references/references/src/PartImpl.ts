@@ -124,6 +124,9 @@ export class PartImpl extends ecore.EObjectImpl implements Part {
             newWhole != this.eInternalContainer() ||
             (newWhole != null && this.eContainerFeatureID() != ReferencesConstants.PART__WHOLE)
         ) {
+            if (newWhole != null && ecore.EcoreUtils.isAncestor(this, newWhole)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)

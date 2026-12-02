@@ -40,6 +40,9 @@ export class OrderImpl extends core.EObjectImpl implements Order {
             newCustomer != this.eInternalContainer() ||
             (newCustomer != null && this.eContainerFeatureID() != ShopConstants.ORDER__CUSTOMER)
         ) {
+            if (newCustomer != null && core.EcoreUtils.isAncestor(this, newCustomer)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: core.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
