@@ -67,6 +67,7 @@ describe("EnumsFactoryImpl", () => {
         expect(factory.convertToString(eDataType, Color.GREEN)).toStrictEqual("Green")
         expect(factory.convertToString(eDataType, Color.NONE)).toStrictEqual("None")
         expect(factory.convertToString(eDataType, Color.RED)).toStrictEqual("Red")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createEmptyFromString", () => {
         const factory = EnumsFactoryImpl.getInstance()
@@ -97,6 +98,7 @@ describe("EnumsFactoryImpl", () => {
         when(mockDataType.getClassifierID()).thenReturn(EnumsConstants.LEVEL)
         expect(factory.convertToString(eDataType, Level.HIGH)).toStrictEqual("High")
         expect(factory.convertToString(eDataType, Level.LOW)).toStrictEqual("Low")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createLightFromString", () => {
         const factory = EnumsFactoryImpl.getInstance()
@@ -114,6 +116,7 @@ describe("EnumsFactoryImpl", () => {
         when(mockDataType.getClassifierID()).thenReturn(EnumsConstants.LIGHT)
         expect(factory.convertToString(eDataType, Light.OFF)).toStrictEqual("Off")
         expect(factory.convertToString(eDataType, Light.RED)).toStrictEqual("Red")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createSingleFromString", () => {
         const factory = EnumsFactoryImpl.getInstance()
@@ -129,6 +132,7 @@ describe("EnumsFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(EnumsConstants.SINGLE)
         expect(factory.convertToString(eDataType, Single.ONLY)).toStrictEqual("Only")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createStatusFromString", () => {
         const factory = EnumsFactoryImpl.getInstance()
@@ -146,5 +150,6 @@ describe("EnumsFactoryImpl", () => {
         when(mockDataType.getClassifierID()).thenReturn(EnumsConstants.STATUS)
         expect(factory.convertToString(eDataType, Status.ACTIVE)).toStrictEqual("Active")
         expect(factory.convertToString(eDataType, Status.INACTIVE)).toStrictEqual("Inactive")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
 })

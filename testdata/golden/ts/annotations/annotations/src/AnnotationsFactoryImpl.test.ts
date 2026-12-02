@@ -63,5 +63,6 @@ describe("AnnotationsFactoryImpl", () => {
         when(mockDataType.getClassifierID()).thenReturn(AnnotationsConstants.FORMAT)
         expect(factory.convertToString(eDataType, Format.HTML)).toStrictEqual("Html")
         expect(factory.convertToString(eDataType, Format.TEXT)).toStrictEqual("Text")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
 })

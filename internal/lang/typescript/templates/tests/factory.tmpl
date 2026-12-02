@@ -86,26 +86,68 @@ test("create{{ .DataType }}FromString", () => {
 expect(factory.createFromString(eDataType, "test")).toStrictEqual("test")
 {{- end }}
 
-{{ define "tests/factory.createfrom.number" -}}
-expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
-{{- end }}
-
-{{ define "tests/factory.createfrom.byte" -}}
-expect(factory.createFromString(eDataType, "")).toStrictEqual(0)
-expect(factory.createFromString(eDataType, "a")).toStrictEqual(97)
-{{- end }}
-
-{{ define "tests/factory.createfrom.Uint8Array" -}}
-expect(factory.createFromString(eDataType, "ab")).toStrictEqual(Uint8Array.from([97, 98]))
+{{/* An invalid literal throws. */}}
+{{ define "tests/factory.createfrom.invalid" -}}
+expect(() => factory.createFromString(eDataType, "x")).toThrow("the value 'x' is not a valid literal of '{{ .DataType }}'")
 {{- end }}
 
 {{ define "tests/factory.createfrom.boolean" -}}
-expect(factory.createFromString(eDataType, "true")).toBeTruthy()
-expect(factory.createFromString(eDataType, "false")).toBeFalsy()
+expect(factory.createFromString(eDataType, "true")).toStrictEqual(true)
+expect(factory.createFromString(eDataType, "FALSE")).toStrictEqual(false)
+{{ include "tests/factory.createfrom.invalid" . }}
 {{- end }}
 
-{{ define "tests/factory.createfrom.Date" -}}
+{{ define "tests/factory.createfrom.integer" -}}
+expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+expect(factory.createFromString(eDataType, "-3")).toStrictEqual(-3)
+expect(() => factory.createFromString(eDataType, "3.5")).toThrow(Error)
+{{ include "tests/factory.createfrom.invalid" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.short" -}}
+expect(factory.createFromString(eDataType, "-32768")).toStrictEqual(-32768)
+expect(() => factory.createFromString(eDataType, "32768")).toThrow(Error)
+{{ include "tests/factory.createfrom.invalid" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.float" -}}
+expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+expect(() => factory.createFromString(eDataType, "1e39")).toThrow(Error)
+{{ include "tests/factory.createfrom.invalid" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.double" -}}
+expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
+{{ include "tests/factory.createfrom.invalid" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.byte" -}}
+expect(factory.createFromString(eDataType, "97")).toStrictEqual(97)
+expect(factory.createFromString(eDataType, "-1")).toStrictEqual(255)
+expect(() => factory.createFromString(eDataType, "256")).toThrow(Error)
+{{ include "tests/factory.createfrom.invalid" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.char" -}}
+expect(factory.createFromString(eDataType, "97")).toStrictEqual(97)
+expect(factory.createFromString(eDataType, "a")).toStrictEqual(97)
+expect(() => factory.createFromString(eDataType, "256")).toThrow(Error)
+expect(() => factory.createFromString(eDataType, "")).toThrow("the value '' is not a valid literal of '{{ .DataType }}'")
+{{- end }}
+
+{{ define "tests/factory.createfrom.bytes" -}}
+expect(factory.createFromString(eDataType, "0aFf")).toStrictEqual(Uint8Array.from([10, 255]))
+expect(factory.createFromString(eDataType, "abc")).toStrictEqual(Uint8Array.from([171, 12]))
+{{ include "tests/factory.createfrom.invalid" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.date" -}}
 expect(factory.createFromString(eDataType, "2020-05-12T17:33:10.770Z")).toEqual(new Date(Date.UTC(2020, 4, 12, 17, 33, 10, 770)))
+expect(factory.createFromString(eDataType, "2020-05-12T19:33:10.770+0200")).toEqual(new Date(Date.UTC(2020, 4, 12, 17, 33, 10, 770)))
+expect(factory.createFromString(eDataType, "2020-05-12")).toEqual(new Date(Date.UTC(2020, 4, 12)))
+expect(factory.createFromString(eDataType, "")).toBeNull()
+{{ include "tests/factory.createfrom.invalid" . }}
 {{- end }}
 
 {{ define "tests/factory.createfrom.unknown" -}}
@@ -127,31 +169,58 @@ test("convert{{ .DataType }}ToString", () => {
 
 {{ define "tests/factory.convertto.enum" -}}
 {{ lines .ConvertLines }}
+expect(factory.convertToString(eDataType, null)).toStrictEqual("")
+{{- end }}
+
+{{/* null is the empty string. */}}
+{{ define "tests/factory.convertto.null" -}}
+expect(factory.convertToString(eDataType, null)).toStrictEqual("")
 {{- end }}
 
 {{ define "tests/factory.convertto.string" -}}
 expect(factory.convertToString(eDataType, "test")).toStrictEqual("test")
+{{ include "tests/factory.convertto.null" . }}
 {{- end }}
 
 {{ define "tests/factory.convertto.boolean" -}}
 expect(factory.convertToString(eDataType, true)).toStrictEqual("true")
 expect(factory.convertToString(eDataType, false)).toStrictEqual("false")
+{{ include "tests/factory.convertto.null" . }}
 {{- end }}
 
-{{ define "tests/factory.convertto.number" -}}
+{{ define "tests/factory.convertto.integer" -}}
 expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+{{ include "tests/factory.convertto.null" . }}
 {{- end }}
+
+{{ define "tests/factory.convertto.short" }}{{ include "tests/factory.convertto.integer" . }}{{ end }}
+
+{{ define "tests/factory.convertto.float" -}}
+expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
+{{ include "tests/factory.convertto.null" . }}
+{{- end }}
+
+{{ define "tests/factory.convertto.double" }}{{ include "tests/factory.convertto.float" . }}{{ end }}
 
 {{ define "tests/factory.convertto.byte" -}}
-expect(factory.convertToString(eDataType, 97)).toStrictEqual("a")
+expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
+expect(factory.convertToString(eDataType, 255)).toStrictEqual("-1")
+{{ include "tests/factory.convertto.null" . }}
 {{- end }}
 
-{{ define "tests/factory.convertto.Uint8Array" -}}
-expect(factory.convertToString(eDataType, Uint8Array.from([97, 98]))).toStrictEqual("ab")
+{{ define "tests/factory.convertto.char" -}}
+expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
+{{ include "tests/factory.convertto.null" . }}
 {{- end }}
 
-{{ define "tests/factory.convertto.Date" -}}
+{{ define "tests/factory.convertto.bytes" -}}
+expect(factory.convertToString(eDataType, Uint8Array.from([10, 255]))).toStrictEqual("0AFF")
+{{ include "tests/factory.convertto.null" . }}
+{{- end }}
+
+{{ define "tests/factory.convertto.date" -}}
 expect(factory.convertToString(eDataType, new Date(Date.UTC(2020, 4, 12, 17, 33, 10, 770)))).toStrictEqual("2020-05-12T17:33:10.770Z")
+{{ include "tests/factory.convertto.null" . }}
 {{- end }}
 
 {{ define "tests/factory.convertto.unknown" -}}

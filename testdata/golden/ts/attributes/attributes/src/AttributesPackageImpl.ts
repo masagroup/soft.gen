@@ -20,6 +20,7 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
     private _byteTypeType!: ecore.EDataType
     private _bytesTypeType!: ecore.EDataType
     private _celsiusType!: ecore.EDataType
+    private _charTypeType!: ecore.EDataType
     private _classTypeType!: ecore.EDataType
     private _dateTypeType!: ecore.EDataType
     private _doubleTypeType!: ecore.EDataType
@@ -126,6 +127,9 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
     getCelsius(): ecore.EDataType {
         return this._celsiusType
     }
+    getCharType(): ecore.EDataType {
+        return this._charTypeType
+    }
     getClassType(): ecore.EDataType {
         return this._classTypeType
     }
@@ -200,6 +204,7 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
         this._byteTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.BYTE_TYPE)
         this._bytesTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.BYTES_TYPE)
         this._celsiusType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.CELSIUS)
+        this._charTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.CHAR_TYPE)
         this._classTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.CLASS_TYPE)
         this._dateTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.DATE_TYPE)
         this._doubleTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(
@@ -525,6 +530,7 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
         this.initEDataType(this.getByteType(), "ByteType", "number", "0", true)
         this.initEDataType(this.getBytesType(), "BytesType", "Uint8Array", "", true)
         this.initEDataType(this.getCelsius(), "Celsius", "number", "-273.15", true)
+        this.initEDataType(this.getCharType(), "CharType", "number", " ", true)
         this.initEDataType(this.getClassType(), "ClassType", "any", "", true)
         this.initEDataType(this.getDateType(), "DateType", "Date", "", true)
         this.initEDataType(this.getDoubleType(), "DoubleType", "number", "0", true)

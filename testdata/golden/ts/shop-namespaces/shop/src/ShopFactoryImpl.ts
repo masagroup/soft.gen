@@ -106,6 +106,6 @@ export class ShopFactoryImpl extends core.EFactoryExt implements ShopFactory {
     }
 
     convertCategoryToString(eDataType: core.EDataType, instanceValue: any): string {
-        return categoryToString(instanceValue as Category)
+        return instanceValue == null ? "" : categoryToString(instanceValue as Category)
     }
 }

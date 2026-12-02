@@ -1,6 +1,11 @@
 package typescript
 
 import (
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/masagroup/soft.gen/v2/internal/engine/goldentest"
@@ -53,7 +58,42 @@ const (
 	v1ImplementationModule = "v1 writes the implementations of another module by their name, without importing them"
 	v1PackageGetterName    = "v1 calls get<packageName>() instead of the getter named after the package interface, and writes a container type without its interfaceName rule"
 	v1Unparsable           = "v1 writes a string default value unquoted and an empty test value: the file does not parse"
+	v1DataConversions      = "v1 converts a byte as a character, bytes as UTF-8 text, an invalid literal as NaN or false, and null as a crash; v2 follows the EMF and soft.go formats (DataTypeConversions)"
 )
+
+// dataConversion matches the conversion of a data type in a factory and in
+// its test.
+var dataConversion = regexp.MustCompile(`convert\w+ToString\(`)
+
+// withV1DataConversions adds to the V1Differences of the fixtures their
+// factories converting a data type and their tests (v1DataConversions).
+func withV1DataConversions(fixtures ...fixture) []fixture {
+	for i, f := range fixtures {
+		dir := filepath.Join(suite.GoldenDir, f.Name)
+		_ = filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() || !(strings.HasSuffix(path, "FactoryImpl.ts") || strings.HasSuffix(path, "FactoryImpl.test.ts")) {
+				return nil
+			}
+			content, err := os.ReadFile(path)
+			if err != nil || !dataConversion.Match(content) {
+				return nil
+			}
+			file, _ := filepath.Rel(dir, path)
+			differences := map[string]string{}
+			for k, v := range fixtures[i].V1Differences {
+				differences[k] = v
+			}
+			reason := v1DataConversions
+			if previous, ok := differences[filepath.ToSlash(file)]; ok {
+				reason = previous + "; " + reason
+			}
+			differences[filepath.ToSlash(file)] = reason
+			fixtures[i].V1Differences = differences
+			return nil
+		})
+	}
+	return fixtures
+}
 
 // shopV1Differences are the V1Differences of a shop case: Product.ts in dir,
 // its container setters, and the files of more.
@@ -86,7 +126,7 @@ func sharedPackages(impl string) string {
 }
 
 func init() {
-	suite.Register(
+	suite.Register(withV1DataConversions(
 		// the models shared with Go
 		fixture{Name: "maps", Model: "maps.ecore", V1Differences: map[string]string{"maps/src/OwnedEntryImpl.ts": v1RecursiveContainment}},
 		fixture{Name: "shop", Model: "shop.ecore", V1Differences: shopV1Differences("shop/src", nil)},
@@ -141,7 +181,7 @@ func init() {
 		fixture{Name: "volatile", Model: "ts/volatile.ecore"},
 		// the unsettable single containment and bidirectional references
 		fixture{Name: "unsettable", Model: "v1bugs.ecore", V1Differences: map[string]string{"v1bugs/src/OwnerImpl.ts": v1Unparsable, "v1bugs/src/OwnerImpl.test.ts": v1Unparsable, "v1bugs/src/V1bugsPackageImpl.ts": v1Unparsable}},
-	)
+	)...)
 }
 
 // TestFixtures compares the generation of every case with its expected files.

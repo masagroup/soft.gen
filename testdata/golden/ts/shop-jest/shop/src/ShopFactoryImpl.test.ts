@@ -112,5 +112,6 @@ describe("ShopFactoryImpl", () => {
         when(mockDataType.getClassifierID()).thenReturn(ShopConstants.CATEGORY)
         expect(factory.convertToString(eDataType, Category.FOOD)).toStrictEqual("Food")
         expect(factory.convertToString(eDataType, Category.TOOL)).toStrictEqual("Tool")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
 })

@@ -45,6 +45,8 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
                 return this.createBytesTypeFromString(eDataType, literalValue)
             case AttributesConstants.CELSIUS:
                 return this.createCelsiusFromString(eDataType, literalValue)
+            case AttributesConstants.CHAR_TYPE:
+                return this.createCharTypeFromString(eDataType, literalValue)
             case AttributesConstants.CLASS_TYPE:
                 return this.createClassTypeFromString(eDataType, literalValue)
             case AttributesConstants.DATE_TYPE:
@@ -90,6 +92,8 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
                 return this.convertBytesTypeToString(eDataType, instanceValue)
             case AttributesConstants.CELSIUS:
                 return this.convertCelsiusToString(eDataType, instanceValue)
+            case AttributesConstants.CHAR_TYPE:
+                return this.convertCharTypeToString(eDataType, instanceValue)
             case AttributesConstants.CLASS_TYPE:
                 return this.convertClassTypeToString(eDataType, instanceValue)
             case AttributesConstants.DATE_TYPE:
@@ -126,35 +130,43 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
     }
 
     createBoolTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return literalValue.toLowerCase() === "true"
+        return ecore.DataTypeConversions.booleanFromString(literalValue, "BoolType")
     }
 
     convertBoolTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.booleanToString(instanceValue)
     }
 
     createByteTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.byteFromString(literalValue, "ByteType")
     }
 
     convertByteTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.byteToString(instanceValue)
     }
 
     createBytesTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return new TextEncoder().encode(literalValue)
+        return ecore.DataTypeConversions.bytesFromString(literalValue, "BytesType")
     }
 
     convertBytesTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return new TextDecoder().decode(instanceValue as Uint8Array)
+        return ecore.DataTypeConversions.bytesToString(instanceValue)
     }
 
     createCelsiusFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.floatFromString(literalValue, "Celsius")
     }
 
     convertCelsiusToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
+    }
+
+    createCharTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
+        return ecore.DataTypeConversions.charFromString(literalValue, "CharType")
+    }
+
+    convertCharTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
+        return ecore.DataTypeConversions.charToString(instanceValue)
     }
 
     createClassTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -166,39 +178,35 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
     }
 
     createDateTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return new Date(literalValue)
+        return ecore.DataTypeConversions.dateFromString(literalValue, "DateType")
     }
 
     convertDateTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return (instanceValue as Date).toISOString()
+        return ecore.DataTypeConversions.dateToString(instanceValue)
     }
 
     createDoubleTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.floatFromString(literalValue, "DoubleType")
     }
 
     convertDoubleTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createECharFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        if (literalValue.length == 0) {
-            return 0
-        } else {
-            return literalValue.charCodeAt(0)
-        }
+        return ecore.DataTypeConversions.byteFromString(literalValue, "EChar")
     }
 
     convertECharToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return String.fromCharCode(instanceValue as number)
+        return ecore.DataTypeConversions.byteToString(instanceValue)
     }
 
     createFloatTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.floatFromString(literalValue, "FloatType", true)
     }
 
     convertFloatTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createInt32TypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -210,27 +218,27 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
     }
 
     createInt8TypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.floatFromString(literalValue, "Int8Type")
     }
 
     convertInt8TypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createIntTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.integerFromString(literalValue, "IntType")
     }
 
     convertIntTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createLongTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.integerFromString(literalValue, "LongType")
     }
 
     convertLongTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createObjectTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -242,15 +250,11 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
     }
 
     createOctetFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        if (literalValue.length == 0) {
-            return 0
-        } else {
-            return literalValue.charCodeAt(0)
-        }
+        return ecore.DataTypeConversions.byteFromString(literalValue, "Octet")
     }
 
     convertOctetToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return String.fromCharCode(instanceValue as number)
+        return ecore.DataTypeConversions.byteToString(instanceValue)
     }
 
     createPointFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -262,11 +266,11 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
     }
 
     createShortTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
-        return Number(literalValue)
+        return ecore.DataTypeConversions.integerFromString(literalValue, "ShortType", -32768, 32767)
     }
 
     convertShortTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue.toString()
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createStringTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -274,7 +278,7 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
     }
 
     convertStringTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return instanceValue as string
+        return ecore.DataTypeConversions.stringToString(instanceValue)
     }
 
     createUnknownTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {

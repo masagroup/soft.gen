@@ -61,6 +61,8 @@ export interface AttributesPackage extends ecore.EPackage {
     getBytesType(): ecore.EDataType
     // Returns the meta object for the Celsius
     getCelsius(): ecore.EDataType
+    // Returns the meta object for the CharType
+    getCharType(): ecore.EDataType
     // Returns the meta object for the ClassType
     getClassType(): ecore.EDataType
     // Returns the meta object for the DateType

@@ -42,6 +42,6 @@ export class ShopFactoryImpl extends ecore.EFactoryExt {
     }
 
     convertCategoryToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return categoryToString(instanceValue as Category)
+        return instanceValue == null ? "" : categoryToString(instanceValue as Category)
     }
 }
