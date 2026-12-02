@@ -155,8 +155,8 @@ type conversionView struct {
 	// ID is the classifier id constant of the data type.
 	ID string
 	// Kind is the conversion kind, by Go type: enum, string, bool, int,
-	// int64, int32, int16, int8, byte, bytes, float64, float32, reflect, time
-	// or unsupported.
+	// int64, int32, int16, int8, byte, char (a byte holding a character),
+	// bytes, float64, float32, reflect, time or unsupported.
 	Kind string
 	// EDataType is the Ecore interface.
 	EDataType string
@@ -171,6 +171,16 @@ type conversionView struct {
 	Parse string
 	// Format is the standard function the conversion uses (strconv.FormatBool...).
 	Format string
+	// Errorf is fmt.Errorf, the error of an invalid literal; Sprint is
+	// fmt.Sprint, the conversion of a value of another type.
+	Errorf, Sprint string
+	// GoType is the Go type of the conversion switch, Formatted the
+	// conversion of its value v.
+	GoType, Formatted string
+	// DecodeRune is utf8.DecodeRuneInString (kind char).
+	DecodeRune string
+	// Time is time.Time and RFC3339Nano time.RFC3339Nano (kind time).
+	Time, RFC3339Nano string
 }
 
 // factoryInterfaceFile is the factory interface: <interface dir>/<package>factory.go,
@@ -408,25 +418,69 @@ func (g *gen) conversionView(dt ecore.EDataType, scope *fileScope, view factoryI
 		c.Kind = "enum"
 		c.Type = scope.qualify(g.typeOfClassifier(enum))
 		c.Var = naming.LowerFirst(enum.GetName())
+		c.Sprint = scope.qualify("fmt/fmt.Sprint")
 		return c
 	}
 	c.Kind = conversionKind(g.instanceTypeName(dt))
+	if c.Kind == "byte" && isCharType(g.declaredInstanceTypeName(dt)) {
+		c.Kind = "char"
+	}
+	if c.Kind != "reflect" && c.Kind != "unsupported" {
+		c.Sprint = scope.qualify("fmt/fmt.Sprint")
+		if c.Kind != "string" {
+			c.Errorf = scope.qualify("fmt/fmt.Errorf")
+		}
+	}
+	c.GoType = c.Kind
 	switch c.Kind {
+	case "string":
+		c.Formatted = "v"
 	case "bool":
 		c.Parse, c.Format = strconvFunc("ParseBool"), strconvFunc("FormatBool")
+		c.Formatted = c.Format + "(v)"
 	case "int":
 		c.Parse, c.Format = strconvFunc("Atoi"), strconvFunc("Itoa")
+		c.Formatted = c.Format + "(v)"
 	case "int64", "int32", "int16", "int8":
 		c.Parse, c.Format = strconvFunc("ParseInt"), strconvFunc("FormatInt")
+		c.Formatted = c.Format + "(int64(v), 10)"
+		if c.Kind == "int64" {
+			c.Formatted = c.Format + "(v, 10)"
+		}
+	case "byte":
+		// signed, as EMF writes a Java byte
+		c.Parse, c.Format = strconvFunc("ParseInt"), strconvFunc("FormatInt")
+		c.Formatted = c.Format + "(int64(int8(v)), 10)"
+	case "char":
+		c.GoType = "byte"
+		c.Parse, c.Format = strconvFunc("ParseInt"), strconvFunc("FormatInt")
+		c.Formatted = c.Format + "(int64(v), 10)"
+		c.DecodeRune = scope.qualify("unicode/utf8/utf8.DecodeRuneInString")
+	case "bytes":
+		c.GoType = "[]byte"
+		c.Parse = scope.qualify("encoding/hex/hex.DecodeString")
+		c.Formatted = scope.qualify("strings/strings.ToUpper") + "(" + scope.qualify("encoding/hex/hex.EncodeToString") + "(v))"
 	case "float64", "float32":
 		c.Parse, c.Format = strconvFunc("ParseFloat"), strconvFunc("FormatFloat")
+		c.Formatted = c.Format + "(float64(v), 'f', -1, 32)"
+		if c.Kind == "float64" {
+			c.Formatted = c.Format + "(v, 'f', -1, 64)"
+		}
 	case "reflect":
 		c.Parse = scope.qualify("reflect/reflect.Ptr")
 	case "time":
 		c.Parse = scope.qualify("time/time.Parse")
 		c.Type = scope.qualify("*time/time.Time")
+		c.Time = scope.qualify("time/time.Time")
+		c.RFC3339Nano = scope.qualify("time/time.RFC3339Nano")
 	}
 	return c
+}
+
+// isCharType is whether an instance type name is a character: its literal is
+// its code, or the character itself (EMF createECharFromString).
+func isCharType(instanceTypeName string) bool {
+	return instanceTypeName == "char" || instanceTypeName == "java.lang.Character"
 }
 
 // conversionKind is the conversion kind of a Go type (v1 isFactoryImplemented

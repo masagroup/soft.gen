@@ -42,6 +42,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EDataType" name="ShortType" instanceClassName="java.lang.Short"/>
   <eClassifiers xsi:type="ecore:EDataType" name="ByteType" instanceClassName="java.lang.Byte"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="CharType" instanceClassName="char"/>
   <eClassifiers xsi:type="ecore:EDataType" name="BytesType" instanceClassName="byte[]"/>
   <eClassifiers xsi:type="ecore:EDataType" name="DoubleType" instanceClassName="java.lang.Double"/>
   <eClassifiers xsi:type="ecore:EDataType" name="FloatType" instanceClassName="java.lang.Float"/>

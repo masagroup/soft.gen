@@ -25,6 +25,8 @@
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, {{ .Type }}(3), factory.CreateFromString(mockEDataType, "3"))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "a") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -35,25 +37,49 @@
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, {{ .Type }}(3), factory.CreateFromString(mockEDataType, "3"))
 		{{ .Assert }}Equal(t, {{ .Type }}(3.2), factory.CreateFromString(mockEDataType, "3.2"))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "a") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
 
+{{/* A byte is a decimal number, signed or unsigned. */}}
 {{ define "test/createfromstring.byte" -}}
 	{
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
-		{{ .Assert }}Equal(t, "golang\u0000", factory.CreateFromString(mockEDataType, ""))
-		{{ .Assert }}Equal(t, byte('a'), factory.CreateFromString(mockEDataType, "a"))
+		{{ .Assert }}Equal(t, byte(3), factory.CreateFromString(mockEDataType, "3"))
+		{{ .Assert }}Equal(t, byte(200), factory.CreateFromString(mockEDataType, "-56"))
+		{{ .Assert }}Equal(t, byte(200), factory.CreateFromString(mockEDataType, "200"))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "a") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "256") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
 
+{{/* A char is its code, or else the character itself. */}}
+{{ define "test/createfromstring.char" -}}
+	{
+		mockEDataType := {{ .MockEDataType }}(t)
+		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
+		{{ .Assert }}Equal(t, byte('a'), factory.CreateFromString(mockEDataType, "97"))
+		{{ .Assert }}Equal(t, byte('a'), factory.CreateFromString(mockEDataType, "a"))
+		{{ .Assert }}Equal(t, byte(0xe9), factory.CreateFromString(mockEDataType, "é"))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "256") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "Ā") })
+		mockEDataType.AssertExpectations(t)
+	}
+{{- end }}
+
+{{/* Bytes are hexadecimal. */}}
 {{ define "test/createfromstring.bytes" -}}
 	{
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
-		{{ .Assert }}Equal(t, []byte("ab"), factory.CreateFromString(mockEDataType, "ab"))
+		{{ .Assert }}Equal(t, []byte{0xab, 0x0c}, factory.CreateFromString(mockEDataType, "abC"))
+		{{ .Assert }}Equal(t, []byte{}, factory.CreateFromString(mockEDataType, ""))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "zz") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -64,6 +90,7 @@
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, true, factory.CreateFromString(mockEDataType, "true"))
 		{{ .Assert }}Equal(t, false, factory.CreateFromString(mockEDataType, "false"))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -79,9 +106,16 @@
 	{
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
-		date := factory.CreateFromString(mockEDataType, "2007-06-02T10:26:13.000Z")
 		expected := {{ .Time }}Date(2007, {{ .Time }}June, 2, 10, 26, 13, 0, {{ .Time }}UTC)
-		{{ .Assert }}Equal(t, &expected, date)
+		{{ .Assert }}Equal(t, &expected, factory.CreateFromString(mockEDataType, "2007-06-02T10:26:13.000Z"))
+		for _, literal := range []string{"2007-06-02T12:26:13+02:00", "2007-06-02T12:26:13.000+0200", "2007-06-02T10:26:13"} {
+			date, _ := factory.CreateFromString(mockEDataType, literal).(*{{ .Time }}Time)
+			if {{ .Assert }}NotNil(t, date, literal) {
+				{{ .Assert }}True(t, expected.Equal(*date), literal)
+			}
+		}
+		{{ .Assert }}Equal(t, (*{{ .Time }}Time)(nil), factory.CreateFromString(mockEDataType, ""))
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "a") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}

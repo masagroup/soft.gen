@@ -24,6 +24,7 @@ type attributesPackageImpl struct {
 	byteType    ecore.EDataType
 	bytesType   ecore.EDataType
 	celsius     ecore.EDataType
+	charType    ecore.EDataType
 	classType   ecore.EDataType
 	dateType    ecore.EDataType
 	doubleType  ecore.EDataType
@@ -175,6 +176,11 @@ func (p *attributesPackageImpl) GetCelsius() ecore.EDataType {
 	return p.celsius
 }
 
+// GetCharType returns the meta object corresponding to
+func (p *attributesPackageImpl) GetCharType() ecore.EDataType {
+	return p.charType
+}
+
 // GetClassType returns the meta object corresponding to
 func (p *attributesPackageImpl) GetClassType() ecore.EDataType {
 	return p.classType
@@ -281,6 +287,7 @@ func (p *attributesPackageImpl) createPackageContents(ecoreFactory ecore.EcoreFa
 	p.byteType = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, BYTE_TYPE)
 	p.bytesType = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, BYTES_TYPE)
 	p.celsius = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, CELSIUS)
+	p.charType = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, CHAR_TYPE)
 	p.classType = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, CLASS_TYPE)
 	p.dateType = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, DATE_TYPE)
 	p.doubleType = ecoreFactory.CreateEDataTypeFromContainerAndClassID(p, DOUBLE_TYPE)
@@ -326,6 +333,7 @@ func (p *attributesPackageImpl) initializePackageContents(ecoreFactory ecore.Eco
 	p.InitEDataType(p.GetByteType(), "ByteType", "byte", "", true)
 	p.InitEDataType(p.GetBytesType(), "BytesType", "[]byte", "", true)
 	p.InitEDataType(p.GetCelsius(), "Celsius", "float64", "-273.15", true)
+	p.InitEDataType(p.GetCharType(), "CharType", "byte", "", true)
 	p.InitEDataType(p.GetClassType(), "ClassType", "reflect/reflect.Type", "", true)
 	p.InitEDataType(p.GetDateType(), "DateType", "*time/time.Time", "", true)
 	p.InitEDataType(p.GetDoubleType(), "DoubleType", "float64", "0.0", true)

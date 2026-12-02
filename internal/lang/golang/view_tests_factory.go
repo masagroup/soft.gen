@@ -69,7 +69,7 @@ type factoryTestConversionView struct {
 	// ID is the classifier id constant.
 	ID string
 	// CreateKind and ConvertKind are the test variants: enum, string, int,
-	// float, byte, bytes, bool, reflect (creation only), time or unsupported.
+	// float, byte, char, bytes, bool, reflect (creation only), time or unsupported.
 	CreateKind, ConvertKind string
 	// Type is the Go type of the int and float variants.
 	Type string
@@ -179,6 +179,9 @@ func (g *gen) factoryTestConversion(dt ecore.EDataType, names factoryTestNames, 
 	}
 	view.Type = g.instanceTypeName(dt)
 	view.CreateKind = factoryTestKind(conversionKind(view.Type))
+	if view.CreateKind == "byte" && isCharType(g.declaredInstanceTypeName(dt)) {
+		view.CreateKind = "char"
+	}
 	view.ConvertKind = view.CreateKind
 	switch view.CreateKind {
 	case "reflect":
