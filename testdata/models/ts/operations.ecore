@@ -37,6 +37,16 @@
       <eParameters name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eOperations>
     <eOperations name="wave"/>
+    <eOperations name="find" eType="#//Greeter">
+      <eAnnotations source="http://net.masagroup/soft/2020/GenTS">
+        <details key="nullable" value="true"/>
+      </eAnnotations>
+      <eParameters name="near" eType="#//Greeter">
+        <eAnnotations source="http://net.masagroup/soft/2020/GenTS">
+          <details key="nullable" value="true"/>
+        </eAnnotations>
+      </eParameters>
+    </eOperations>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Polite" eSuperTypes="#//Greeter"/>
   <eClassifiers xsi:type="ecore:EClass" name="Measurable" abstract="true" interface="true">

@@ -20,16 +20,16 @@ export interface Holder extends ecore.EObject {
     getAttributes(): ecore.EList<EAttribute>
 
     // operation
-    getOperation(): EOperation
-    setOperation(newOperation: EOperation): void
+    getOperation(): EOperation | null
+    setOperation(newOperation: EOperation | null): void
 
     // target
-    getTarget(): EObject
-    getTargetAsync(): Promise<EObject>
-    setTarget(newTarget: EObject): void
+    getTarget(): EObject | null
+    getTargetAsync(): Promise<EObject | null>
+    setTarget(newTarget: EObject | null): void
 
     // classifier
-    getClassifier(): EClassifier
-    getClassifierAsync(): Promise<EClassifier>
-    setClassifier(newClassifier: EClassifier): void
+    getClassifier(): EClassifier | null
+    getClassifierAsync(): Promise<EClassifier | null>
+    setClassifier(newClassifier: EClassifier | null): void
 }

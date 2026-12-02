@@ -17,9 +17,9 @@ export interface Leaf extends Node {
     setWeight(newWeight: number): void
 
     // next
-    getNext(): Leaf
-    getNextAsync(): Promise<Leaf>
-    setNext(newNext: Leaf): void
+    getNext(): Leaf | null
+    getNextAsync(): Promise<Leaf | null>
+    setNext(newNext: Leaf | null): void
 
     // operations
     touch(): void

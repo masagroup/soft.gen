@@ -13,9 +13,9 @@ import * as ecore from "@masagroup/ecore"
 import { LazyConstants, LazyFactory, LazyPackage, getLazyFactory } from "./internal.js"
 
 export class LazyPackageImpl extends ecore.EPackageExt implements LazyPackage {
-    private static _instance: LazyPackageImpl = null
-    private _holderClass: ecore.EClass
-    private _itemClass: ecore.EClass
+    private static _instance: LazyPackageImpl | null = null
+    private _holderClass!: ecore.EClass
+    private _itemClass!: ecore.EClass
 
     public static getInstance(): LazyPackageImpl {
         if (!this._instance) {

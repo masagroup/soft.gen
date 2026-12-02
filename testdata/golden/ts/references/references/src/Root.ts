@@ -20,26 +20,26 @@ export interface Root extends ecore.EObject {
     getItems(): ecore.EList<Item>
 
     // fixed
-    getFixed(): Fixed
-    setFixed(newFixed: Fixed): void
+    getFixed(): Fixed | null
+    setFixed(newFixed: Fixed | null): void
 
     // optional
-    getOptional(): Item
-    setOptional(newOptional: Item): void
+    getOptional(): Item | null
+    setOptional(newOptional: Item | null): void
 
     // favorite
-    getFavorite(): Item
-    getFavoriteAsync(): Promise<Item>
-    setFavorite(newFavorite: Item): void
+    getFavorite(): Item | null
+    getFavoriteAsync(): Promise<Item | null>
+    setFavorite(newFavorite: Item | null): void
 
     // direct
-    getDirect(): Item
-    setDirect(newDirect: Item): void
+    getDirect(): Item | null
+    setDirect(newDirect: Item | null): void
 
     // shared
-    getShared(): Item
-    getSharedAsync(): Promise<Item>
-    setShared(newShared: Item): void
+    getShared(): Item | null
+    getSharedAsync(): Promise<Item | null>
+    setShared(newShared: Item | null): void
 
     // links
     getLinks(): ecore.EList<Item>

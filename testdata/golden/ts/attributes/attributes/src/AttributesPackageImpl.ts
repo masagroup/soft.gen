@@ -13,29 +13,29 @@ import * as ecore from "@masagroup/ecore"
 import { AttributesConstants, AttributesFactory, AttributesPackage, getAttributesFactory } from "./internal.js"
 
 export class AttributesPackageImpl extends ecore.EPackageExt implements AttributesPackage {
-    private static _instance: AttributesPackageImpl = null
-    private _holderClass: ecore.EClass
+    private static _instance: AttributesPackageImpl | null = null
+    private _holderClass!: ecore.EClass
 
-    private _boolTypeType: ecore.EDataType
-    private _byteTypeType: ecore.EDataType
-    private _bytesTypeType: ecore.EDataType
-    private _celsiusType: ecore.EDataType
-    private _classTypeType: ecore.EDataType
-    private _dateTypeType: ecore.EDataType
-    private _doubleTypeType: ecore.EDataType
-    private _eCharType: ecore.EDataType
-    private _floatTypeType: ecore.EDataType
-    private _int32TypeType: ecore.EDataType
-    private _int8TypeType: ecore.EDataType
-    private _intTypeType: ecore.EDataType
-    private _longTypeType: ecore.EDataType
-    private _objectTypeType: ecore.EDataType
-    private _octetType: ecore.EDataType
-    private _opaqueType: ecore.EDataType
-    private _pointType: ecore.EDataType
-    private _shortTypeType: ecore.EDataType
-    private _stringTypeType: ecore.EDataType
-    private _unknownTypeType: ecore.EDataType
+    private _boolTypeType!: ecore.EDataType
+    private _byteTypeType!: ecore.EDataType
+    private _bytesTypeType!: ecore.EDataType
+    private _celsiusType!: ecore.EDataType
+    private _classTypeType!: ecore.EDataType
+    private _dateTypeType!: ecore.EDataType
+    private _doubleTypeType!: ecore.EDataType
+    private _eCharType!: ecore.EDataType
+    private _floatTypeType!: ecore.EDataType
+    private _int32TypeType!: ecore.EDataType
+    private _int8TypeType!: ecore.EDataType
+    private _intTypeType!: ecore.EDataType
+    private _longTypeType!: ecore.EDataType
+    private _objectTypeType!: ecore.EDataType
+    private _octetType!: ecore.EDataType
+    private _opaqueType!: ecore.EDataType
+    private _pointType!: ecore.EDataType
+    private _shortTypeType!: ecore.EDataType
+    private _stringTypeType!: ecore.EDataType
+    private _unknownTypeType!: ecore.EDataType
 
     public static getInstance(): AttributesPackageImpl {
         if (!this._instance) {

@@ -17,5 +17,5 @@ export interface Product extends Named, Tagged {
     // category property
     category: Category
     // shop property
-    shop: Shop
+    shop: Shop | null
 }

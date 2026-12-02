@@ -18,6 +18,6 @@ export interface EAttribute extends ecore.EObject {
     setFeatureID(newFeatureID: number): void
 
     // holder
-    getHolder(): Holder
-    setHolder(newHolder: Holder): void
+    getHolder(): Holder | null
+    setHolder(newHolder: Holder | null): void
 }

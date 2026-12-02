@@ -14,11 +14,11 @@ import { Named, Order, Product } from "./internal.js"
 
 export interface Customer extends Named {
     // favorite property
-    favorite: Product
+    favorite: Product | null
     // advisor property
-    advisor: Customer
+    advisor: Customer | null
     // referrer property
-    referrer: Customer
+    referrer: Customer | null
     // referrals property
     readonly referrals: ecore.EList<Customer>
     // orders property

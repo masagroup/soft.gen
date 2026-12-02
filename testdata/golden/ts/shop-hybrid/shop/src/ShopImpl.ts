@@ -14,9 +14,9 @@ import { Customer, Product, Shop, ShopConstants, getShopPackage } from "./intern
 
 export class ShopImpl extends ecore.HybridEObjectImpl implements Shop {
     protected _hmShop0: number
-    protected _hv_customers: ecore.EList<Customer>
-    protected _hv_name: string
-    protected _hv_products: ecore.EList<Product>
+    protected _hv_customers!: ecore.EList<Customer>
+    protected _hv_name!: string
+    protected _hv_products!: ecore.EList<Product>
 
     constructor() {
         super()

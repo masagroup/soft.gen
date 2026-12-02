@@ -13,13 +13,13 @@ import * as ecore from "@masagroup/ecore"
 import { Customer, Order, Product, ShopConstants, getShopPackage } from "./internal.js"
 
 export class CustomerImpl extends ecore.EObjectImpl implements Customer {
-    protected _advisor: Customer
-    protected _favorite: Product
+    protected _advisor: Customer | null
+    protected _favorite: Product | null
     protected _favoriteESet: boolean = false
     protected _name: string
     protected _orders: ecore.EList<Order>
     protected _referrals: ecore.EList<Customer>
-    protected _referrer: Customer
+    protected _referrer: Customer | null
 
     constructor() {
         super()
@@ -36,12 +36,12 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the value of advisor
-    getAdvisor(): Customer {
+    getAdvisor(): Customer | null {
         return this._advisor
     }
 
     // set the value of advisor
-    setAdvisor(newAdvisor: Customer): void {
+    setAdvisor(newAdvisor: Customer | null): void {
         const oldAdvisor = this._advisor
         this._advisor = newAdvisor
         if (this.eNotificationRequired()) {
@@ -58,10 +58,10 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the value of favorite
-    getFavorite(): Product {
+    getFavorite(): Product | null {
         if (this._favorite != null && this._favorite.eIsProxy()) {
             const oldFavorite = this._favorite
-            const newFavorite = this.eResolveProxy(oldFavorite) as Product
+            const newFavorite = this.eResolveProxy(oldFavorite) as Product | null
             if (newFavorite != oldFavorite) {
                 this._favorite = newFavorite
                 if (this.eNotificationRequired()) {
@@ -81,10 +81,10 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the value of favorite asynchronously
-    async getFavoriteAsync(): Promise<Product> {
+    async getFavoriteAsync(): Promise<Product | null> {
         if (this._favorite != null && this._favorite.eIsProxy()) {
             const oldFavorite = this._favorite
-            const newFavorite = (await this.eResolveProxyAsync(oldFavorite)) as Product
+            const newFavorite = (await this.eResolveProxyAsync(oldFavorite)) as Product | null
             if (newFavorite != oldFavorite) {
                 this._favorite = newFavorite
                 if (this.eNotificationRequired()) {
@@ -104,7 +104,7 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // set the value of favorite
-    setFavorite(newFavorite: Product): void {
+    setFavorite(newFavorite: Product | null): void {
         const oldFavorite = this._favorite
         this._favorite = newFavorite
         this._favoriteESet = true
@@ -134,7 +134,7 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the basic value of favorite with no proxy resolution
-    basicGetFavorite(): Product {
+    basicGetFavorite(): Product | null {
         return this._favorite
     }
 
@@ -208,10 +208,10 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the value of referrer
-    getReferrer(): Customer {
+    getReferrer(): Customer | null {
         if (this._referrer != null && this._referrer.eIsProxy()) {
             const oldReferrer = this._referrer
-            const newReferrer = this.eResolveProxy(oldReferrer) as Customer
+            const newReferrer = this.eResolveProxy(oldReferrer) as Customer | null
             if (newReferrer != oldReferrer) {
                 this._referrer = newReferrer
                 if (this.eNotificationRequired()) {
@@ -231,10 +231,10 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the value of referrer asynchronously
-    async getReferrerAsync(): Promise<Customer> {
+    async getReferrerAsync(): Promise<Customer | null> {
         if (this._referrer != null && this._referrer.eIsProxy()) {
             const oldReferrer = this._referrer
-            const newReferrer = (await this.eResolveProxyAsync(oldReferrer)) as Customer
+            const newReferrer = (await this.eResolveProxyAsync(oldReferrer)) as Customer | null
             if (newReferrer != oldReferrer) {
                 this._referrer = newReferrer
                 if (this.eNotificationRequired()) {
@@ -254,10 +254,10 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // set the value of referrer
-    setReferrer(newReferrer: Customer): void {
+    setReferrer(newReferrer: Customer | null): void {
         const oldReferrer = this._referrer
         if (newReferrer != oldReferrer) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldReferrer)) {
                 notifications = oldReferrer.eInverseRemove(
                     this,
@@ -280,11 +280,14 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     }
 
     // get the basic value of referrer with no proxy resolution
-    basicGetReferrer(): Customer {
+    basicGetReferrer(): Customer | null {
         return this._referrer
     }
 
-    basicSetReferrer(newReferrer: Customer, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetReferrer(
+        newReferrer: Customer | null,
+        msgs: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         const oldReferrer = this._referrer
         this._referrer = newReferrer
         let notifications = msgs
@@ -347,11 +350,11 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case ShopConstants.CUSTOMER__ADVISOR: {
-                this.setAdvisor(newValue as Customer)
+                this.setAdvisor(newValue as Customer | null)
                 break
             }
             case ShopConstants.CUSTOMER__FAVORITE: {
-                this.setFavorite(newValue as Product)
+                this.setFavorite(newValue as Product | null)
                 break
             }
             case ShopConstants.CUSTOMER__NAME: {
@@ -371,7 +374,7 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
                 break
             }
             case ShopConstants.CUSTOMER__REFERRER: {
-                this.setReferrer(newValue as Customer)
+                this.setReferrer(newValue as Customer | null)
                 break
             }
             default: {
@@ -441,8 +444,8 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.CUSTOMER__ORDERS: {
                 const list = this.getOrders() as ecore.ENotifyingList<Order>
@@ -464,7 +467,7 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
                         msgs
                     )
                 }
-                return this.basicSetReferrer(otherEnd as Customer, msgs)
+                return this.basicSetReferrer(otherEnd as Customer | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -475,8 +478,8 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.CUSTOMER__ORDERS: {
                 const list = this.getOrders() as ecore.ENotifyingList<Order>

@@ -24,9 +24,9 @@ import {
 export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _attributes: ecore.EList<EAttribute>
     protected _classes: ecore.EList<EClass>
-    protected _classifier: EClassifier
-    protected _operation: EOperation
-    protected _target: EObject
+    protected _classifier: EClassifier | null
+    protected _operation: EOperation | null
+    protected _target: EObject | null
 
     constructor() {
         super()
@@ -90,10 +90,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of classifier
-    getClassifier(): EClassifier {
+    getClassifier(): EClassifier | null {
         if (this._classifier != null && this._classifier.eIsProxy()) {
             const oldClassifier = this._classifier
-            const newClassifier = this.eResolveProxy(oldClassifier) as EClassifier
+            const newClassifier = this.eResolveProxy(oldClassifier) as EClassifier | null
             if (newClassifier != oldClassifier) {
                 this._classifier = newClassifier
                 if (this.eNotificationRequired()) {
@@ -113,10 +113,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of classifier asynchronously
-    async getClassifierAsync(): Promise<EClassifier> {
+    async getClassifierAsync(): Promise<EClassifier | null> {
         if (this._classifier != null && this._classifier.eIsProxy()) {
             const oldClassifier = this._classifier
-            const newClassifier = (await this.eResolveProxyAsync(oldClassifier)) as EClassifier
+            const newClassifier = (await this.eResolveProxyAsync(oldClassifier)) as EClassifier | null
             if (newClassifier != oldClassifier) {
                 this._classifier = newClassifier
                 if (this.eNotificationRequired()) {
@@ -136,7 +136,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // set the value of classifier
-    setClassifier(newClassifier: EClassifier): void {
+    setClassifier(newClassifier: EClassifier | null): void {
         const oldClassifier = this._classifier
         this._classifier = newClassifier
         if (this.eNotificationRequired()) {
@@ -153,20 +153,20 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the basic value of classifier with no proxy resolution
-    basicGetClassifier(): EClassifier {
+    basicGetClassifier(): EClassifier | null {
         return this._classifier
     }
 
     // get the value of operation
-    getOperation(): EOperation {
+    getOperation(): EOperation | null {
         return this._operation
     }
 
     // set the value of operation
-    setOperation(newOperation: EOperation): void {
+    setOperation(newOperation: EOperation | null): void {
         const oldOperation = this._operation
         if (newOperation != oldOperation) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldOperation)) {
                 notifications = oldOperation.eInverseRemove(
                     this,
@@ -188,7 +188,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
         }
     }
 
-    basicSetOperation(newOperation: EOperation, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetOperation(
+        newOperation: EOperation | null,
+        msgs: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         const oldOperation = this._operation
         this._operation = newOperation
         let notifications = msgs
@@ -210,10 +213,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of target
-    getTarget(): EObject {
+    getTarget(): EObject | null {
         if (this._target != null && this._target.eIsProxy()) {
             const oldTarget = this._target
-            const newTarget = this.eResolveProxy(oldTarget) as EObject
+            const newTarget = this.eResolveProxy(oldTarget) as EObject | null
             if (newTarget != oldTarget) {
                 this._target = newTarget
                 if (this.eNotificationRequired()) {
@@ -233,10 +236,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of target asynchronously
-    async getTargetAsync(): Promise<EObject> {
+    async getTargetAsync(): Promise<EObject | null> {
         if (this._target != null && this._target.eIsProxy()) {
             const oldTarget = this._target
-            const newTarget = (await this.eResolveProxyAsync(oldTarget)) as EObject
+            const newTarget = (await this.eResolveProxyAsync(oldTarget)) as EObject | null
             if (newTarget != oldTarget) {
                 this._target = newTarget
                 if (this.eNotificationRequired()) {
@@ -256,7 +259,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // set the value of target
-    setTarget(newTarget: EObject): void {
+    setTarget(newTarget: EObject | null): void {
         const oldTarget = this._target
         this._target = newTarget
         if (this.eNotificationRequired()) {
@@ -273,7 +276,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the basic value of target with no proxy resolution
-    basicGetTarget(): EObject {
+    basicGetTarget(): EObject | null {
         return this._target
     }
 
@@ -327,15 +330,15 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 break
             }
             case InheritanceConstants.HOLDER__CLASSIFIER: {
-                this.setClassifier(newValue as EClassifier)
+                this.setClassifier(newValue as EClassifier | null)
                 break
             }
             case InheritanceConstants.HOLDER__OPERATION: {
-                this.setOperation(newValue as EOperation)
+                this.setOperation(newValue as EOperation | null)
                 break
             }
             case InheritanceConstants.HOLDER__TARGET: {
-                this.setTarget(newValue as EObject)
+                this.setTarget(newValue as EObject | null)
                 break
             }
             default: {
@@ -398,8 +401,8 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case InheritanceConstants.HOLDER__ATTRIBUTES: {
                 const list = this.getAttributes() as ecore.ENotifyingList<EAttribute>
@@ -421,7 +424,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                         msgs
                     )
                 }
-                return this.basicSetOperation(otherEnd as EOperation, msgs)
+                return this.basicSetOperation(otherEnd as EOperation | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -432,8 +435,8 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case InheritanceConstants.HOLDER__ATTRIBUTES: {
                 const list = this.getAttributes() as ecore.ENotifyingList<EAttribute>

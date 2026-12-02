@@ -22,6 +22,6 @@ export interface OwnedEntry extends ecore.EObject, ecore.EMapEntry<string, numbe
     setValue(newValue: number): void
 
     // holder
-    getHolder(): Holder
-    setHolder(newHolder: Holder): void
+    getHolder(): Holder | null
+    setHolder(newHolder: Holder | null): void
 }

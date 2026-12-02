@@ -1,6 +1,6 @@
 {{/* eBasicInverseRemove: the inverse side of a reference is removed. */}}
 {{ define "reflectives/einverseremove" -}}
-eBasicInverseRemove(otherEnd: {{ .Ecore "EObject" }}, featureID: number, notifications: {{ .Ecore "ENotificationChain" }}): {{ .Ecore "ENotificationChain" }} {
+eBasicInverseRemove(otherEnd: {{ .Ecore "EObject" }}, featureID: number, notifications: {{ .Ecore "ENotificationChain" }} | null): {{ .Ecore "ENotificationChain" }} | null {
     switch (featureID) {
 {{- range .Cases }}
         case {{ .CaseID }}: {

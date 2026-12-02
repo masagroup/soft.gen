@@ -36,7 +36,7 @@ import {
 } from "./internal.js"
 
 export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory {
-    private static _instance: EnumsFactoryImpl = null
+    private static _instance: EnumsFactoryImpl | null = null
 
     public static getInstance(): EnumsFactoryImpl {
         if (!this._instance) {

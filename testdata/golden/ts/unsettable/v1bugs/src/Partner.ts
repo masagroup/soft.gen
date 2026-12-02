@@ -14,7 +14,7 @@ import { Owner } from "./internal.js"
 
 export interface Partner extends ecore.EObject {
     // owner
-    getOwner(): Owner
-    getOwnerAsync(): Promise<Owner>
-    setOwner(newOwner: Owner): void
+    getOwner(): Owner | null
+    getOwnerAsync(): Promise<Owner | null>
+    setOwner(newOwner: Owner | null): void
 }

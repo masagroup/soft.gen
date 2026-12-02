@@ -13,22 +13,22 @@ import * as ecore from "@masagroup/ecore"
 import { InheritanceConstants, InheritanceFactory, InheritancePackage, getInheritanceFactory } from "./internal.js"
 
 export class InheritancePackageImpl extends ecore.EPackageExt implements InheritancePackage {
-    private static _instance: InheritancePackageImpl = null
-    private _baseClass: ecore.EClass
-    private _bottomClass: ecore.EClass
-    private _eAttributeClass: ecore.EClass
-    private _eClassClass: ecore.EClass
-    private _eClassifierClass: ecore.EClass
-    private _eObjectClass: ecore.EClass
-    private _eOperationClass: ecore.EClass
-    private _extClass: ecore.EClass
-    private _holderClass: ecore.EClass
-    private _identifiedClass: ecore.EClass
-    private _itemClass: ecore.EClass
-    private _leftClass: ecore.EClass
-    private _rightClass: ecore.EClass
-    private _subExtClass: ecore.EClass
-    private _taggedClass: ecore.EClass
+    private static _instance: InheritancePackageImpl | null = null
+    private _baseClass!: ecore.EClass
+    private _bottomClass!: ecore.EClass
+    private _eAttributeClass!: ecore.EClass
+    private _eClassClass!: ecore.EClass
+    private _eClassifierClass!: ecore.EClass
+    private _eObjectClass!: ecore.EClass
+    private _eOperationClass!: ecore.EClass
+    private _extClass!: ecore.EClass
+    private _holderClass!: ecore.EClass
+    private _identifiedClass!: ecore.EClass
+    private _itemClass!: ecore.EClass
+    private _leftClass!: ecore.EClass
+    private _rightClass!: ecore.EClass
+    private _subExtClass!: ecore.EClass
+    private _taggedClass!: ecore.EClass
 
     public static getInstance(): InheritancePackageImpl {
         if (!this._instance) {

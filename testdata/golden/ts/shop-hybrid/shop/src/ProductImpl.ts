@@ -14,10 +14,10 @@ import { Category, Product, Shop, ShopConstants, getShopPackage } from "./intern
 
 export class ProductImpl extends ecore.HybridEObjectImpl implements Product {
     protected _hmProduct0: number
-    protected _hv_category: Category
-    protected _hv_label: string
-    protected _hv_name: string
-    protected _hv_price: number
+    protected _hv_category!: Category
+    protected _hv_label!: string
+    protected _hv_name!: string
+    protected _hv_price!: number
 
     constructor() {
         super()
@@ -110,12 +110,12 @@ export class ProductImpl extends ecore.HybridEObjectImpl implements Product {
     }
 
     // get the value of shop
-    get shop(): Shop {
+    get shop(): Shop | null {
         return this.getShop()
     }
 
     // set the value of shop
-    set shop(newShop: Shop) {
+    set shop(newShop: Shop | null) {
         this.setShop(newShop)
     }
 
@@ -194,12 +194,12 @@ export class ProductImpl extends ecore.HybridEObjectImpl implements Product {
     }
 
     // get the value of shop
-    getShop(): Shop {
-        return this.eGetFromID(ShopConstants.PRODUCT__SHOP, true) as Shop
+    getShop(): Shop | null {
+        return this.eGetFromID(ShopConstants.PRODUCT__SHOP, true) as Shop | null
     }
 
     // set the value of shop
-    setShop(newShop: Shop): void {
+    setShop(newShop: Shop | null): void {
         this.eSetFromID(ShopConstants.PRODUCT__SHOP, newShop)
     }
 

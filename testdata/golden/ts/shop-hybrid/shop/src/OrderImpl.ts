@@ -14,8 +14,8 @@ import { Customer, Order, Product, ShopConstants, getShopPackage } from "./inter
 
 export class OrderImpl extends ecore.HybridEObjectImpl implements Order {
     protected _hmOrder0: number
-    protected _hv_date: Date
-    protected _hv_products: ecore.EList<Product>
+    protected _hv_date!: Date
+    protected _hv_products!: ecore.EList<Product>
 
     constructor() {
         super()
@@ -58,12 +58,12 @@ export class OrderImpl extends ecore.HybridEObjectImpl implements Order {
     }
 
     // get the value of customer
-    get customer(): Customer {
+    get customer(): Customer | null {
         return this.getCustomer()
     }
 
     // set the value of customer
-    set customer(newCustomer: Customer) {
+    set customer(newCustomer: Customer | null) {
         this.setCustomer(newCustomer)
     }
 
@@ -90,12 +90,12 @@ export class OrderImpl extends ecore.HybridEObjectImpl implements Order {
     }
 
     // get the value of customer
-    getCustomer(): Customer {
-        return this.eGetFromID(ShopConstants.ORDER__CUSTOMER, true) as Customer
+    getCustomer(): Customer | null {
+        return this.eGetFromID(ShopConstants.ORDER__CUSTOMER, true) as Customer | null
     }
 
     // set the value of customer
-    setCustomer(newCustomer: Customer): void {
+    setCustomer(newCustomer: Customer | null): void {
         this.eSetFromID(ShopConstants.ORDER__CUSTOMER, newCustomer)
     }
 

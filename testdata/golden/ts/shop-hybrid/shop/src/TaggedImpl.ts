@@ -14,7 +14,7 @@ import { ShopConstants, Tagged, getShopPackage } from "./internal.js"
 
 export class TaggedImpl extends ecore.HybridEObjectImpl implements Tagged {
     protected _hmTagged0: number
-    protected _hv_label: string
+    protected _hv_label!: string
 
     constructor() {
         super()

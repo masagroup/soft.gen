@@ -14,7 +14,7 @@ import { Husband, ReferencesConstants, Wife, getReferencesPackage } from "./inte
 
 export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     protected _friends: ecore.EList<Wife>
-    protected _wife: Wife
+    protected _wife: Wife | null
 
     constructor() {
         super()
@@ -51,10 +51,10 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     }
 
     // get the value of wife
-    getWife(): Wife {
+    getWife(): Wife | null {
         if (this._wife != null && this._wife.eIsProxy()) {
             const oldWife = this._wife
-            const newWife = this.eResolveProxy(oldWife) as Wife
+            const newWife = this.eResolveProxy(oldWife) as Wife | null
             if (newWife != oldWife) {
                 this._wife = newWife
                 if (this.eNotificationRequired()) {
@@ -74,10 +74,10 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     }
 
     // get the value of wife asynchronously
-    async getWifeAsync(): Promise<Wife> {
+    async getWifeAsync(): Promise<Wife | null> {
         if (this._wife != null && this._wife.eIsProxy()) {
             const oldWife = this._wife
-            const newWife = (await this.eResolveProxyAsync(oldWife)) as Wife
+            const newWife = (await this.eResolveProxyAsync(oldWife)) as Wife | null
             if (newWife != oldWife) {
                 this._wife = newWife
                 if (this.eNotificationRequired()) {
@@ -97,10 +97,10 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     }
 
     // set the value of wife
-    setWife(newWife: Wife): void {
+    setWife(newWife: Wife | null): void {
         const oldWife = this._wife
         if (newWife != oldWife) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldWife)) {
                 notifications = oldWife.eInverseRemove(
                     this,
@@ -123,11 +123,11 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     }
 
     // get the basic value of wife with no proxy resolution
-    basicGetWife(): Wife {
+    basicGetWife(): Wife | null {
         return this._wife
     }
 
-    basicSetWife(newWife: Wife, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetWife(newWife: Wife | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldWife = this._wife
         this._wife = newWife
         let notifications = msgs
@@ -182,7 +182,7 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
                 break
             }
             case ReferencesConstants.HUSBAND__WIFE: {
-                this.setWife(newValue as Wife)
+                this.setWife(newValue as Wife | null)
                 break
             }
             default: {
@@ -224,8 +224,8 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.HUSBAND__FRIENDS: {
                 const list = this.getFriends() as ecore.ENotifyingList<Wife>
@@ -242,7 +242,7 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
                         msgs
                     )
                 }
-                return this.basicSetWife(otherEnd as Wife, msgs)
+                return this.basicSetWife(otherEnd as Wife | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -253,8 +253,8 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.HUSBAND__FRIENDS: {
                 const list = this.getFriends() as ecore.ENotifyingList<Wife>

@@ -26,7 +26,7 @@ import {
 } from "./internal.js"
 
 export class OperationsFactoryImpl extends ecore.EFactoryExt implements OperationsFactory {
-    private static _instance: OperationsFactoryImpl = null
+    private static _instance: OperationsFactoryImpl | null = null
 
     public static getInstance(): OperationsFactoryImpl {
         if (!this._instance) {

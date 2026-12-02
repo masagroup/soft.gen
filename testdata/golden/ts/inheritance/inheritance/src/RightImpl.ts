@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { BaseImpl, InheritanceConstants, Left, Right, getInheritancePackage } from "./internal.js"
 
 export class RightImpl extends BaseImpl implements Right {
-    protected _partner: Left
+    protected _partner: Left | null
     protected _right: string
 
     constructor() {
@@ -27,10 +27,10 @@ export class RightImpl extends BaseImpl implements Right {
     }
 
     // get the value of partner
-    getPartner(): Left {
+    getPartner(): Left | null {
         if (this._partner != null && this._partner.eIsProxy()) {
             const oldPartner = this._partner
-            const newPartner = this.eResolveProxy(oldPartner) as Left
+            const newPartner = this.eResolveProxy(oldPartner) as Left | null
             if (newPartner != oldPartner) {
                 this._partner = newPartner
                 if (this.eNotificationRequired()) {
@@ -50,10 +50,10 @@ export class RightImpl extends BaseImpl implements Right {
     }
 
     // get the value of partner asynchronously
-    async getPartnerAsync(): Promise<Left> {
+    async getPartnerAsync(): Promise<Left | null> {
         if (this._partner != null && this._partner.eIsProxy()) {
             const oldPartner = this._partner
-            const newPartner = (await this.eResolveProxyAsync(oldPartner)) as Left
+            const newPartner = (await this.eResolveProxyAsync(oldPartner)) as Left | null
             if (newPartner != oldPartner) {
                 this._partner = newPartner
                 if (this.eNotificationRequired()) {
@@ -73,7 +73,7 @@ export class RightImpl extends BaseImpl implements Right {
     }
 
     // set the value of partner
-    setPartner(newPartner: Left): void {
+    setPartner(newPartner: Left | null): void {
         const oldPartner = this._partner
         this._partner = newPartner
         if (this.eNotificationRequired()) {
@@ -90,7 +90,7 @@ export class RightImpl extends BaseImpl implements Right {
     }
 
     // get the basic value of partner with no proxy resolution
-    basicGetPartner(): Left {
+    basicGetPartner(): Left | null {
         return this._partner
     }
 
@@ -137,7 +137,7 @@ export class RightImpl extends BaseImpl implements Right {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case InheritanceConstants.RIGHT__PARTNER: {
-                this.setPartner(newValue as Left)
+                this.setPartner(newValue as Left | null)
                 break
             }
             case InheritanceConstants.RIGHT__RIGHT: {

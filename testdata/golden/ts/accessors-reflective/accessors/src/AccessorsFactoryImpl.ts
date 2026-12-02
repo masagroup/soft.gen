@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { AccessorsConstants, AccessorsFactory, Setting, SettingImpl, Widget, WidgetImpl } from "./internal.js"
 
 export class AccessorsFactoryImpl extends ecore.EFactoryExt implements AccessorsFactory {
-    private static _instance: AccessorsFactoryImpl = null
+    private static _instance: AccessorsFactoryImpl | null = null
 
     public static getInstance(): AccessorsFactoryImpl {
         if (!this._instance) {

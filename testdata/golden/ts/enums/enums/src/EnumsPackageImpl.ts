@@ -13,15 +13,15 @@ import * as ecore from "@masagroup/ecore"
 import { EnumsConstants, EnumsFactory, EnumsPackage, getEnumsFactory } from "./internal.js"
 
 export class EnumsPackageImpl extends ecore.EPackageExt implements EnumsPackage {
-    private static _instance: EnumsPackageImpl = null
-    private _lampClass: ecore.EClass
+    private static _instance: EnumsPackageImpl | null = null
+    private _lampClass!: ecore.EClass
 
-    private _colorType: ecore.EEnum
-    private _emptyType: ecore.EEnum
-    private _levelType: ecore.EEnum
-    private _lightType: ecore.EEnum
-    private _singleType: ecore.EEnum
-    private _statusType: ecore.EEnum
+    private _colorType!: ecore.EEnum
+    private _emptyType!: ecore.EEnum
+    private _levelType!: ecore.EEnum
+    private _lightType!: ecore.EEnum
+    private _singleType!: ecore.EEnum
+    private _statusType!: ecore.EEnum
 
     public static getInstance(): EnumsPackageImpl {
         if (!this._instance) {

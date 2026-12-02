@@ -27,7 +27,7 @@ import {
 } from "./internal.js"
 
 export class ShopFactoryImpl extends core.EFactoryExt implements ShopFactory {
-    private static _instance: ShopFactoryImpl = null
+    private static _instance: ShopFactoryImpl | null = null
 
     public static getInstance(): ShopFactoryImpl {
         if (!this._instance) {

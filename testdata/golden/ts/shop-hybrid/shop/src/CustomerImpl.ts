@@ -14,12 +14,12 @@ import { Customer, Order, Product, ShopConstants, getShopPackage } from "./inter
 
 export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     protected _hmCustomer0: number
-    protected _hv_advisor: Customer
-    protected _hv_favorite: Product
-    protected _hv_name: string
-    protected _hv_orders: ecore.EList<Order>
-    protected _hv_referrals: ecore.EList<Customer>
-    protected _hv_referrer: Customer
+    protected _hv_advisor!: Customer | null
+    protected _hv_favorite!: Product | null
+    protected _hv_name!: string
+    protected _hv_orders!: ecore.EList<Order>
+    protected _hv_referrals!: ecore.EList<Customer>
+    protected _hv_referrer!: Customer | null
 
     constructor() {
         super()
@@ -91,22 +91,22 @@ export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     }
 
     // get the value of advisor
-    get advisor(): Customer {
+    get advisor(): Customer | null {
         return this.getAdvisor()
     }
 
     // set the value of advisor
-    set advisor(newAdvisor: Customer) {
+    set advisor(newAdvisor: Customer | null) {
         this.setAdvisor(newAdvisor)
     }
 
     // get the value of favorite
-    get favorite(): Product {
+    get favorite(): Product | null {
         return this.getFavorite()
     }
 
     // set the value of favorite
-    set favorite(newFavorite: Product) {
+    set favorite(newFavorite: Product | null) {
         this.setFavorite(newFavorite)
     }
 
@@ -145,21 +145,21 @@ export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     }
 
     // get the value of referrer
-    get referrer(): Customer {
+    get referrer(): Customer | null {
         return this.getReferrer()
     }
 
     // set the value of referrer
-    set referrer(newReferrer: Customer) {
+    set referrer(newReferrer: Customer | null) {
         this.setReferrer(newReferrer)
     }
 
     // get the value of advisor
-    getAdvisor(): Customer {
+    getAdvisor(): Customer | null {
         if (this._hmCustomer0 & 0x1 && !this._hv_advisor?.eIsProxy()) {
             return this._hv_advisor
         }
-        const value = this.eBaseGetFromID(ShopConstants.CUSTOMER__ADVISOR, true) as Customer
+        const value = this.eBaseGetFromID(ShopConstants.CUSTOMER__ADVISOR, true) as Customer | null
         if (!value?.eIsProxy()) {
             this._hv_advisor = value
             this._hmCustomer0 |= 0x1
@@ -168,16 +168,16 @@ export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     }
 
     // set the value of advisor
-    setAdvisor(newAdvisor: Customer): void {
+    setAdvisor(newAdvisor: Customer | null): void {
         this.eSetFromID(ShopConstants.CUSTOMER__ADVISOR, newAdvisor)
     }
 
     // get the value of favorite
-    getFavorite(): Product {
+    getFavorite(): Product | null {
         if (this._hmCustomer0 & 0x2 && !this._hv_favorite?.eIsProxy()) {
             return this._hv_favorite
         }
-        const value = this.eBaseGetFromID(ShopConstants.CUSTOMER__FAVORITE, true) as Product
+        const value = this.eBaseGetFromID(ShopConstants.CUSTOMER__FAVORITE, true) as Product | null
         if (!value?.eIsProxy()) {
             this._hv_favorite = value
             this._hmCustomer0 |= 0x2
@@ -186,12 +186,12 @@ export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     }
 
     // get the value of favorite asynchronously
-    async getFavoriteAsync(): Promise<Product> {
-        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__FAVORITE, true)) as Product
+    async getFavoriteAsync(): Promise<Product | null> {
+        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__FAVORITE, true)) as Product | null
     }
 
     // set the value of favorite
-    setFavorite(newFavorite: Product): void {
+    setFavorite(newFavorite: Product | null): void {
         this.eSetFromID(ShopConstants.CUSTOMER__FAVORITE, newFavorite)
     }
 
@@ -258,11 +258,11 @@ export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     }
 
     // get the value of referrer
-    getReferrer(): Customer {
+    getReferrer(): Customer | null {
         if (this._hmCustomer0 & 0x20 && !this._hv_referrer?.eIsProxy()) {
             return this._hv_referrer
         }
-        const value = this.eBaseGetFromID(ShopConstants.CUSTOMER__REFERRER, true) as Customer
+        const value = this.eBaseGetFromID(ShopConstants.CUSTOMER__REFERRER, true) as Customer | null
         if (!value?.eIsProxy()) {
             this._hv_referrer = value
             this._hmCustomer0 |= 0x20
@@ -271,12 +271,12 @@ export class CustomerImpl extends ecore.HybridEObjectImpl implements Customer {
     }
 
     // get the value of referrer asynchronously
-    async getReferrerAsync(): Promise<Customer> {
-        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__REFERRER, true)) as Customer
+    async getReferrerAsync(): Promise<Customer | null> {
+        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__REFERRER, true)) as Customer | null
     }
 
     // set the value of referrer
-    setReferrer(newReferrer: Customer): void {
+    setReferrer(newReferrer: Customer | null): void {
         this.eSetFromID(ShopConstants.CUSTOMER__REFERRER, newReferrer)
     }
 }

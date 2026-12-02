@@ -64,7 +64,7 @@ func (g *gen) implementationFile(c ecore.EClass) engine.File {
 	}
 	var declarations, initializations []string
 	for _, fv := range fields {
-		declarations = append(declarations, "protected "+fv.Var+": "+fv.Type())
+		declarations = append(declarations, "protected "+fv.Var+fv.definite()+": "+fv.Type())
 		if fv.ESetVar != "" {
 			declarations = append(declarations, "protected "+fv.ESetVar+": boolean = false")
 		}
@@ -81,7 +81,8 @@ func (g *gen) implementationFile(c ecore.EClass) engine.File {
 			declarations = append(declarations, "protected "+fv.HybridMask+": number")
 			initializations = append(initializations, "this."+fv.HybridMask+" = 0")
 		}
-		declarations = append(declarations, "protected "+fv.HybridVar+": "+fv.Type())
+		// read only once its bit of the mask is set
+		declarations = append(declarations, "protected "+fv.HybridVar+"!: "+fv.Type())
 	}
 	if len(declarations) > 0 {
 		view.add("impl/members.fields", declarations)

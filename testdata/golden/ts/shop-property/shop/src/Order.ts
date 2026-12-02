@@ -16,7 +16,7 @@ export interface Order extends ecore.EObject {
     // date property
     date: Date
     // customer property
-    customer: Customer
+    customer: Customer | null
     // products property
     readonly products: ecore.EList<Product>
 }

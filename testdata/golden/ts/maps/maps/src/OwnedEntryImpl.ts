@@ -27,20 +27,20 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
     }
 
     // get the value of holder
-    getHolder(): Holder {
+    getHolder(): Holder | null {
         if (this.eContainerFeatureID() == MapsConstants.OWNED_ENTRY__HOLDER) {
-            return this.eContainer() as Holder
+            return this.eContainer() as Holder | null
         }
         return null
     }
 
     // set the value of holder
-    setHolder(newHolder: Holder): void {
+    setHolder(newHolder: Holder | null): void {
         if (
             newHolder != this.eInternalContainer() ||
             (newHolder != null && this.eContainerFeatureID() != MapsConstants.OWNED_ENTRY__HOLDER)
         ) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
@@ -68,7 +68,7 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
         }
     }
 
-    basicSetHolder(newHolder: Holder, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetHolder(newHolder: Holder | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         return this.eBasicSetContainer(newHolder, MapsConstants.OWNED_ENTRY__HOLDER, msgs)
     }
 
@@ -128,7 +128,7 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case MapsConstants.OWNED_ENTRY__HOLDER: {
-                this.setHolder(newValue as Holder)
+                this.setHolder(newValue as Holder | null)
                 break
             }
             case MapsConstants.OWNED_ENTRY__KEY: {
@@ -185,15 +185,15 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case MapsConstants.OWNED_ENTRY__HOLDER: {
                 let msgs = notifications
                 if (this.eContainer() != null) {
                     msgs = this.eBasicRemoveFromContainer(msgs)
                 }
-                return this.basicSetHolder(otherEnd as Holder, msgs)
+                return this.basicSetHolder(otherEnd as Holder | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -204,8 +204,8 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case MapsConstants.OWNED_ENTRY__HOLDER: {
                 return this.basicSetHolder(null, notifications)

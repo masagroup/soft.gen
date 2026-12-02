@@ -150,21 +150,21 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
     }
 
     // get the value of shop
-    getShop(): Shop {
+    getShop(): Shop | null {
         if (this.eContainerFeatureID() == ShopConstants.PRODUCT__SHOP) {
-            return this.eContainer() as Shop
+            return this.eContainer() as Shop | null
         }
         return null
     }
 
     // set the value of shop
-    setShop(newShop: Shop): void {
+    setShop(newShop: Shop | null): void {
         if (
             newShop != this.eInternalContainer() ||
             (newShop != null &&
                 this.eContainerFeatureID() != ShopConstants.PRODUCT__SHOP)
         ) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
@@ -195,9 +195,9 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
     }
 
     basicSetShop(
-        newShop: Shop,
-        msgs: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        newShop: Shop | null,
+        msgs: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         return this.eBasicSetContainer(
             newShop,
             ShopConstants.PRODUCT__SHOP,
@@ -297,7 +297,7 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
                 break
             }
             case ShopConstants.PRODUCT__SHOP: {
-                this.setShop(newValue as Shop)
+                this.setShop(newValue as Shop | null)
                 break
             }
             default: {
@@ -375,15 +375,15 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.PRODUCT__SHOP: {
                 let msgs = notifications
                 if (this.eContainer() != null) {
                     msgs = this.eBasicRemoveFromContainer(msgs)
                 }
-                return this.basicSetShop(otherEnd as Shop, msgs)
+                return this.basicSetShop(otherEnd as Shop | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(
@@ -398,8 +398,8 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.PRODUCT__SHOP: {
                 return this.basicSetShop(null, notifications)

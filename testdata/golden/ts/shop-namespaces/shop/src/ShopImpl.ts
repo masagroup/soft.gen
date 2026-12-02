@@ -175,8 +175,8 @@ export class ShopImpl extends core.EObjectImpl implements Shop {
     eBasicInverseAdd(
         otherEnd: core.EObject,
         featureID: number,
-        notifications: core.ENotificationChain
-    ): core.ENotificationChain {
+        notifications: core.ENotificationChain | null
+    ): core.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.SHOP__PRODUCTS: {
                 const list = this.getProducts() as core.ENotifyingList<Product>
@@ -192,8 +192,8 @@ export class ShopImpl extends core.EObjectImpl implements Shop {
     eBasicInverseRemove(
         otherEnd: core.EObject,
         featureID: number,
-        notifications: core.ENotificationChain
-    ): core.ENotificationChain {
+        notifications: core.ENotificationChain | null
+    ): core.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.SHOP__CUSTOMERS: {
                 const list = this.getCustomers() as core.ENotifyingList<Customer>

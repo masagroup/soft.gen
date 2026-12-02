@@ -112,6 +112,33 @@ func (s *scope) typedElementType(el ecore.ETypedElement) string {
 	return s.qualify(s.g.typedElementQID(el))
 }
 
+// valueType is the type of the value of a feature, a parameter or an
+// operation: its typedElementType, with | null when it may be null.
+func (s *scope) valueType(el ecore.ETypedElement) string {
+	t := s.typedElementType(el)
+	if s.g.isNullable(el) {
+		t += " | null"
+	}
+	return t
+}
+
+// isNullable reports whether the value of a typed element may be null, for
+// the code of a consumer compiled with strictNullChecks: the nullable key of
+// its annotation when it has one, else a single reference with no lower
+// bound, which is null until set as in EMF. An operation or a parameter is
+// nullable only by its annotation: EObject.eClass has no lower bound, and is
+// never null.
+func (g *gen) isNullable(el ecore.ETypedElement) bool {
+	if v, ok := g.KeyValue(el, "nullable"); ok {
+		return v == "true"
+	}
+	if _, ok := el.(ecore.EReference); !ok || el.GetLowerBound() != 0 {
+		return false
+	}
+	info := g.typedInfo(el)
+	return !info.isList && !info.isMap
+}
+
 // typedInfo tells whether a typed element is a list or a map.
 type typedInfo struct{ isList, isMap bool }
 

@@ -178,8 +178,8 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case MapsConstants.HOLDER__OWNED: {
                 return notifications
@@ -193,8 +193,8 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case MapsConstants.HOLDER__OWNED: {
                 return notifications

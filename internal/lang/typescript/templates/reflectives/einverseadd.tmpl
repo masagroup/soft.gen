@@ -1,6 +1,6 @@
 {{/* eBasicInverseAdd: the inverse side of a bidirectional reference is added. */}}
 {{ define "reflectives/einverseadd" -}}
-eBasicInverseAdd(otherEnd: {{ .Ecore "EObject" }}, featureID: number, notifications: {{ .Ecore "ENotificationChain" }}): {{ .Ecore "ENotificationChain" }} {
+eBasicInverseAdd(otherEnd: {{ .Ecore "EObject" }}, featureID: number, notifications: {{ .Ecore "ENotificationChain" }} | null): {{ .Ecore "ENotificationChain" }} | null {
     switch (featureID) {
 {{- range .Cases }}
         case {{ .CaseID }}: {

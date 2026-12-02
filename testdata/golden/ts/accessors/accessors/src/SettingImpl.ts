@@ -14,7 +14,7 @@ import { AccessorsConstants, Setting, getAccessorsPackage } from "./internal.js"
 
 export class SettingImpl extends ecore.EObjectImpl implements Setting {
     protected _key: string
-    protected _value: ecore.EList<number>
+    protected _value!: ecore.EList<number>
 
     constructor() {
         super()

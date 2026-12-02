@@ -13,9 +13,9 @@ import * as ecore from "@masagroup/ecore"
 import { AccessorsConstants, AccessorsFactory, AccessorsPackage, getAccessorsFactory } from "./internal.js"
 
 export class AccessorsPackageImpl extends ecore.EPackageExt implements AccessorsPackage {
-    private static _instance: AccessorsPackageImpl = null
-    private _settingClass: ecore.EClass
-    private _widgetClass: ecore.EClass
+    private static _instance: AccessorsPackageImpl | null = null
+    private _settingClass!: ecore.EClass
+    private _widgetClass!: ecore.EClass
 
     public static getInstance(): AccessorsPackageImpl {
         if (!this._instance) {

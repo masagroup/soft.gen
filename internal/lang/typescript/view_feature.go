@@ -388,7 +388,7 @@ func (g *gen) initMethodView(c ecore.EClass, f ecore.EStructuralFeature, s *scop
 // template uses them.
 
 // Type is the type of the feature.
-func (v *featureView) Type() string { return v.s.typedElementType(v.f) }
+func (v *featureView) Type() string { return v.s.valueType(v.f) }
 
 // ID is the id of the feature in the class.
 func (v *featureView) ID() string { return v.s.featureID(v.c, v.f) }
@@ -396,6 +396,15 @@ func (v *featureView) ID() string { return v.s.featureID(v.c, v.f) }
 // Default is the default value of the field: the attribute default, null for
 // a reference, "" for a many attribute.
 func (v *featureView) Default() string { return v.s.defaultValue(v.f) }
+
+// definite is the definite assignment assertion of a field the constructor
+// leaves unset, "!", else "": its getter initializes it, or reads it once set.
+func (v *featureView) definite() string {
+	if v.Default() != "" {
+		return ""
+	}
+	return "!"
+}
 
 // UnsetValue is the value of an unset single field: its default, else null.
 func (v *featureView) UnsetValue() string {

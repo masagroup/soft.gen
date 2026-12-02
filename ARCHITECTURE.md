@@ -429,6 +429,7 @@ Annotation keys of the GenTS annotation on the elements of the model:
 | classifier | `extension`, `instanceTypeName`, `defaultValue`, `testValue` | a hand-written `<Class>Ext` extension of the implementation; the TypeScript type (`<module>/<name>` for an imported one), default and test values of a data type |
 | feature | `accessors`, `async`, `lazy`, `initializationName`, `getterBody`, `setterBody`, `unsetterBody`, `aggregation` | the accessors and async variant of the feature, then as for Go |
 | operation | `async`, `default` | an async variant; `false`: no default implementation |
+| operation, parameter | `nullable` | `true`: the value may be null, typed `T \| null`; without the key, an operation or a parameter is not nullable, and a single reference is when its lower bound is 0 |
 | any | `interfaceName`, `implementationName`, `extensionName`, `factoryName`, `packageName`, `constantsName`, `*FileName`, `getterName`, `setterName`, `unSetterName`, `operationName` | naming rules, as for Go |
 
 The generated files are fully overwritten: there are no user code regions.

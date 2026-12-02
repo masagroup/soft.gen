@@ -22,10 +22,10 @@ import {
 } from "./internal.js"
 
 export class EcorePackageImpl extends EPackageExt implements EcorePackage {
-    private static _instance: EcorePackageImpl = null
-    private _leafClass: EClass
-    private _nodeClass: EClass
-    private _treeClass: EClass
+    private static _instance: EcorePackageImpl | null = null
+    private _leafClass!: EClass
+    private _nodeClass!: EClass
+    private _treeClass!: EClass
 
     public static getInstance(): EcorePackageImpl {
         if (!this._instance) {

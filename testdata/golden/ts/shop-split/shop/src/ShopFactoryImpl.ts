@@ -24,7 +24,7 @@ import {
 import * as impl from "shop/impl"
 
 export class ShopFactoryImpl extends ecore.EFactoryExt implements ShopFactory {
-    private static _instance: ShopFactoryImpl = null
+    private static _instance: ShopFactoryImpl | null = null
 
     public static getInstance(): ShopFactoryImpl {
         if (!this._instance) {

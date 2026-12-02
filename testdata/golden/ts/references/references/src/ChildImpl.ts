@@ -22,20 +22,20 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
     }
 
     // get the value of parent
-    getParent(): Root {
+    getParent(): Root | null {
         if (this.eContainerFeatureID() == ReferencesConstants.CHILD__PARENT) {
-            return this.eContainer() as Root
+            return this.eContainer() as Root | null
         }
         return null
     }
 
     // set the value of parent
-    setParent(newParent: Root): void {
+    setParent(newParent: Root | null): void {
         if (
             newParent != this.eInternalContainer() ||
             (newParent != null && this.eContainerFeatureID() != ReferencesConstants.CHILD__PARENT)
         ) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
@@ -63,7 +63,7 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
         }
     }
 
-    basicSetParent(newParent: Root, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetParent(newParent: Root | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         return this.eBasicSetContainer(newParent, ReferencesConstants.CHILD__PARENT, msgs)
     }
 
@@ -85,7 +85,7 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case ReferencesConstants.CHILD__PARENT: {
-                this.setParent(newValue as Root)
+                this.setParent(newValue as Root | null)
                 break
             }
             default: {
@@ -120,15 +120,15 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.CHILD__PARENT: {
                 let msgs = notifications
                 if (this.eContainer() != null) {
                     msgs = this.eBasicRemoveFromContainer(msgs)
                 }
-                return this.basicSetParent(otherEnd as Root, msgs)
+                return this.basicSetParent(otherEnd as Root | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -139,8 +139,8 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.CHILD__PARENT: {
                 return this.basicSetParent(null, notifications)

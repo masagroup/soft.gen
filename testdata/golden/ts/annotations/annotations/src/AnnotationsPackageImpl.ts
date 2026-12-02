@@ -13,10 +13,10 @@ import * as ecore from "@masagroup/ecore"
 import { AnnotationsConstants, AnnotationsFactory, AnnotationsPackage, getAnnotationsFactory } from "./internal.js"
 
 export class AnnotationsPackageImpl extends ecore.EPackageExt implements AnnotationsPackage {
-    private static _instance: AnnotationsPackageImpl = null
-    private _documentClass: ecore.EClass
+    private static _instance: AnnotationsPackageImpl | null = null
+    private _documentClass!: ecore.EClass
 
-    private _formatType: ecore.EEnum
+    private _formatType!: ecore.EEnum
 
     public static getInstance(): AnnotationsPackageImpl {
         if (!this._instance) {

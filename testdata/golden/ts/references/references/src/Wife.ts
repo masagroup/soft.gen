@@ -14,12 +14,12 @@ import { Husband } from "./internal.js"
 
 export interface Wife extends ecore.EObject {
     // husband
-    getHusband(): Husband
-    getHusbandAsync(): Promise<Husband>
-    setHusband(newHusband: Husband): void
+    getHusband(): Husband | null
+    getHusbandAsync(): Promise<Husband | null>
+    setHusband(newHusband: Husband | null): void
 
     // friend
-    getFriend(): Husband
-    getFriendAsync(): Promise<Husband>
-    setFriend(newFriend: Husband): void
+    getFriend(): Husband | null
+    getFriendAsync(): Promise<Husband | null>
+    setFriend(newFriend: Husband | null): void
 }

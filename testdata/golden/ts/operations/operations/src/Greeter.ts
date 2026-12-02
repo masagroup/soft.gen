@@ -15,4 +15,5 @@ export interface Greeter extends ecore.EObject {
     // operations
     greet(name: string): string
     wave(): void
+    find(near: Greeter | null): Greeter | null
 }

@@ -13,9 +13,9 @@ import * as ecore from "@masagroup/ecore"
 import { ShopConstants, ShopFactory, ShopPackage, getShopFactory } from "./internal.js"
 
 export class ShopPackageImpl extends ecore.EPackageExt implements ShopPackage {
-    private static _instance: ShopPackageImpl = null
-    private _productClass: ecore.EClass
-    private _shopClass: ecore.EClass
+    private static _instance: ShopPackageImpl | null = null
+    private _productClass!: ecore.EClass
+    private _shopClass!: ecore.EClass
 
     public static getInstance(): ShopPackageImpl {
         if (!this._instance) {

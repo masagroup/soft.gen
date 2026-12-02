@@ -22,15 +22,15 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _kind: any
     protected _label: string
     protected _medium: bigint
-    protected _mixed: ecore.EList<any>
+    protected _mixed!: ecore.EList<any>
     protected _octet: byte
     protected _range: number
     protected _ratio: number
     protected _small: number
-    protected _tags: ecore.EList<string>
+    protected _tags!: ecore.EList<string>
     protected _temperature: number
     protected _type: string
-    protected _values: ecore.EList<number>
+    protected _values!: ecore.EList<number>
     protected _when: Date
 
     constructor() {

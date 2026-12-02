@@ -14,5 +14,5 @@ import { Root } from "./internal.js"
 
 export interface Fixed extends ecore.EObject {
     // owner
-    getOwner(): Root
+    getOwner(): Root | null
 }

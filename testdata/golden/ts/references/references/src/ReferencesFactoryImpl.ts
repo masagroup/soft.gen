@@ -28,7 +28,7 @@ import {
 } from "./internal.js"
 
 export class ReferencesFactoryImpl extends ecore.EFactoryExt implements ReferencesFactory {
-    private static _instance: ReferencesFactoryImpl = null
+    private static _instance: ReferencesFactoryImpl | null = null
 
     public static getInstance(): ReferencesFactoryImpl {
         if (!this._instance) {

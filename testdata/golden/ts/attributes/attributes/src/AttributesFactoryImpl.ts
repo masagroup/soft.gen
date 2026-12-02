@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { AttributesConstants, AttributesFactory, Holder, HolderImpl } from "./internal.js"
 
 export class AttributesFactoryImpl extends ecore.EFactoryExt implements AttributesFactory {
-    private static _instance: AttributesFactoryImpl = null
+    private static _instance: AttributesFactoryImpl | null = null
 
     public static getInstance(): AttributesFactoryImpl {
         if (!this._instance) {

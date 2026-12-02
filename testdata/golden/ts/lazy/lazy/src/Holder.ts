@@ -28,22 +28,22 @@ export interface Holder extends ecore.EObject {
     isSetCache(): boolean
 
     // favorite
-    getFavorite(): Item
-    getFavoriteAsync(): Promise<Item>
-    setFavorite(newFavorite: Item): void
+    getFavorite(): Item | null
+    getFavoriteAsync(): Promise<Item | null>
+    setFavorite(newFavorite: Item | null): void
 
     // preferred
-    getPreferred(): Item
-    getPreferredAsync(): Promise<Item>
-    setPreferred(newPreferred: Item): void
+    getPreferred(): Item | null
+    getPreferredAsync(): Promise<Item | null>
+    setPreferred(newPreferred: Item | null): void
 
     // computed
-    getComputed(): Item
-    setComputed(newComputed: Item): void
+    getComputed(): Item | null
+    setComputed(newComputed: Item | null): void
 
     // assigned
-    getAssigned(): Item
-    setAssigned(newAssigned: Item): void
+    getAssigned(): Item | null
+    setAssigned(newAssigned: Item | null): void
 
     // title
     getTitle(): string

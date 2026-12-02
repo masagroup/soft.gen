@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { Holder, HolderImpl, Item, ItemImpl, LazyConstants, LazyFactory } from "./internal.js"
 
 export class LazyFactoryImpl extends ecore.EFactoryExt implements LazyFactory {
-    private static _instance: LazyFactoryImpl = null
+    private static _instance: LazyFactoryImpl | null = null
 
     public static getInstance(): LazyFactoryImpl {
         if (!this._instance) {

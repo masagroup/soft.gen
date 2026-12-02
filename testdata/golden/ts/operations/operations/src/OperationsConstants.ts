@@ -56,9 +56,11 @@ export class OperationsConstants {
     public static readonly GREETER__GREET_ESTRING: number = 0
     // GREETER__WAVE is the operation id for the 'wave' operation.
     public static readonly GREETER__WAVE: number = 1
+    // GREETER__FIND_GREETER is the operation id for the 'find' operation.
+    public static readonly GREETER__FIND_GREETER: number = 2
 
     // GREETER_OPERATION_COUNT is the number of GREETER_OPERATION_COUNT.
-    public static readonly GREETER_OPERATION_COUNT: number = 2
+    public static readonly GREETER_OPERATION_COUNT: number = 3
 
     // POLITE is the meta object id for the class Polite.
     public static readonly POLITE: number = 2
@@ -70,9 +72,11 @@ export class OperationsConstants {
     public static readonly POLITE__GREET_ESTRING: number = 0
     // POLITE__WAVE is the operation id for the 'wave' operation.
     public static readonly POLITE__WAVE: number = 1
+    // POLITE__FIND_GREETER is the operation id for the 'find' operation.
+    public static readonly POLITE__FIND_GREETER: number = 2
 
     // POLITE_OPERATION_COUNT is the number of POLITE_OPERATION_COUNT.
-    public static readonly POLITE_OPERATION_COUNT: number = 2
+    public static readonly POLITE_OPERATION_COUNT: number = 3
 
     // MEASURABLE is the meta object id for the class Measurable.
     public static readonly MEASURABLE: number = 3

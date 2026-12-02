@@ -13,12 +13,12 @@ import * as ecore from "@masagroup/ecore"
 import { INamingMeta, NamingBuilder, NamingValues, getNamingBuilder } from "./internal.js"
 
 export class NamingMetaStruct extends ecore.EPackageExt implements INamingMeta {
-    private static _instance: NamingMetaStruct = null
-    private _customClass: ecore.EClass
-    private _itemClass: ecore.EClass
-    private _partClass: ecore.EClass
-    private _publicClass: ecore.EClass
-    private _specialClass: ecore.EClass
+    private static _instance: NamingMetaStruct | null = null
+    private _customClass!: ecore.EClass
+    private _itemClass!: ecore.EClass
+    private _partClass!: ecore.EClass
+    private _publicClass!: ecore.EClass
+    private _specialClass!: ecore.EClass
 
     public static getInstance(): NamingMetaStruct {
         if (!this._instance) {
