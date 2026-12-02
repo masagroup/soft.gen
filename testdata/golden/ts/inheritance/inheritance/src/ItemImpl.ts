@@ -14,7 +14,7 @@ import { InheritanceConstants, Item, getInheritancePackage } from "./internal.js
 
 export class ItemImpl extends ecore.EObjectImpl implements Item {
     protected _id: string
-    protected _tags!: ecore.EList<string>
+    protected _tags!: ecore.EList<string> | null
     protected _weight: number
 
     constructor() {
@@ -162,7 +162,7 @@ export class ItemImpl extends ecore.EObjectImpl implements Item {
                 return this._id != ""
             }
             case InheritanceConstants.ITEM__TAGS: {
-                return this._tags && !this._tags.isEmpty()
+                return this._tags != null && !this._tags.isEmpty()
             }
             case InheritanceConstants.ITEM__WEIGHT: {
                 return this._weight != 0.0

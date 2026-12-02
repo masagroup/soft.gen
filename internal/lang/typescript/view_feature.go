@@ -390,6 +390,57 @@ func (g *gen) initMethodView(c ecore.EClass, f ecore.EStructuralFeature, s *scop
 // Type is the type of the feature.
 func (v *featureView) Type() string { return v.s.valueType(v.f) }
 
+// isNullField reports whether the field of the feature holds null although
+// its type is not nullable: a single reference with a lower bound, null until
+// set as in EMF, a single attribute whose default is null (an object data
+// type, but any), or a list or a map built on first read.
+func (v *featureView) isNullField() bool {
+	g := v.s.g
+	if g.isNullable(v.f) {
+		return false
+	}
+	info := g.m.Feature(v.f)
+	if info.Attribute != nil && !info.IsList && !info.IsMap {
+		return v.Default() == "null" && v.Type() != "any"
+	}
+	return info.IsList || info.IsMap || info.Reference != nil
+}
+
+// ListAssert is the non-null assertion of the list getter of a feature map,
+// whose constructor is null (v1): "!", else "".
+func (v *featureView) ListAssert() string {
+	if v.Constructor() == "null" {
+		return "!"
+	}
+	return ""
+}
+
+// FieldType is the type of the field of the feature: its type, or null.
+func (v *featureView) FieldType() string {
+	if v.isNullField() {
+		return v.Type() + " | null"
+	}
+	return v.Type()
+}
+
+// ParamType is the type of the new value of a setter: null for a single
+// reference, unset as in EMF, else the type of the feature.
+func (v *featureView) ParamType() string {
+	if info := v.s.g.m.Feature(v.f); !info.IsList && !info.IsMap && v.isNullField() {
+		return v.Type() + " | null"
+	}
+	return v.Type()
+}
+
+// Assert is the non-null assertion of the field read as the type of the
+// feature, "!" when the field may hold null and the type does not, else "".
+func (v *featureView) Assert() string {
+	if v.isNullField() {
+		return "!"
+	}
+	return ""
+}
+
 // ID is the id of the feature in the class.
 func (v *featureView) ID() string { return v.s.featureID(v.c, v.f) }
 

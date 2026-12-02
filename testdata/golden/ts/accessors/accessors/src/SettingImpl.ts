@@ -14,7 +14,7 @@ import { AccessorsConstants, Setting, getAccessorsPackage } from "./internal.js"
 
 export class SettingImpl extends ecore.EObjectImpl implements Setting {
     protected _key: string
-    protected _value!: ecore.EList<number>
+    protected _value!: ecore.EList<number> | null
 
     constructor() {
         super()
@@ -124,7 +124,7 @@ export class SettingImpl extends ecore.EObjectImpl implements Setting {
                 return this._key != ""
             }
             case AccessorsConstants.SETTING__VALUE: {
-                return this._value && !this._value.isEmpty()
+                return this._value != null && !this._value.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

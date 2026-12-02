@@ -176,7 +176,13 @@ func (g *gen) implementationTestFile(c ecore.EClass) engine.File {
 		t := newTest(nil, g.operationName(op), "operation")
 		var args []string
 		for it := op.GetEParameters().Iterator(); it.HasNext(); {
-			args = append(args, s.classifierDefaultValue(it.Next().(ecore.EParameter).GetEType()))
+			p := it.Next().(ecore.EParameter)
+			arg := s.classifierDefaultValue(p.GetEType())
+			// null given to a parameter that is not nullable, the operation throwing first
+			if arg == "null" && !g.isNullable(p) {
+				arg = "null!"
+			}
+			args = append(args, arg)
 		}
 		t.Expected = g.operationName(op) + "(" + strings.Join(args, ", ") + ")"
 		// v1 writes the tests of the operations without blank lines between them
@@ -365,7 +371,7 @@ func (g *gen) addReflectiveTests(view *testsView, c ecore.EClass, s *scope, newT
 		})
 		t := newTest(nil, "eInvokeFromID", "")
 		for _, op := range operations {
-			t.Lines = append(t.Lines, "expect(() => o.eInvokeFromID("+s.operationID(op.GetEContainingClass(), op)+", null)).toThrow(Error)")
+			t.Lines = append(t.Lines, "expect(() => o.eInvokeFromID("+s.operationID(op.GetEContainingClass(), op)+", null!)).toThrow(Error)")
 		}
 		add("tests/reflectives.einvoke", t)
 	}
@@ -484,7 +490,7 @@ func (t testView) inverseAddID() string {
 // AddedExpectations are the expectations on the mock of an object added to a
 // list (v1 generateFeatureMockAddedExpectations).
 func (t testView) AddedExpectations() string {
-	lines := []string{"when(mockValue.eClass()).thenReturn(null)", "when(mockValue.eStaticClass()).thenReturn(null)"}
+	lines := []string{"when(mockValue.eClass()).thenReturn(null!)", "when(mockValue.eStaticClass()).thenReturn(null!)"}
 	if id := t.inverseAddID(); id != "" {
 		lines = append(lines, "when(mockValue.eInverseAdd(o, "+id+", anything())).thenReturn(null)")
 	}
@@ -496,7 +502,7 @@ func (t testView) AddedExpectations() string {
 // a list (v1 generateFeatureMockAddedVerifications, which starts with the
 // expectations).
 func (t testView) AddedVerifications() string {
-	lines := []string{"when(mockValue.eClass()).thenReturn(null)", "when(mockValue.eStaticClass()).thenReturn(null)"}
+	lines := []string{"when(mockValue.eClass()).thenReturn(null!)", "when(mockValue.eStaticClass()).thenReturn(null!)"}
 	if id := t.inverseAddID(); id != "" {
 		lines = append(lines, "verify(mockValue.eInverseAdd(o, "+id+", anything())).once()")
 	}

@@ -168,7 +168,7 @@ describe("WidgetImpl", () => {
         const mockURI = new ecore.URI("test:///uri")
         const mockResolved = mock<WidgetInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -346,8 +346,8 @@ describe("WidgetImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new WidgetImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(AccessorsConstants.WIDGET__PING_ESTRING, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(AccessorsConstants.WIDGET__PING_ESTRING, null!)).toThrow(Error)
     })
 
     test("eBasicInverseRemove", () => {

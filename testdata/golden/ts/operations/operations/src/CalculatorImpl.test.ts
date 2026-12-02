@@ -28,7 +28,7 @@ describe("CalculatorImpl", () => {
     })
     test("filter", () => {
         const o = new CalculatorImpl()
-        expect(() => o.filter(null)).toThrow(Error)
+        expect(() => o.filter(null!)).toThrow(Error)
     })
     test("names", () => {
         const o = new CalculatorImpl()
@@ -36,11 +36,11 @@ describe("CalculatorImpl", () => {
     })
     test("peer", () => {
         const o = new CalculatorImpl()
-        expect(() => o.peer(null)).toThrow(Error)
+        expect(() => o.peer(null!)).toThrow(Error)
     })
     test("process", () => {
         const o = new CalculatorImpl()
-        expect(() => o.process(null, null)).toThrow(Error)
+        expect(() => o.process(null!, null!)).toThrow(Error)
     })
     test("reset", () => {
         const o = new CalculatorImpl()
@@ -57,18 +57,18 @@ describe("CalculatorImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new CalculatorImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__CLEAR_EBOOLEAN, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__COMPUTE_EINT_EDOUBLE, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__CUSTOM_ESTRING, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__FILTER_EELIST, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__NAMES, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__PEER_GREETER, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__PROCESS_EJAVAOBJECT_EJAVAOBJECT, null)).toThrow(
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__CLEAR_EBOOLEAN, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__COMPUTE_EINT_EDOUBLE, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__CUSTOM_ESTRING, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__FILTER_EELIST, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__NAMES, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__PEER_GREETER, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__PROCESS_EJAVAOBJECT_EJAVAOBJECT, null!)).toThrow(
             Error
         )
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__RESET, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__SUM_EINT, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__TABLE, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__RESET, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__SUM_EINT, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.CALCULATOR__TABLE, null!)).toThrow(Error)
     })
 })

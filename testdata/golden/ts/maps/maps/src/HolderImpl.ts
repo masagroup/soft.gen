@@ -13,9 +13,9 @@ import * as ecore from "@masagroup/ecore"
 import { Holder, MapsConstants, getMapsPackage } from "./internal.js"
 
 export class HolderImpl extends ecore.EObjectImpl implements Holder {
-    protected _owned: ecore.EMap<string, number>
-    protected _pseudos: ecore.EMap<any, any>
-    protected _values: ecore.EMap<string, any>
+    protected _owned: ecore.EMap<string, number> | null
+    protected _pseudos: ecore.EMap<any, any> | null
+    protected _values: ecore.EMap<string, any> | null
 
     constructor() {
         super()
@@ -161,13 +161,13 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eIsSetFromID(featureID: number): boolean {
         switch (featureID) {
             case MapsConstants.HOLDER__OWNED: {
-                return this._owned && !this._owned.isEmpty()
+                return this._owned != null && !this._owned.isEmpty()
             }
             case MapsConstants.HOLDER__PSEUDOS: {
-                return this._pseudos && !this._pseudos.isEmpty()
+                return this._pseudos != null && !this._pseudos.isEmpty()
             }
             case MapsConstants.HOLDER__VALUES: {
-                return this._values && !this._values.isEmpty()
+                return this._values != null && !this._values.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

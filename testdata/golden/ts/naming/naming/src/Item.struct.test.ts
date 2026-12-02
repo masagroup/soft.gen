@@ -188,8 +188,8 @@ describe("ItemStruct", () => {
             const mockValue = mock<IPartInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<IPart>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, anything())).thenReturn(null)
 
             // set list with new contents
@@ -197,8 +197,8 @@ describe("ItemStruct", () => {
             // checks
             expect(o.readParts().size()).toBe(1)
             expect(o.readParts().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, anything())).once()
         }
     })
@@ -241,9 +241,9 @@ describe("ItemStruct", () => {
 
     test("eInvokeFromID", () => {
         const o = new ItemStruct()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(NamingValues.ITEM__COMPUTE_EINT, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(NamingValues.ITEM__RESET, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(NamingValues.ITEM__COMPUTE_EINT, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(NamingValues.ITEM__RESET, null!)).toThrow(Error)
     })
 
     test("eBasicInverseAdd", () => {
@@ -276,8 +276,8 @@ describe("ItemStruct", () => {
             // initialize list with a mock object
             const mockValue = mock<IPartInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, anything())).thenReturn(null)
 
             o.readParts().add(value)

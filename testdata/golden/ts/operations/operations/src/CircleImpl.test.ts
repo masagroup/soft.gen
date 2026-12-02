@@ -109,8 +109,8 @@ describe("CircleImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new CircleImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.MEASURABLE__AREA, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.MEASURABLE__SCALE_EDOUBLE, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.MEASURABLE__AREA, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.MEASURABLE__SCALE_EDOUBLE, null!)).toThrow(Error)
     })
 })

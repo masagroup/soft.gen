@@ -11,7 +11,7 @@
 if (this.EContainerFeatureID() == {{ .ID }}) {
     return this.eInternalContainer() as {{ .Type }}
 }
-return null
+return null{{ .Assert }}
 {{- end }}
 
 {{/* A lazy function. */}}
@@ -25,12 +25,12 @@ return this.{{ .Var }}
 {{/* A lazy action. */}}
 {{ define "feature/basicget.lazyaction" -}}
 this.{{ .InitMethod }}()
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .Assert }}
 {{- end }}
 
 {{/* A plain field. */}}
 {{ define "feature/basicget.field" -}}
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .Assert }}
 {{- end }}
 
 {{/* A volatile feature with the getterBody annotation key. */}}

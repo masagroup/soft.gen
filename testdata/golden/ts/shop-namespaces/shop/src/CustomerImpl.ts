@@ -17,8 +17,8 @@ export class CustomerImpl extends core.EObjectImpl implements Customer {
     protected _favorite: Product | null
     protected _favoriteESet: boolean = false
     protected _name: string
-    protected _orders: core.EList<Order>
-    protected _referrals: core.EList<Customer>
+    protected _orders: core.EList<Order> | null
+    protected _referrals: core.EList<Customer> | null
     protected _referrer: Customer | null
 
     constructor() {
@@ -421,10 +421,10 @@ export class CustomerImpl extends core.EObjectImpl implements Customer {
                 return this._name != ""
             }
             case ShopConstants.CUSTOMER__ORDERS: {
-                return this._orders && !this._orders.isEmpty()
+                return this._orders != null && !this._orders.isEmpty()
             }
             case ShopConstants.CUSTOMER__REFERRALS: {
-                return this._referrals && !this._referrals.isEmpty()
+                return this._referrals != null && !this._referrals.isEmpty()
             }
             case ShopConstants.CUSTOMER__REFERRER: {
                 return this._referrer != null

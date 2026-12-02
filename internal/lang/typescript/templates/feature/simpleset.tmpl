@@ -1,7 +1,7 @@
 {{/* The setter of a feature the interface does not declare. */}}
 {{ define "feature/simpleset" -}}
 // set the value of {{ .Name }}
-{{ .Setter }}({{ .NewVar }}: {{ .Type }}) {
+{{ .Setter }}({{ .NewVar }}: {{ .ParamType }}) {
 {{ indent 1 (include (printf "feature/simpleset.%s" .SimpleSetStrategy) .) }}
 }
 {{- end }}

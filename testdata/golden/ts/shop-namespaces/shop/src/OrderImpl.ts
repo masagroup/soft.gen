@@ -13,8 +13,8 @@ import * as core from "@masagroup/ecore"
 import { Customer, Order, Product, ShopConstants, getShopPackage } from "./internal.js"
 
 export class OrderImpl extends core.EObjectImpl implements Order {
-    protected _date: Date
-    protected _products: core.EList<Product>
+    protected _date: Date | null
+    protected _products: core.EList<Product> | null
 
     constructor() {
         super()
@@ -71,11 +71,11 @@ export class OrderImpl extends core.EObjectImpl implements Order {
 
     // get the value of date
     getDate(): Date {
-        return this._date
+        return this._date!
     }
 
     // set the value of date
-    setDate(newDate: Date): void {
+    setDate(newDate: Date | null): void {
         const oldDate = this._date
         this._date = newDate
         if (this.eNotificationRequired()) {
@@ -180,7 +180,7 @@ export class OrderImpl extends core.EObjectImpl implements Order {
                 return this._date != null
             }
             case ShopConstants.ORDER__PRODUCTS: {
-                return this._products && !this._products.isEmpty()
+                return this._products != null && !this._products.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

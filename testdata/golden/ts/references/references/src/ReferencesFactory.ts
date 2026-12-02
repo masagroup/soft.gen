@@ -10,7 +10,7 @@
 // *****************************************************************************
 
 import * as ecore from "@masagroup/ecore"
-import { Child, Fixed, Husband, Item, ReferencesFactoryImpl, Root, Wife } from "./internal.js"
+import { Child, Fixed, Husband, Item, Part, ReferencesFactoryImpl, Root, Whole, Wife } from "./internal.js"
 
 export interface ReferencesFactory extends ecore.EFactory {
     createChild(): Child
@@ -23,7 +23,12 @@ export interface ReferencesFactory extends ecore.EFactory {
 
     createItem(): Item
 
+    createPart(): Part
+    createPartFromContainer(eContainer: Whole): Part
+
     createRoot(): Root
+
+    createWhole(): Whole
 
     createWife(): Wife
 }

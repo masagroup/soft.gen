@@ -86,7 +86,7 @@ describe("ShapeImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new ShapeImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.SHAPE__DRAW, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.SHAPE__DRAW, null!)).toThrow(Error)
     })
 })

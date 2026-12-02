@@ -432,6 +432,14 @@ Annotation keys of the GenTS annotation on the elements of the model:
 | operation, parameter | `nullable` | `true`: the value may be null, typed `T \| null`; without the key, an operation or a parameter is not nullable, and a single reference is when its lower bound is 0 |
 | any | `interfaceName`, `implementationName`, `extensionName`, `factoryName`, `packageName`, `constantsName`, `*FileName`, `getterName`, `setterName`, `unSetterName`, `operationName` | naming rules, as for Go |
 
+The generated code compiles with `strictNullChecks`. A single reference with
+a lower bound of 1 keeps its type `T` in the interface, but its field is
+`T | null` (null until set, as in EMF): its getter reads it with `!`, and its
+setter and basic setter take `T | null` (the reflective unset sets null); so does a single attribute of an object data type whose default is null (`Date`, not `any`). A
+list or a map built on first read is `EList<T> | null` until then (a feature map, never built, is read with `!`). The tests
+give null to a mock or an operation where the type does not allow it with
+`null!`.
+
 The generated files are fully overwritten: there are no user code regions.
 Hand-written code goes in the extensions (`<Class>Ext.ts`, `<Package>FactoryExt.ts`)
 and in the body annotations.

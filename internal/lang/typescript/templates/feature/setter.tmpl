@@ -1,7 +1,7 @@
 {{/* The setter of a feature; the variant decides how the value is stored. */}}
 {{ define "feature/setter" -}}
 // set the value of {{ .Name }}
-{{ .Setter }}({{ .NewVar }}: {{ .Type }}): void {
+{{ .Setter }}({{ .NewVar }}: {{ .ParamType }}): void {
 {{ indent 1 (include (printf "feature/setter.%s" .SetterStrategy) .) }}
 }
 {{- end }}

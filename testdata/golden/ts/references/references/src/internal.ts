@@ -16,6 +16,8 @@ export * from "./Fixed.js"
 export * from "./Item.js"
 export * from "./Husband.js"
 export * from "./Wife.js"
+export * from "./Whole.js"
+export * from "./Part.js"
 
 // enums
 
@@ -31,5 +33,7 @@ export * from "./FixedImpl.js"
 export * from "./ItemImpl.js"
 export * from "./HusbandImpl.js"
 export * from "./WifeImpl.js"
+export * from "./WholeImpl.js"
+export * from "./PartImpl.js"
 export * from "./ReferencesPackageImpl.js"
 export * from "./ReferencesFactoryImpl.js"

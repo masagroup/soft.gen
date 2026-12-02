@@ -22,8 +22,8 @@ import {
 } from "./internal.js"
 
 export class HolderImpl extends ecore.EObjectImpl implements Holder {
-    protected _attributes: ecore.EList<EAttribute>
-    protected _classes: ecore.EList<EClass>
+    protected _attributes: ecore.EList<EAttribute> | null
+    protected _classes: ecore.EList<EClass> | null
     protected _classifier: EClassifier | null
     protected _operation: EOperation | null
     protected _target: EObject | null
@@ -378,10 +378,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eIsSetFromID(featureID: number): boolean {
         switch (featureID) {
             case InheritanceConstants.HOLDER__ATTRIBUTES: {
-                return this._attributes && !this._attributes.isEmpty()
+                return this._attributes != null && !this._attributes.isEmpty()
             }
             case InheritanceConstants.HOLDER__CLASSES: {
-                return this._classes && !this._classes.isEmpty()
+                return this._classes != null && !this._classes.isEmpty()
             }
             case InheritanceConstants.HOLDER__CLASSIFIER: {
                 return this._classifier != null

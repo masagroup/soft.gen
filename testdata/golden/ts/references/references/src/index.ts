@@ -16,6 +16,8 @@ export {
     Item,
     Husband,
     Wife,
+    Whole,
+    Part,
     ReferencesPackage,
     ReferencesFactory,
     ReferencesConstants,

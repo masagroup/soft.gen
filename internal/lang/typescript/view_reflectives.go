@@ -262,7 +262,7 @@ func (s *scope) comparison(f ecore.EStructuralFeature) string {
 		return value + " != null"
 	case info.IsList:
 		if info.IsField {
-			return value + " && !" + value + ".isEmpty()"
+			return value + " != null && !" + value + ".isEmpty()"
 		}
 		return "!" + value + ".isEmpty()"
 	case info.Reference != nil && info.IsBackReference:

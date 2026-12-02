@@ -18,7 +18,9 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
     private _fixedClass!: ecore.EClass
     private _husbandClass!: ecore.EClass
     private _itemClass!: ecore.EClass
+    private _partClass!: ecore.EClass
     private _rootClass!: ecore.EClass
+    private _wholeClass!: ecore.EClass
     private _wifeClass!: ecore.EClass
 
     public static getInstance(): ReferencesPackageImpl {
@@ -74,6 +76,20 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
         return this._itemClass.getEStructuralFeatures().get(0) as ecore.EAttribute
     }
 
+    getPart(): ecore.EClass {
+        return this._partClass
+    }
+
+    getPart_Anchor(): ecore.EReference {
+        return this._partClass.getEStructuralFeatures().get(1) as ecore.EReference
+    }
+    getPart_Pin(): ecore.EReference {
+        return this._partClass.getEStructuralFeatures().get(2) as ecore.EReference
+    }
+    getPart_Whole(): ecore.EReference {
+        return this._partClass.getEStructuralFeatures().get(0) as ecore.EReference
+    }
+
     getRoot(): ecore.EClass {
         return this._rootClass
     }
@@ -109,6 +125,14 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
         return this._rootClass.getEStructuralFeatures().get(6) as ecore.EReference
     }
 
+    getWhole(): ecore.EClass {
+        return this._wholeClass
+    }
+
+    getWhole_Parts(): ecore.EReference {
+        return this._wholeClass.getEStructuralFeatures().get(0) as ecore.EReference
+    }
+
     getWife(): ecore.EClass {
         return this._wifeClass
     }
@@ -134,6 +158,11 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
         this._itemClass = ecoreFactory.createEClassFromContainerAndClassID(this, ReferencesConstants.ITEM)
         ecoreFactory.createEAttributeFromContainerAndClassID(this._itemClass, ReferencesConstants.ITEM__NAME)
 
+        this._partClass = ecoreFactory.createEClassFromContainerAndClassID(this, ReferencesConstants.PART)
+        ecoreFactory.createEReferenceFromContainerAndClassID(this._partClass, ReferencesConstants.PART__WHOLE)
+        ecoreFactory.createEReferenceFromContainerAndClassID(this._partClass, ReferencesConstants.PART__ANCHOR)
+        ecoreFactory.createEReferenceFromContainerAndClassID(this._partClass, ReferencesConstants.PART__PIN)
+
         this._rootClass = ecoreFactory.createEClassFromContainerAndClassID(this, ReferencesConstants.ROOT)
         ecoreFactory.createEReferenceFromContainerAndClassID(this._rootClass, ReferencesConstants.ROOT__CHILDREN)
         ecoreFactory.createEReferenceFromContainerAndClassID(this._rootClass, ReferencesConstants.ROOT__ITEMS)
@@ -145,6 +174,9 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
         ecoreFactory.createEReferenceFromContainerAndClassID(this._rootClass, ReferencesConstants.ROOT__LINKS)
         ecoreFactory.createEReferenceFromContainerAndClassID(this._rootClass, ReferencesConstants.ROOT__LOCALS)
         ecoreFactory.createEReferenceFromContainerAndClassID(this._rootClass, ReferencesConstants.ROOT__MARKS)
+
+        this._wholeClass = ecoreFactory.createEClassFromContainerAndClassID(this, ReferencesConstants.WHOLE)
+        ecoreFactory.createEReferenceFromContainerAndClassID(this._wholeClass, ReferencesConstants.WHOLE__PARTS)
 
         this._wifeClass = ecoreFactory.createEClassFromContainerAndClassID(this, ReferencesConstants.WIFE)
         ecoreFactory.createEReferenceFromContainerAndClassID(this._wifeClass, ReferencesConstants.WIFE__HUSBAND)
@@ -246,6 +278,62 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
             false,
             true,
             false
+        )
+
+        this.initEClass(this._partClass, "Part", "references/Part", false, false)
+        this.initEReference(
+            this.getPart_Whole(),
+            this.getWhole(),
+            this.getWhole_Parts(),
+            "whole",
+            "",
+            1,
+            1,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+        )
+        this.initEReference(
+            this.getPart_Anchor(),
+            this.getItem(),
+            null,
+            "anchor",
+            "",
+            1,
+            1,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+        )
+        this.initEReference(
+            this.getPart_Pin(),
+            this.getItem(),
+            null,
+            "pin",
+            "",
+            1,
+            1,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
         )
 
         this.initEClass(this._rootClass, "Root", "references/Root", false, false)
@@ -425,6 +513,26 @@ export class ReferencesPackageImpl extends ecore.EPackageExt implements Referenc
             false,
             true,
             true,
+            true,
+            false,
+            true
+        )
+
+        this.initEClass(this._wholeClass, "Whole", "references/Whole", false, false)
+        this.initEReference(
+            this.getWhole_Parts(),
+            this.getPart(),
+            this.getPart_Whole(),
+            "parts",
+            "",
+            0,
+            -1,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
             true,
             false,
             true

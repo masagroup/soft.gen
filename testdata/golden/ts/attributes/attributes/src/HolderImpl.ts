@@ -16,22 +16,22 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _anything: any
     protected _count: number
     protected _countESet: boolean = false
-    protected _data: Uint8Array
+    protected _data: Uint8Array | null
     protected _func: number
     protected _isEnabled: boolean
     protected _kind: any
     protected _label: string
     protected _medium: bigint
-    protected _mixed!: ecore.EList<any>
+    protected _mixed!: ecore.EList<any> | null
     protected _octet: byte
     protected _range: number
     protected _ratio: number
     protected _small: number
-    protected _tags!: ecore.EList<string>
+    protected _tags!: ecore.EList<string> | null
     protected _temperature: number
     protected _type: string
-    protected _values!: ecore.EList<number>
-    protected _when: Date
+    protected _values!: ecore.EList<number> | null
+    protected _when: Date | null
 
     constructor() {
         super()
@@ -114,11 +114,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // get the value of data
     getData(): Uint8Array {
-        return this._data
+        return this._data!
     }
 
     // set the value of data
-    setData(newData: Uint8Array): void {
+    setData(newData: Uint8Array | null): void {
         const oldData = this._data
         this._data = newData
         if (this.eNotificationRequired()) {
@@ -225,7 +225,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
         if (this._mixed == null) {
             this._mixed = null
         }
-        return this._mixed
+        return this._mixed!
     }
 
     // set the value of mixed
@@ -323,7 +323,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // isSetTags get if the value of tags is set
     isSetTags(): boolean {
-        return this._tags && !this._tags.isEmpty()
+        return this._tags != null && !this._tags.isEmpty()
     }
 
     // get the value of temperature
@@ -381,11 +381,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // get the value of when
     getWhen(): Date {
-        return this._when
+        return this._when!
     }
 
     // set the value of when
-    setWhen(newWhen: Date): void {
+    setWhen(newWhen: Date | null): void {
         const oldWhen = this._when
         this._when = newWhen
         if (this.eNotificationRequired()) {
@@ -654,7 +654,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._medium != 0
             }
             case AttributesConstants.HOLDER__MIXED: {
-                return this._mixed && !this._mixed.isEmpty()
+                return this._mixed != null && !this._mixed.isEmpty()
             }
             case AttributesConstants.HOLDER__OCTET: {
                 return this._octet != 0
@@ -669,7 +669,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._small != 0
             }
             case AttributesConstants.HOLDER__TAGS: {
-                return this._tags && !this._tags.isEmpty()
+                return this._tags != null && !this._tags.isEmpty()
             }
             case AttributesConstants.HOLDER__TEMPERATURE: {
                 return this._temperature != -273.15
@@ -678,7 +678,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._type != ""
             }
             case AttributesConstants.HOLDER__VALUES: {
-                return this._values && !this._values.isEmpty()
+                return this._values != null && !this._values.isEmpty()
             }
             case AttributesConstants.HOLDER__WHEN: {
                 return this._when != null

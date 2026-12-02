@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { MapsConstants, NamesToAnyEntry, getMapsPackage } from "./internal.js"
 
 export class NamesToAnyEntryImpl extends ecore.EObjectImpl implements NamesToAnyEntry {
-    protected _key!: ecore.EList<string>
+    protected _key!: ecore.EList<string> | null
     protected _value: any
 
     constructor() {
@@ -117,7 +117,7 @@ export class NamesToAnyEntryImpl extends ecore.EObjectImpl implements NamesToAny
     eIsSetFromID(featureID: number): boolean {
         switch (featureID) {
             case MapsConstants.NAMES_TO_ANY_ENTRY__KEY: {
-                return this._key && !this._key.isEmpty()
+                return this._key != null && !this._key.isEmpty()
             }
             case MapsConstants.NAMES_TO_ANY_ENTRY__VALUE: {
                 return this._value != null

@@ -17,11 +17,11 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     protected _isEnabled: boolean
     protected _isVisible: boolean
     protected _label: string
-    protected _mixed!: ecore.EList<any>
+    protected _mixed!: ecore.EList<any> | null
     protected _peer: Widget | null
     protected _serial: string
-    protected _settings: ecore.EMap<string, number>
-    protected _tags!: ecore.EList<string>
+    protected _settings: ecore.EMap<string, number> | null
+    protected _tags!: ecore.EList<string> | null
 
     constructor() {
         super()
@@ -177,7 +177,7 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
         if (this._mixed == null) {
             this._mixed = null
         }
-        return this._mixed
+        return this._mixed!
     }
 
     // set the value of mixed
@@ -448,7 +448,7 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
                 return this._label != ""
             }
             case AccessorsConstants.WIDGET__MIXED: {
-                return this._mixed && !this._mixed.isEmpty()
+                return this._mixed != null && !this._mixed.isEmpty()
             }
             case AccessorsConstants.WIDGET__PEER: {
                 return this._peer != null
@@ -457,10 +457,10 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
                 return this._serial != ""
             }
             case AccessorsConstants.WIDGET__SETTINGS: {
-                return this._settings && !this._settings.isEmpty()
+                return this._settings != null && !this._settings.isEmpty()
             }
             case AccessorsConstants.WIDGET__TAGS: {
-                return this._tags && !this._tags.isEmpty()
+                return this._tags != null && !this._tags.isEmpty()
             }
             case AccessorsConstants.WIDGET__VISIBLE: {
                 return this._isVisible != false

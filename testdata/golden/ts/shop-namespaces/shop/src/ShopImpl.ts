@@ -13,9 +13,9 @@ import * as core from "@masagroup/ecore"
 import { Customer, Product, Shop, ShopConstants, getShopPackage } from "./internal.js"
 
 export class ShopImpl extends core.EObjectImpl implements Shop {
-    protected _customers: core.EList<Customer>
+    protected _customers: core.EList<Customer> | null
     protected _name: string
-    protected _products: core.EList<Product>
+    protected _products: core.EList<Product> | null
 
     constructor() {
         super()
@@ -158,13 +158,13 @@ export class ShopImpl extends core.EObjectImpl implements Shop {
     eIsSetFromID(featureID: number): boolean {
         switch (featureID) {
             case ShopConstants.SHOP__CUSTOMERS: {
-                return this._customers && !this._customers.isEmpty()
+                return this._customers != null && !this._customers.isEmpty()
             }
             case ShopConstants.SHOP__NAME: {
                 return this._name != ""
             }
             case ShopConstants.SHOP__PRODUCTS: {
-                return this._products && !this._products.isEmpty()
+                return this._products != null && !this._products.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

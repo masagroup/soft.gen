@@ -97,8 +97,8 @@ describe("TreeImpl", () => {
             const mockValue = mock<NodeInternal>()
             const value = instance(mockValue)
             const l = new ImmutableEList<Node>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, anything())).thenReturn(null)
 
             // set list with new contents
@@ -106,8 +106,8 @@ describe("TreeImpl", () => {
             // checks
             expect(o.getNodes().size()).toBe(1)
             expect(o.getNodes().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, anything())).once()
         }
     })
@@ -138,8 +138,8 @@ describe("TreeImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new TreeImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(EcoreConstants.TREE__SIZE, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(EcoreConstants.TREE__SIZE, null!)).toThrow(Error)
     })
 
     test("eBasicInverseAdd", () => {
@@ -172,8 +172,8 @@ describe("TreeImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<NodeInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, anything())).thenReturn(null)
 
             o.getNodes().add(value)
