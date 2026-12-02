@@ -11,9 +11,12 @@
 this.eSetFromID({{ .ID }}, {{ .NewVar }})
 {{- end }}
 
-{{/* A container reference: the object moves to the new container. */}}
+{{/* A container reference: the object moves to the new container, which must not be the object or one of its contents (EMF "Recursive containment not allowed"). */}}
 {{ define "feature/setter.container" -}}
 if ({{ .NewVar }} != this.eInternalContainer() || ({{ .NewVar }} != null && this.eContainerFeatureID() != {{ .ID }})) {
+    if ({{ .Ecore "EcoreUtils" }}.isAncestor(this, {{ .NewVar }})) {
+        throw new Error("Recursive containment not allowed")
+    }
     let notifications: {{ .Ecore "ENotificationChain" }} | null = null
     if (this.eInternalContainer() != null) {
         notifications = this.eBasicRemoveFromContainer(notifications)

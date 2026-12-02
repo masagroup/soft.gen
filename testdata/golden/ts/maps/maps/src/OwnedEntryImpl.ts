@@ -40,6 +40,9 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
             newHolder != this.eInternalContainer() ||
             (newHolder != null && this.eContainerFeatureID() != MapsConstants.OWNED_ENTRY__HOLDER)
         ) {
+            if (ecore.EcoreUtils.isAncestor(this, newHolder)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)

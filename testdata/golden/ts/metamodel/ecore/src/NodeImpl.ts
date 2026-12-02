@@ -16,6 +16,7 @@ import {
     EObject,
     EObjectImpl,
     EcoreConstants,
+    EcoreUtils,
     EventType,
     Node,
     Notification,
@@ -64,6 +65,9 @@ export class NodeImpl extends EObjectImpl implements Node {
             newParent != this.eInternalContainer() ||
             (newParent != null && this.eContainerFeatureID() != EcoreConstants.NODE__PARENT)
         ) {
+            if (EcoreUtils.isAncestor(this, newParent)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)

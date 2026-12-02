@@ -164,6 +164,9 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
             (newShop != null &&
                 this.eContainerFeatureID() != ShopConstants.PRODUCT__SHOP)
         ) {
+            if (ecore.EcoreUtils.isAncestor(this, newShop)) {
+                throw new Error("Recursive containment not allowed")
+            }
             let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)

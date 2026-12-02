@@ -48,6 +48,7 @@ const v1AnnotationContainer = "v1 creates the annotation of a parameter in this.
 const (
 	v1DiamondImports       = "v1 imports the types a class with several super types uses from the files of its super types (Category and Shop missing)"
 	v1EcoreNamespace       = "v1 writes ecore. instead of the namespace of @masagroup/ecore in some identifiers"
+	v1RecursiveContainment = "v1 container setters accept the object itself or one of its contents as container (EMF throws Recursive containment not allowed)"
 	v1EcoreOppositeID      = "v1 passes the constant of the declaring class to eInverseAdd for an opposite of the ecore package, wrong in a class inheriting it as a non-first super type"
 	v1ImplementationModule = "v1 writes the implementations of another module by their name, without importing them"
 	v1PackageGetterName    = "v1 calls get<packageName>() instead of the getter named after the package interface, and writes a container type without its interfaceName rule"
@@ -55,13 +56,21 @@ const (
 )
 
 // shopV1Differences are the V1Differences of a shop case: Product.ts in dir,
-// and the files of more.
+// its container setters, and the files of more.
 func shopV1Differences(dir string, more map[string]string) map[string]string {
 	differences := map[string]string{dir + "/Product.ts": v1DiamondImports}
+	for file, reason := range shopContainerV1Differences(dir) {
+		differences[file] = reason
+	}
 	for file, reason := range more {
 		differences[file] = reason
 	}
 	return differences
+}
+
+// shopContainerV1Differences are the files of a shop case in dir with a container setter.
+func shopContainerV1Differences(dir string) map[string]string {
+	return map[string]string{dir + "/OrderImpl.ts": v1RecursiveContainment, dir + "/ProductImpl.ts": v1RecursiveContainment}
 }
 
 // splitV1Differences are the files of a package whose implementation is in another module.
@@ -79,7 +88,7 @@ func sharedPackages(impl string) string {
 func init() {
 	suite.Register(
 		// the models shared with Go
-		fixture{Name: "maps", Model: "maps.ecore"},
+		fixture{Name: "maps", Model: "maps.ecore", V1Differences: map[string]string{"maps/src/OwnedEntryImpl.ts": v1RecursiveContainment}},
 		fixture{Name: "shop", Model: "shop.ecore", V1Differences: shopV1Differences("shop/src", nil)},
 		fixture{Name: "shop-property", Model: "shop.ecore", V1Differences: shopV1Differences("shop/src", nil), Props: map[string]string{"accessors": "property"}},
 		fixture{Name: "shop-both", Model: "shop.ecore", V1Differences: shopV1Differences("shop/src", nil), Props: map[string]string{"accessors": "method,property"}},
@@ -103,13 +112,13 @@ func init() {
 			Props: map[string]string{"packages": sharedPackages("impl")}},
 		fixture{Name: "shop-shared-interfaces", Model: "shop.ecore", V1Differences: shopV1Differences("shop/src/shop", nil), EntryPoints: []string{"generateInterfaces"},
 			Props: map[string]string{"packageInstance": "interfaces", "packages": sharedPackages("typed"), "packageDir": "$1/src/shop"}},
-		fixture{Name: "shop-shared-typed", Model: "shop.ecore", EntryPoints: []string{"generateImplementations", "generateTests"},
+		fixture{Name: "shop-shared-typed", Model: "shop.ecore", V1Differences: shopContainerV1Differences("shop/src/typed"), EntryPoints: []string{"generateImplementations", "generateTests"},
 			Props: map[string]string{"packageInstance": "interfaces", "packages": sharedPackages("typed"), "packageDir": "$1/src/typed",
 				"paths": "shop=../shop/internal.js"}},
 		fixture{Name: "shop-shared-reflective", Model: "shop.ecore", EntryPoints: []string{"generateImplementations"},
 			Props: map[string]string{"packageInstance": "interfaces", "packages": sharedPackages("reflective"), "packageDir": "$1/src/reflective",
 				"paths": "shop=../shop/internal.js", "featureDelegation": "Reflective"}},
-		fixture{Name: "shop-shared-nocheck", Model: "shop.ecore", EntryPoints: []string{"generateImplementations"},
+		fixture{Name: "shop-shared-nocheck", Model: "shop.ecore", V1Differences: shopContainerV1Differences("shop/src/typed"), EntryPoints: []string{"generateImplementations"},
 			Props: map[string]string{"packageInstance": "interfaces", "packages": sharedPackages("typed"), "packageDir": "$1/src/typed",
 				"paths": "shop=../shop/internal.js", "checkImplementation": "false"}},
 		// the models with GenTS annotations
@@ -120,13 +129,13 @@ func init() {
 			V1Differences: map[string]string{"annotations/src/AnnotationsPackageImpl.ts": v1AnnotationContainer}},
 		fixture{Name: "attributes", Model: "ts/attributes.ecore", V1Differences: map[string]string{"attributes/src/HolderImpl.ts": v1Unparsable, "attributes/src/HolderImpl.test.ts": v1Unparsable}},
 		fixture{Name: "enums", Model: "ts/enums.ecore"},
-		fixture{Name: "inheritance", Model: "ts/inheritance.ecore"},
+		fixture{Name: "inheritance", Model: "ts/inheritance.ecore", V1Differences: map[string]string{"inheritance/src/EAttributeImpl.ts": v1RecursiveContainment, "inheritance/src/EClassImpl.ts": v1RecursiveContainment, "inheritance/src/EOperationImpl.ts": v1RecursiveContainment}},
 		fixture{Name: "lazy", Model: "ts/lazy.ecore"},
-		fixture{Name: "metamodel", Model: "ts/metamodel.ecore", V1Differences: map[string]string{"ecore/src/NodeImpl.ts": v1EcoreOppositeID}},
-		fixture{Name: "naming", Model: "ts/naming.ecore", V1Differences: map[string]string{"naming/src/Custom.struct.ts": v1PackageGetterName, "naming/src/ItemBody.ts": v1PackageGetterName, "naming/src/NamingBuilder.struct.ts": v1PackageGetterName, "naming/src/Part.check.test.ts": v1PackageGetterName, "naming/src/Part.struct.ts": v1PackageGetterName, "naming/src/Public.struct.ts": v1PackageGetterName, "naming/src/Special.struct.ts": v1PackageGetterName}},
+		fixture{Name: "metamodel", Model: "ts/metamodel.ecore", V1Differences: map[string]string{"ecore/src/NodeImpl.ts": v1EcoreOppositeID + "; " + v1RecursiveContainment}},
+		fixture{Name: "naming", Model: "ts/naming.ecore", V1Differences: map[string]string{"naming/src/Custom.struct.ts": v1PackageGetterName, "naming/src/ItemBody.ts": v1PackageGetterName, "naming/src/NamingBuilder.struct.ts": v1PackageGetterName, "naming/src/Part.check.test.ts": v1PackageGetterName, "naming/src/Part.struct.ts": v1PackageGetterName + "; " + v1RecursiveContainment, "naming/src/Public.struct.ts": v1PackageGetterName, "naming/src/Special.struct.ts": v1PackageGetterName}},
 		fixture{Name: "operations", Model: "ts/operations.ecore"},
-		fixture{Name: "references", Model: "ts/references.ecore"},
-		fixture{Name: "shopext", Model: "ts/shopext.ecore", V1Differences: splitV1Differences},
+		fixture{Name: "references", Model: "ts/references.ecore", V1Differences: map[string]string{"references/src/ChildImpl.ts": v1RecursiveContainment, "references/src/PartImpl.ts": v1RecursiveContainment}},
+		fixture{Name: "shopext", Model: "ts/shopext.ecore", V1Differences: map[string]string{"shop/src/ShopFactoryImpl.ts": v1ImplementationModule, "shop/src/ShopPackage.ts": v1ImplementationModule, "shop/src/ProductImpl.ts": v1RecursiveContainment}},
 		fixture{Name: "shopext-shared", Model: "ts/shopext.ecore", EntryPoints: []string{"generateInterfaces"},
 			Props: map[string]string{"packageInstance": "interfaces"}},
 		fixture{Name: "volatile", Model: "ts/volatile.ecore"},
