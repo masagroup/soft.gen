@@ -48,6 +48,7 @@ const v1AnnotationContainer = "v1 creates the annotation of a parameter in this.
 const (
 	v1DiamondImports       = "v1 imports the types a class with several super types uses from the files of its super types (Category and Shop missing)"
 	v1EcoreNamespace       = "v1 writes ecore. instead of the namespace of @masagroup/ecore in some identifiers"
+	v1EcoreOppositeID      = "v1 passes the constant of the declaring class to eInverseAdd for an opposite of the ecore package, wrong in a class inheriting it as a non-first super type"
 	v1ImplementationModule = "v1 writes the implementations of another module by their name, without importing them"
 	v1PackageGetterName    = "v1 calls get<packageName>() instead of the getter named after the package interface, and writes a container type without its interfaceName rule"
 	v1Unparsable           = "v1 writes a string default value unquoted and an empty test value: the file does not parse"
@@ -121,7 +122,7 @@ func init() {
 		fixture{Name: "enums", Model: "ts/enums.ecore"},
 		fixture{Name: "inheritance", Model: "ts/inheritance.ecore"},
 		fixture{Name: "lazy", Model: "ts/lazy.ecore"},
-		fixture{Name: "metamodel", Model: "ts/metamodel.ecore"},
+		fixture{Name: "metamodel", Model: "ts/metamodel.ecore", V1Differences: map[string]string{"ecore/src/NodeImpl.ts": v1EcoreOppositeID}},
 		fixture{Name: "naming", Model: "ts/naming.ecore", V1Differences: map[string]string{"naming/src/Custom.struct.ts": v1PackageGetterName, "naming/src/ItemBody.ts": v1PackageGetterName, "naming/src/NamingBuilder.struct.ts": v1PackageGetterName, "naming/src/Part.check.test.ts": v1PackageGetterName, "naming/src/Part.struct.ts": v1PackageGetterName, "naming/src/Public.struct.ts": v1PackageGetterName, "naming/src/Special.struct.ts": v1PackageGetterName}},
 		fixture{Name: "operations", Model: "ts/operations.ecore"},
 		fixture{Name: "references", Model: "ts/references.ecore"},

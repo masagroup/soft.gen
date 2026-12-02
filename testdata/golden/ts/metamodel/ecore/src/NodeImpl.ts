@@ -69,7 +69,11 @@ export class NodeImpl extends EObjectImpl implements Node {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
             if (isEObjectInternal(newParent)) {
-                notifications = newParent.eInverseAdd(this, EcoreConstants.TREE__NODES, notifications)
+                notifications = newParent.eInverseAdd(
+                    this,
+                    newParent.eClass().getFeatureID(getEcorePackage().getTree_Nodes()),
+                    notifications
+                )
             }
             notifications = this.basicSetParent(newParent, notifications)
             if (notifications != null) {
