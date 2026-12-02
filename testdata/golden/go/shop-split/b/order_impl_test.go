@@ -70,6 +70,7 @@ func TestOrderCustomerSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockCustomer(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetCustomer(), shop.CUSTOMER__ORDERS).Return(shop.CUSTOMER__ORDERS).Once()
 	mockValue.EXPECT().EInverseAdd(o, shop.CUSTOMER__ORDERS, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -88,6 +89,7 @@ func TestOrderCustomerSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetCustomer()).Once()
 	mockValue.EXPECT().EInverseRemove(o, shop.CUSTOMER__ORDERS, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetCustomer(), shop.CUSTOMER__ORDERS).Return(shop.CUSTOMER__ORDERS).Once()
 	mockValue2.EXPECT().EInverseAdd(o, shop.CUSTOMER__ORDERS, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -159,6 +161,7 @@ func TestOrderESetFromID(t *testing.T) {
 		mockValue := NewMockCustomer(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetCustomer(), shop.CUSTOMER__ORDERS).Return(shop.CUSTOMER__ORDERS).Once()
 		mockValue.EXPECT().EInverseAdd(o, shop.CUSTOMER__ORDERS, nil).Return(nil).Once()
 		o.ESetFromID(shop.ORDER__CUSTOMER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(shop.ORDER__CUSTOMER, false))

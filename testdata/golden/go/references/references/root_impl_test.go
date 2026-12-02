@@ -143,6 +143,7 @@ func TestRootFixedSet(t *testing.T) {
 
 	// first value
 	mockValue1 := NewMockFixed(t)
+	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
 	mockValue1.EXPECT().EInverseAdd(o, FIXED__OWNER, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetFixed(mockValue1)
@@ -150,7 +151,9 @@ func TestRootFixedSet(t *testing.T) {
 
 	// second value
 	mockValue2 := NewMockFixed(t)
+	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
 	mockValue1.EXPECT().EInverseRemove(o, FIXED__OWNER, nil).Return(nil).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
 	mockValue2.EXPECT().EInverseAdd(o, FIXED__OWNER, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetFixed(mockValue2)
@@ -344,6 +347,7 @@ func TestRootESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewMockChild(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetChild(), CHILD__PARENT).Return(CHILD__PARENT).Once()
 		mockValue.EXPECT().EInverseAdd(o, CHILD__PARENT, mock.Anything).Return(nil).Once()
 
 		// set list with new contents
@@ -369,11 +373,13 @@ func TestRootESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := NewMockFixed(t)
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
 		mockValue.EXPECT().EInverseAdd(o, FIXED__OWNER, nil).Return(nil).Once()
 		o.ESetFromID(ROOT__FIXED, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(ROOT__FIXED, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
 		mockValue.EXPECT().EInverseRemove(o, FIXED__OWNER, nil).Return(nil).Once()
 		o.ESetFromID(ROOT__FIXED, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
@@ -567,6 +573,7 @@ func TestRootEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockChild(t)
+		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetChild(), CHILD__PARENT).Return(CHILD__PARENT).Once()
 		mockObject.EXPECT().EInverseAdd(o, CHILD__PARENT, mock.Anything).Return(nil).Once()
 
 		l := o.GetChildren()

@@ -28,6 +28,9 @@ func Test{{ .Class }}EBasicInverseRemove(t *{{ .T }}) {
 	{
 		// initialize list with a mock object
 		mockObject := {{ .TestValue }}
+{{- if .InverseAddDerived }}
+		mockObject.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .InverseAddID }}).Return({{ .InverseAddID }}).Once()
+{{- end }}
 {{- if .InverseAddID }}
 		mockObject.EXPECT().EInverseAdd(o, {{ .InverseAddID }}, {{ .Mock }}Anything).Return(nil).Once()
 {{- end }}

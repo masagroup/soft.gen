@@ -84,7 +84,7 @@ func (h *holderImpl) GetClassifier() EClassifier {
 		if newClassifier != oldClassifier {
 			h.classifier = newClassifier
 			if h.ENotificationRequired() {
-				h.ENotify(ecore.NewNotificationByFeatureID(h, ecore.RESOLVE, HOLDER__CLASSIFIER, oldClassifier, newClassifier, ecore.NO_INDEX))
+				h.ENotify(ecore.NewNotificationByFeatureID(h.AsEObject(), ecore.RESOLVE, HOLDER__CLASSIFIER, oldClassifier, newClassifier, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -114,10 +114,10 @@ func (h *holderImpl) SetOperation(newOperation EOperation) {
 	if newOperation != h.operation {
 		var notifications ecore.ENotificationChain
 		if oldOperationInternal, _ := h.operation.(ecore.EObjectInternal); oldOperationInternal != nil {
-			notifications = oldOperationInternal.EInverseRemove(h, EOPERATION__HOLDER, notifications)
+			notifications = oldOperationInternal.EInverseRemove(h.AsEObject(), ecore.OppositeFeatureID(oldOperationInternal, func() ecore.EClass { return GetPackage().GetEOperation() }, EOPERATION__HOLDER), notifications)
 		}
 		if newOperationInternal, _ := newOperation.(ecore.EObjectInternal); newOperationInternal != nil {
-			notifications = newOperationInternal.EInverseAdd(h.AsEObject(), EOPERATION__HOLDER, notifications)
+			notifications = newOperationInternal.EInverseAdd(h.AsEObject(), ecore.OppositeFeatureID(newOperationInternal, func() ecore.EClass { return GetPackage().GetEOperation() }, EOPERATION__HOLDER), notifications)
 		}
 		notifications = h.asBasics().basicSetOperation(newOperation, notifications)
 		if notifications != nil {
@@ -149,7 +149,7 @@ func (h *holderImpl) GetTarget() EObject {
 		if newTarget != oldTarget {
 			h.target = newTarget
 			if h.ENotificationRequired() {
-				h.ENotify(ecore.NewNotificationByFeatureID(h, ecore.RESOLVE, HOLDER__TARGET, oldTarget, newTarget, ecore.NO_INDEX))
+				h.ENotify(ecore.NewNotificationByFeatureID(h.AsEObject(), ecore.RESOLVE, HOLDER__TARGET, oldTarget, newTarget, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -262,7 +262,8 @@ func (h *holderImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, not
 		msgs := notifications
 		operation := h.operation
 		if operation != nil {
-			msgs = operation.(ecore.EObjectInternal).EInverseRemove(h.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-HOLDER__OPERATION, msgs)
+			operationInternal := operation.(ecore.EObjectInternal)
+			msgs = operationInternal.EInverseRemove(h.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-HOLDER__OPERATION, msgs)
 		}
 		return h.asBasics().basicSetOperation(otherEnd.(EOperation), msgs)
 	default:

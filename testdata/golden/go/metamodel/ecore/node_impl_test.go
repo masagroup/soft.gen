@@ -87,6 +87,7 @@ func TestNodeParentSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockTree(t)
 	mockResource := NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetTree(), TREE__NODES).Return(TREE__NODES).Once()
 	mockValue.EXPECT().EInverseAdd(o, TREE__NODES, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -105,6 +106,7 @@ func TestNodeParentSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetTree()).Once()
 	mockValue.EXPECT().EInverseRemove(o, TREE__NODES, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetTree(), TREE__NODES).Return(TREE__NODES).Once()
 	mockValue2.EXPECT().EInverseAdd(o, TREE__NODES, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -157,6 +159,7 @@ func TestNodeESetFromID(t *testing.T) {
 		mockValue := NewMockTree(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetTree(), TREE__NODES).Return(TREE__NODES).Once()
 		mockValue.EXPECT().EInverseAdd(o, TREE__NODES, nil).Return(nil).Once()
 		o.ESetFromID(NODE__PARENT, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(NODE__PARENT, false))

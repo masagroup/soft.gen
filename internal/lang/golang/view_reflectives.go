@@ -46,8 +46,9 @@ type reflectiveCaseView struct {
 	// comparison of EIsSetFromID, the current value read by EBasicInverseAdd.
 	Value string
 	// RemoveID is the feature id the current other end of a single reference
-	// is removed with by EBasicInverseAdd: EOPPOSITE_FEATURE_BASE - ID for a
-	// containment (even bidirectional), else the id of the opposite.
+	// (the variable <Name>Internal) is removed with by EBasicInverseAdd:
+	// EOPPOSITE_FEATURE_BASE - ID for a containment (even bidirectional), else
+	// the id of the opposite in the class of the other end.
 	RemoveID string
 }
 
@@ -281,7 +282,7 @@ func einverseAddCase(v reflectiveCaseView, info *model.FeatureInfo) reflectiveCa
 		v.Strategy = "containerset"
 	default:
 		v.Strategy = "single"
-		v.RemoveID = v.ReverseID
+		v.RemoveID = v.InverseIDOf(v.Name + "Internal")
 		if info.IsContainment {
 			v.RemoveID = v.EOPPOSITE_FEATURE_BASE + " - " + v.ID
 		}

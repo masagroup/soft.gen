@@ -69,6 +69,7 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	// set with the mock value
 	mockValue := {{ .TestValue }}
 	mockResource := {{ .Ecore }}NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -87,6 +88,7 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	mockValue.EXPECT().EClass().Return({{ .TypeClass }}).Once()
 	mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -143,6 +145,7 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 
 	// first value
 	mockValue1 := {{ .TestValue }}
+	mockValue1.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 	mockValue1.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue1)
@@ -150,7 +153,9 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 
 	// second value
 	mockValue2 := {{ .TestValue }}
+	mockValue1.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 	mockValue1.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue2.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue2)

@@ -96,7 +96,7 @@ func (r *rootImpl) GetFavorite() Item {
 		if newFavorite != oldFavorite {
 			r.favorite = newFavorite
 			if r.ENotificationRequired() {
-				r.ENotify(ecore.NewNotificationByFeatureID(r, ecore.RESOLVE, ROOT__FAVORITE, oldFavorite, newFavorite, ecore.NO_INDEX))
+				r.ENotify(ecore.NewNotificationByFeatureID(r.AsEObject(), ecore.RESOLVE, ROOT__FAVORITE, oldFavorite, newFavorite, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -126,10 +126,10 @@ func (r *rootImpl) SetFixed(newFixed Fixed) {
 	if newFixed != r.fixed {
 		var notifications ecore.ENotificationChain
 		if oldFixedInternal, _ := r.fixed.(ecore.EObjectInternal); oldFixedInternal != nil {
-			notifications = oldFixedInternal.EInverseRemove(r, FIXED__OWNER, notifications)
+			notifications = oldFixedInternal.EInverseRemove(r.AsEObject(), ecore.OppositeFeatureID(oldFixedInternal, func() ecore.EClass { return GetPackage().GetFixed() }, FIXED__OWNER), notifications)
 		}
 		if newFixedInternal, _ := newFixed.(ecore.EObjectInternal); newFixedInternal != nil {
-			notifications = newFixedInternal.EInverseAdd(r.AsEObject(), FIXED__OWNER, notifications)
+			notifications = newFixedInternal.EInverseAdd(r.AsEObject(), ecore.OppositeFeatureID(newFixedInternal, func() ecore.EClass { return GetPackage().GetFixed() }, FIXED__OWNER), notifications)
 		}
 		notifications = r.asBasics().basicSetFixed(newFixed, notifications)
 		if notifications != nil {
@@ -207,7 +207,7 @@ func (r *rootImpl) SetOptional(newOptional Item) {
 	if newOptional != r.optional {
 		var notifications ecore.ENotificationChain
 		if oldOptionalInternal, _ := r.optional.(ecore.EObjectInternal); oldOptionalInternal != nil {
-			notifications = oldOptionalInternal.EInverseRemove(r, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, notifications)
+			notifications = oldOptionalInternal.EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, notifications)
 		}
 		if newOptionalInternal, _ := newOptional.(ecore.EObjectInternal); newOptionalInternal != nil {
 			notifications = newOptionalInternal.EInverseAdd(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, notifications)
@@ -242,7 +242,7 @@ func (r *rootImpl) GetShared() Item {
 		if newShared != oldShared {
 			r.shared = newShared
 			if r.ENotificationRequired() {
-				r.ENotify(ecore.NewNotificationByFeatureID(r, ecore.RESOLVE, ROOT__SHARED, oldShared, newShared, ecore.NO_INDEX))
+				r.ENotify(ecore.NewNotificationByFeatureID(r.AsEObject(), ecore.RESOLVE, ROOT__SHARED, oldShared, newShared, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -412,7 +412,8 @@ func (r *rootImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, notif
 		msgs := notifications
 		fixed := r.fixed
 		if fixed != nil {
-			msgs = fixed.(ecore.EObjectInternal).EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__FIXED, msgs)
+			fixedInternal := fixed.(ecore.EObjectInternal)
+			msgs = fixedInternal.EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__FIXED, msgs)
 		}
 		return r.asBasics().basicSetFixed(otherEnd.(Fixed), msgs)
 	default:

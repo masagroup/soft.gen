@@ -72,14 +72,14 @@ func (p *partStruct) WriteOwner(newOwner ItemItf) {
 			notifications = p.EBasicRemoveFromContainer(notifications)
 		}
 		if newOwnerInternal, _ := newOwner.(ecore.EObjectInternal); newOwnerInternal != nil {
-			notifications = newOwnerInternal.EInverseAdd(p.AsEObject(), ITEM__PARTS, notifications)
+			notifications = newOwnerInternal.EInverseAdd(p.AsEObject(), ecore.OppositeFeatureID(newOwnerInternal, func() ecore.EClass { return GetPackage().GetItem() }, ITEM__PARTS), notifications)
 		}
 		notifications = p.asBasics().basicWriteOwner(newOwner, notifications)
 		if notifications != nil {
 			notifications.Dispatch()
 		}
 	} else if p.ENotificationRequired() {
-		p.ENotify(ecore.NewNotificationByFeatureID(p, ecore.SET, PART__OWNER, newOwner, newOwner, ecore.NO_INDEX))
+		p.ENotify(ecore.NewNotificationByFeatureID(p.AsEObject(), ecore.SET, PART__OWNER, newOwner, newOwner, ecore.NO_INDEX))
 	}
 }
 

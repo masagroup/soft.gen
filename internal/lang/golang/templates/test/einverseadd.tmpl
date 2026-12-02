@@ -60,6 +60,9 @@ func Test{{ .Class }}EBasicInverseAdd(t *{{ .T }}) {
 {{- if .IsProxy }}
 		mockObject2.EXPECT().EIsProxy().Return(false)
 {{- end }}
+{{- if .RemoveDerived }}
+		mockObject.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .RemoveID }}).Return({{ .RemoveID }}).Once()
+{{- end }}
 		mockObject.EXPECT().EInverseRemove(o, {{ .RemoveID }}, nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, {{ .ID }}, nil)
 		{{ .Assert }}Equal(t, mockObject2, o.{{ .Getter }}())

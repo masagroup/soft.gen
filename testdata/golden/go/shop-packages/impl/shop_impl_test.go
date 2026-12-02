@@ -111,6 +111,7 @@ func TestShopESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := github_com_x_p_mock.NewMockProduct(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetProduct(), shop.PRODUCT__SHOP).Return(shop.PRODUCT__SHOP).Once()
 		mockValue.EXPECT().EInverseAdd(o, shop.PRODUCT__SHOP, github_com_stretchr_testify_mock.Anything).Return(nil).Once()
 
 		// set list with new contents
@@ -197,6 +198,7 @@ func TestShopEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := github_com_x_p_mock.NewMockProduct(t)
+		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetProduct(), shop.PRODUCT__SHOP).Return(shop.PRODUCT__SHOP).Once()
 		mockObject.EXPECT().EInverseAdd(o, shop.PRODUCT__SHOP, github_com_stretchr_testify_mock.Anything).Return(nil).Once()
 
 		l := o.GetProducts()

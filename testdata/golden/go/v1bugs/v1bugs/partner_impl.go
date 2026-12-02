@@ -63,7 +63,7 @@ func (p *partnerImpl) GetOwner() Owner {
 		if newOwner != oldOwner {
 			p.owner = newOwner
 			if p.ENotificationRequired() {
-				p.ENotify(ecore.NewNotificationByFeatureID(p, ecore.RESOLVE, PARTNER__OWNER, oldOwner, newOwner, ecore.NO_INDEX))
+				p.ENotify(ecore.NewNotificationByFeatureID(p.AsEObject(), ecore.RESOLVE, PARTNER__OWNER, oldOwner, newOwner, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -79,10 +79,10 @@ func (p *partnerImpl) SetOwner(newOwner Owner) {
 	if newOwner != p.owner {
 		var notifications ecore.ENotificationChain
 		if oldOwnerInternal, _ := p.owner.(ecore.EObjectInternal); oldOwnerInternal != nil {
-			notifications = oldOwnerInternal.EInverseRemove(p, OWNER__PARTNER, notifications)
+			notifications = oldOwnerInternal.EInverseRemove(p.AsEObject(), ecore.OppositeFeatureID(oldOwnerInternal, func() ecore.EClass { return GetPackage().GetOwner() }, OWNER__PARTNER), notifications)
 		}
 		if newOwnerInternal, _ := newOwner.(ecore.EObjectInternal); newOwnerInternal != nil {
-			notifications = newOwnerInternal.EInverseAdd(p.AsEObject(), OWNER__PARTNER, notifications)
+			notifications = newOwnerInternal.EInverseAdd(p.AsEObject(), ecore.OppositeFeatureID(newOwnerInternal, func() ecore.EClass { return GetPackage().GetOwner() }, OWNER__PARTNER), notifications)
 		}
 		notifications = p.asBasics().basicSetOwner(newOwner, notifications)
 		if notifications != nil {
@@ -152,7 +152,8 @@ func (p *partnerImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, no
 		msgs := notifications
 		owner := p.owner
 		if owner != nil {
-			msgs = owner.(ecore.EObjectInternal).EInverseRemove(p.AsEObject(), OWNER__PARTNER, msgs)
+			ownerInternal := owner.(ecore.EObjectInternal)
+			msgs = ownerInternal.EInverseRemove(p.AsEObject(), ecore.OppositeFeatureID(ownerInternal, func() ecore.EClass { return GetPackage().GetOwner() }, OWNER__PARTNER), msgs)
 		}
 		return p.asBasics().basicSetOwner(otherEnd.(Owner), msgs)
 	default:

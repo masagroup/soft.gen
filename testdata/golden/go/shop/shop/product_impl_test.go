@@ -178,6 +178,7 @@ func TestProductShopSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockShop(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetShop(), SHOP__PRODUCTS).Return(SHOP__PRODUCTS).Once()
 	mockValue.EXPECT().EInverseAdd(o, SHOP__PRODUCTS, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -196,6 +197,7 @@ func TestProductShopSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetShop()).Once()
 	mockValue.EXPECT().EInverseRemove(o, SHOP__PRODUCTS, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetShop(), SHOP__PRODUCTS).Return(SHOP__PRODUCTS).Once()
 	mockValue2.EXPECT().EInverseAdd(o, SHOP__PRODUCTS, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -297,6 +299,7 @@ func TestProductESetFromID(t *testing.T) {
 		mockValue := NewMockShop(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetShop(), SHOP__PRODUCTS).Return(SHOP__PRODUCTS).Once()
 		mockValue.EXPECT().EInverseAdd(o, SHOP__PRODUCTS, nil).Return(nil).Once()
 		o.ESetFromID(PRODUCT__SHOP, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(PRODUCT__SHOP, false))

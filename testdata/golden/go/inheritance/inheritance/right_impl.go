@@ -64,7 +64,7 @@ func (r *rightImpl) GetPartner() Left {
 		if newPartner != oldPartner {
 			r.partner = newPartner
 			if r.ENotificationRequired() {
-				r.ENotify(ecore.NewNotificationByFeatureID(r, ecore.RESOLVE, RIGHT__PARTNER, oldPartner, newPartner, ecore.NO_INDEX))
+				r.ENotify(ecore.NewNotificationByFeatureID(r.AsEObject(), ecore.RESOLVE, RIGHT__PARTNER, oldPartner, newPartner, ecore.NO_INDEX))
 			}
 		}
 	}

@@ -91,6 +91,7 @@ func TestTreeESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewMockNode(t)
 		l := NewImmutableEList([]any{mockValue})
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetNode(), NODE__PARENT).Return(NODE__PARENT).Once()
 		mockValue.EXPECT().EInverseAdd(o, NODE__PARENT, mock.Anything).Return(nil).Once()
 
 		// set list with new contents
@@ -160,6 +161,7 @@ func TestTreeEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockNode(t)
+		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetNode(), NODE__PARENT).Return(NODE__PARENT).Once()
 		mockObject.EXPECT().EInverseAdd(o, NODE__PARENT, mock.Anything).Return(nil).Once()
 
 		l := o.GetNodes()

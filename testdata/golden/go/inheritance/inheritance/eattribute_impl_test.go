@@ -89,6 +89,7 @@ func TestEAttributeHolderSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockHolder(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetHolder(), HOLDER__ATTRIBUTES).Return(HOLDER__ATTRIBUTES).Once()
 	mockValue.EXPECT().EInverseAdd(o, HOLDER__ATTRIBUTES, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -107,6 +108,7 @@ func TestEAttributeHolderSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetHolder()).Once()
 	mockValue.EXPECT().EInverseRemove(o, HOLDER__ATTRIBUTES, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetHolder(), HOLDER__ATTRIBUTES).Return(HOLDER__ATTRIBUTES).Once()
 	mockValue2.EXPECT().EInverseAdd(o, HOLDER__ATTRIBUTES, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -154,6 +156,7 @@ func TestEAttributeESetFromID(t *testing.T) {
 		mockValue := NewMockHolder(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetHolder(), HOLDER__ATTRIBUTES).Return(HOLDER__ATTRIBUTES).Once()
 		mockValue.EXPECT().EInverseAdd(o, HOLDER__ATTRIBUTES, nil).Return(nil).Once()
 		o.ESetFromID(EATTRIBUTE__HOLDER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(EATTRIBUTE__HOLDER, false))

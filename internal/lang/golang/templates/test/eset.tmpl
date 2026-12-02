@@ -19,6 +19,7 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 		mockValue := {{ .TestValue }}
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, mockValue)
 		{{ .Assert }}Equal(t, mockValue, o.EGetFromID({{ .ID }}, false))
@@ -57,6 +58,9 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 {{- if .IsProxy }}
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 {{- end }}
+{{- if .InverseAddDerived }}
+		mockValue.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .InverseAddID }}).Return({{ .InverseAddID }}).Once()
+{{- end }}
 {{- if .InverseAddID }}
 		mockValue.EXPECT().EInverseAdd(o, {{ .InverseAddID }}, {{ .Mock }}Anything).Return(nil).Once()
 {{- end }}
@@ -81,11 +85,13 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 {{ define "test/eset.bidirectional" -}}
 	{
 		mockValue := {{ .TestValue }}
+		mockValue.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, mockValue)
 		{{ .Assert }}Equal(t, mockValue, {{ .ReadBack }})
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)
 
+		mockValue.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
 		mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, nil)
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)

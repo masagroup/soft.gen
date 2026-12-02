@@ -68,6 +68,7 @@ func TestPartOwnerSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewFakeItem(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetItem(), ITEM__PARTS).Return(ITEM__PARTS).Once()
 	mockValue.EXPECT().EInverseAdd(o, ITEM__PARTS, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -86,6 +87,7 @@ func TestPartOwnerSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetItem()).Once()
 	mockValue.EXPECT().EInverseRemove(o, ITEM__PARTS, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetItem(), ITEM__PARTS).Return(ITEM__PARTS).Once()
 	mockValue2.EXPECT().EInverseAdd(o, ITEM__PARTS, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -175,6 +177,7 @@ func TestPartESetFromID(t *testing.T) {
 		mockValue := NewFakeItem(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetItem(), ITEM__PARTS).Return(ITEM__PARTS).Once()
 		mockValue.EXPECT().EInverseAdd(o, ITEM__PARTS, nil).Return(nil).Once()
 		o.ESetFromID(PART__OWNER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(PART__OWNER, false))

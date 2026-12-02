@@ -37,6 +37,13 @@ type featureView struct {
 	// opposite in its class ("" without opposite); InverseID the id given to
 	// EInverseAdd/EInverseRemove: ReverseID, else EOPPOSITE_FEATURE_BASE - ID.
 	ID, ReverseID, InverseID string
+	// OppositeClass is a function returning the class declaring the opposite
+	// ("" without opposite): ReverseID is its id there, which OppositeFeatureID
+	// maps to the class of the other end with EDerivedFeatureID (EMF passes that
+	// class to eInverseAdd, which calls eDerivedStructuralFeatureID). A function,
+	// called once the ecore package is built: the setters of the ecore package
+	// run while it builds.
+	OppositeClass string
 	// Default is the default value of an attribute ("" when many), nil for a
 	// reference (v1 getDefaultValue).
 	Default string
@@ -125,8 +132,10 @@ func (g *gen) featureView(c ecore.EClass, f ecore.EStructuralFeature, scope *fil
 		v.Cast = ".(" + v.Type + ")"
 	}
 	if info.Opposite != nil {
-		v.ReverseID = g.featureID(info.Opposite.GetEContainingClass(), info.Opposite, scope)
+		oppositeClass := info.Opposite.GetEContainingClass()
+		v.ReverseID = g.featureID(oppositeClass, info.Opposite, scope)
 		v.InverseID = v.ReverseID
+		v.OppositeClass = "func() " + e.EClass + " { return " + scope.qualify(g.packageInstance(oppositeClass.GetEPackage())) + "." + g.reflectiveGetterName(oppositeClass) + "() }"
 	} else {
 		v.InverseID = e.EOPPOSITE_FEATURE_BASE + " - " + v.ID
 	}
@@ -278,6 +287,18 @@ func (g *gen) setterStrategy(v *featureView, c ecore.EClass, info *model.Feature
 // scopeless returns an ecore identifier next to the already qualified ones:
 // the package alias of EClass with the identifier (CheckSameImplementation is
 // not an identifier of the ecoreNames table).
+// InverseIDOf is the id given to EInverseAdd/EInverseRemove of the other end
+// held by the variable other: the id of the opposite in the class of other,
+// which differs from ReverseID when other inherits the class declaring the
+// opposite from a super type other than its first one; InverseID without
+// opposite.
+func (v *featureView) InverseIDOf(other string) string {
+	if v.OppositeClass == "" {
+		return v.InverseID
+	}
+	return v.OppositeFeatureID + "(" + other + ", " + v.OppositeClass + ", " + v.ReverseID + ")"
+}
+
 func (v *featureView) scopeless(identifier string) string {
 	return identifierPackagePrefix(v.EClass) + identifier
 }

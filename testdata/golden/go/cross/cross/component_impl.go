@@ -84,7 +84,7 @@ func (c *ComponentImpl) GetOwner() base.NamedElement {
 		if newOwner != oldOwner {
 			c.owner = newOwner
 			if c.ENotificationRequired() {
-				c.ENotify(ecore.NewNotificationByFeatureID(c, ecore.RESOLVE, COMPONENT__OWNER, oldOwner, newOwner, ecore.NO_INDEX))
+				c.ENotify(ecore.NewNotificationByFeatureID(c.AsEObject(), ecore.RESOLVE, COMPONENT__OWNER, oldOwner, newOwner, ecore.NO_INDEX))
 			}
 		}
 	}

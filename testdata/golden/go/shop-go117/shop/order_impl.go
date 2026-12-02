@@ -73,14 +73,14 @@ func (o *orderImpl) SetCustomer(newCustomer Customer) {
 			notifications = o.EBasicRemoveFromContainer(notifications)
 		}
 		if newCustomerInternal, _ := newCustomer.(ecore.EObjectInternal); newCustomerInternal != nil {
-			notifications = newCustomerInternal.EInverseAdd(o.AsEObject(), CUSTOMER__ORDERS, notifications)
+			notifications = newCustomerInternal.EInverseAdd(o.AsEObject(), ecore.OppositeFeatureID(newCustomerInternal, func() ecore.EClass { return GetPackage().GetCustomer() }, CUSTOMER__ORDERS), notifications)
 		}
 		notifications = o.asBasics().basicSetCustomer(newCustomer, notifications)
 		if notifications != nil {
 			notifications.Dispatch()
 		}
 	} else if o.ENotificationRequired() {
-		o.ENotify(ecore.NewNotificationByFeatureID(o, ecore.SET, ORDER__CUSTOMER, newCustomer, newCustomer, ecore.NO_INDEX))
+		o.ENotify(ecore.NewNotificationByFeatureID(o.AsEObject(), ecore.SET, ORDER__CUSTOMER, newCustomer, newCustomer, ecore.NO_INDEX))
 	}
 }
 

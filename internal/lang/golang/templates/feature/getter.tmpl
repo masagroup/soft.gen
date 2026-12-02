@@ -28,7 +28,7 @@ func ({{ .Receiver }} *{{ .Impl }}) {{ .Getter }}() {{ .Type }} {
 		if {{ .NewVar }} != {{ .OldVar }} {
 			{{ .Receiver }}.{{ .Var }} = {{ .NewVar }}
 			if {{ .Receiver }}.ENotificationRequired() {
-				{{ .Receiver }}.ENotify({{ .NewNotificationByFeatureID }}({{ .Receiver }}, {{ .RESOLVE }}, {{ .ID }}, {{ .OldVar }}, {{ .NewVar }}, {{ .NO_INDEX }}))
+				{{ .Receiver }}.ENotify({{ .NewNotificationByFeatureID }}({{ .Receiver }}.AsEObject(), {{ .RESOLVE }}, {{ .ID }}, {{ .OldVar }}, {{ .NewVar }}, {{ .NO_INDEX }}))
 			}
 		}
 	}

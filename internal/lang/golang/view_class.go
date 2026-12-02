@@ -67,6 +67,7 @@ func (g *gen) interfaceFile(c ecore.EClass) []engine.File {
 type ecoreNames struct {
 	EObject, EClass, EList, EFactory, ENotificationChain, EObjectInternal, EObjectList, ENotifyingList string
 	NewNotificationByFeatureID, SET, UNSET, RESOLVE, NO_INDEX, EOPPOSITE_FEATURE_BASE                  string
+	OppositeFeatureID                                                                                  string
 }
 
 // ecoreNames qualifies the ecore identifiers for the scope.
@@ -79,6 +80,7 @@ func (g *gen) ecoreNames(scope *fileScope) ecoreNames {
 		NewNotificationByFeatureID: q("NewNotificationByFeatureID"),
 		SET:                        q("SET"), UNSET: q("UNSET"), RESOLVE: q("RESOLVE"), NO_INDEX: q("NO_INDEX"),
 		EOPPOSITE_FEATURE_BASE: q("EOPPOSITE_FEATURE_BASE"),
+		OppositeFeatureID:      q("OppositeFeatureID"),
 	}
 }
 

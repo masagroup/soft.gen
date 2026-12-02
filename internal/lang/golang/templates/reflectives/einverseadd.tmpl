@@ -46,7 +46,8 @@ func ({{ .Receiver }} *{{ .Impl }}) EBasicInverseAdd(otherEnd {{ .EObject }}, fe
 		msgs := notifications
 		{{ .Name }} := {{ .Value }}
 		if {{ .Name }} != nil {
-			msgs = {{ .Name }}.({{ .EObjectInternal }}).EInverseRemove({{ .Receiver }}.AsEObject(), {{ .RemoveID }}, msgs)
+			{{ .Name }}Internal := {{ .Name }}.({{ .EObjectInternal }})
+			msgs = {{ .Name }}Internal.EInverseRemove({{ .Receiver }}.AsEObject(), {{ .RemoveID }}, msgs)
 		}
 		return {{ .Receiver }}.asBasics().{{ .BasicSetter }}(otherEnd.({{ .Type }}), msgs)
 {{- end }}

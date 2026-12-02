@@ -68,6 +68,7 @@ func TestChildParentSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockRoot(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetRoot(), ROOT__CHILDREN).Return(ROOT__CHILDREN).Once()
 	mockValue.EXPECT().EInverseAdd(o, ROOT__CHILDREN, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -86,6 +87,7 @@ func TestChildParentSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetRoot()).Once()
 	mockValue.EXPECT().EInverseRemove(o, ROOT__CHILDREN, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetRoot(), ROOT__CHILDREN).Return(ROOT__CHILDREN).Once()
 	mockValue2.EXPECT().EInverseAdd(o, ROOT__CHILDREN, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -127,6 +129,7 @@ func TestChildESetFromID(t *testing.T) {
 		mockValue := NewMockRoot(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetRoot(), ROOT__CHILDREN).Return(ROOT__CHILDREN).Once()
 		mockValue.EXPECT().EInverseAdd(o, ROOT__CHILDREN, nil).Return(nil).Once()
 		o.ESetFromID(CHILD__PARENT, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(CHILD__PARENT, false))
