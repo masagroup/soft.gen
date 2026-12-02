@@ -1,6 +1,6 @@
 {{/* The basic setter of a bidirectional or containment reference: stores the value, chains the notification. */}}
 {{ define "feature/basicset" -}}
-{{ .BasicSetter }}({{ .NewVar }}: {{ .Type }}, msgs: {{ .Ecore "ENotificationChain" }} | null): {{ .Ecore "ENotificationChain" }} | null {
+{{ .BasicSetter }}({{ .NewVar }}: {{ .ParamType }}, msgs: {{ .Ecore "ENotificationChain" }} | null): {{ .Ecore "ENotificationChain" }} | null {
 {{ indent 1 (include (printf "feature/basicset.%s" .BasicSetterStrategy) .) }}
 }
 {{- end }}

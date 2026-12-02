@@ -125,7 +125,7 @@ describe("DocumentImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new DocumentImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(AnnotationsConstants.DOCUMENT__RENDER_FORMAT_EINT, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(AnnotationsConstants.DOCUMENT__RENDER_FORMAT_EINT, null!)).toThrow(Error)
     })
 })

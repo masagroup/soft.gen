@@ -192,7 +192,7 @@ describe("ProductImpl", () => {
 
         // set value
         when(mockValue.eClass()).thenReturn(getShopPackage().getShop())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setShop(value)
@@ -218,9 +218,9 @@ describe("ProductImpl", () => {
         reset(mockValue)
         reset(mockResource)
         when(mockValue.eClass()).thenReturn(getShopPackage().getShop())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getShopPackage().getShop())
-        when(mockOther.eStaticClass()).thenReturn(null)
+        when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseRemove(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         when(mockOther.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
@@ -347,7 +347,7 @@ describe("ProductImpl", () => {
             const mockValue = mock<ShopInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getShopPackage().getShop())
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
             when(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
@@ -400,9 +400,9 @@ describe("ProductImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new ProductImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__CLEAR_LABEL, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__DESCRIBE_ESTRING, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__CLEAR_LABEL, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__DESCRIBE_ESTRING, null!)).toThrow(Error)
     })
 
     test("eBasicInverseAdd", () => {
@@ -417,8 +417,8 @@ describe("ProductImpl", () => {
         {
             const mockValue = mock<ShopInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eResource()).thenReturn(null)
             when(mockValue.eIsProxy()).thenReturn(false)
             o.eBasicInverseAdd(value, ShopConstants.PRODUCT__SHOP, null)

@@ -48,4 +48,16 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="friend" eType="#//Husband"
         eOpposite="#//Husband/friends"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Whole">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="parts" upperBound="-1"
+        eType="#//Part" containment="true" eOpposite="#//Part/whole"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Part">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="whole" lowerBound="1"
+        eType="#//Whole" eOpposite="#//Whole/parts"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="anchor" lowerBound="1"
+        eType="#//Item"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pin" lowerBound="1"
+        eType="#//Item" resolveProxies="false"/>
+  </eClassifiers>
 </ecore:EPackage>

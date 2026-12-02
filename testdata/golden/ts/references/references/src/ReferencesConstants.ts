@@ -17,7 +17,7 @@ export class ReferencesConstants {
     public static readonly eNS_PREFIX: string = "references"
 
     // ROOT is the meta object id for the class Root.
-    public static readonly ROOT: number = 6
+    public static readonly ROOT: number = 8
 
     // ROOT__CHILDREN is the feature id for the Root 'Children' containment reference list.
     public static readonly ROOT__CHILDREN: number = 0
@@ -120,4 +120,34 @@ export class ReferencesConstants {
 
     // WIFE_OPERATION_COUNT is the number of WIFE_OPERATION_COUNT.
     public static readonly WIFE_OPERATION_COUNT: number = 0
+
+    // WHOLE is the meta object id for the class Whole.
+    public static readonly WHOLE: number = 6
+
+    // WHOLE__PARTS is the feature id for the Whole 'Parts' containment reference list.
+    public static readonly WHOLE__PARTS: number = 0
+
+    // WHOLE_FEATURE_COUNT is the number of structural features of the class Whole.
+    public static readonly WHOLE_FEATURE_COUNT: number = 1
+
+    // WHOLE_OPERATION_COUNT is the number of WHOLE_OPERATION_COUNT.
+    public static readonly WHOLE_OPERATION_COUNT: number = 0
+
+    // PART is the meta object id for the class Part.
+    public static readonly PART: number = 7
+
+    // PART__WHOLE is the feature id for the Part 'Whole' container reference.
+    public static readonly PART__WHOLE: number = 0
+
+    // PART__ANCHOR is the feature id for the Part 'Anchor' reference.
+    public static readonly PART__ANCHOR: number = 1
+
+    // PART__PIN is the feature id for the Part 'Pin' reference.
+    public static readonly PART__PIN: number = 2
+
+    // PART_FEATURE_COUNT is the number of structural features of the class Part.
+    public static readonly PART_FEATURE_COUNT: number = 3
+
+    // PART_OPERATION_COUNT is the number of PART_OPERATION_COUNT.
+    public static readonly PART_OPERATION_COUNT: number = 0
 }

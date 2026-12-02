@@ -16,7 +16,7 @@ return this.eGetFromID({{ .ID }}, true) as {{ .Type }}
 if (this.eContainerFeatureID() == {{ .ID }}) {
     return this.eContainer() as {{ .Type }}
 }
-return null
+return null{{ .Assert }}
 {{- end }}
 
 {{/* A single proxy reference: resolved on read, with a RESOLVE notification. */}}
@@ -31,7 +31,7 @@ if (this.{{ .Var }} != null && this.{{ .Var }}.eIsProxy()) {
         }
     }
 }
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .Assert }}
 {{- end }}
 
 {{/* A lazy function: the initializer returns the value of an unset field. */}}
@@ -45,7 +45,7 @@ return this.{{ .Var }}
 {{/* A lazy action: the initializer is called on every read. */}}
 {{ define "feature/getter.lazyaction" -}}
 this.{{ .InitMethod }}()
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .Assert }}
 {{- end }}
 
 {{/* A list or a map, built on first read. */}}
@@ -58,7 +58,7 @@ return this.{{ .Var }}
 
 {{/* A plain field. */}}
 {{ define "feature/getter.field" -}}
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .Assert }}
 {{- end }}
 
 {{/* A volatile feature with the getterBody annotation key. */}}

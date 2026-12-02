@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { Husband, ReferencesConstants, Wife, getReferencesPackage } from "./internal.js"
 
 export class HusbandImpl extends ecore.EObjectImpl implements Husband {
-    protected _friends: ecore.EList<Wife>
+    protected _friends: ecore.EList<Wife> | null
     protected _wife: Wife | null
 
     constructor() {
@@ -210,7 +210,7 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
     eIsSetFromID(featureID: number): boolean {
         switch (featureID) {
             case ReferencesConstants.HUSBAND__FRIENDS: {
-                return this._friends && !this._friends.isEmpty()
+                return this._friends != null && !this._friends.isEmpty()
             }
             case ReferencesConstants.HUSBAND__WIFE: {
                 return this._wife != null

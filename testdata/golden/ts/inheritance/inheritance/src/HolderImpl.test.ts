@@ -76,7 +76,7 @@ describe("HolderImpl", () => {
         const mockURI = new ecore.URI("test:///uri")
         const mockResolved = mock<EClassifierInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -125,7 +125,7 @@ describe("HolderImpl", () => {
         const mockValue = mock<EOperationInternal>()
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getInheritancePackage().getEOperation())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
         o.setOperation(value)
         verify(mockAdapter.notifyChanged(anything())).once()
@@ -142,9 +142,9 @@ describe("HolderImpl", () => {
         reset(mockAdapter)
         reset(mockValue)
         when(mockOther.eClass()).thenReturn(getInheritancePackage().getEOperation())
-        when(mockOther.eStaticClass()).thenReturn(null)
+        when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getInheritancePackage().getEOperation())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseRemove(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
         when(mockOther.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
         o.setOperation(other)
@@ -219,7 +219,7 @@ describe("HolderImpl", () => {
         const mockURI = new ecore.URI("test:///uri")
         const mockResolved = mock<EObjectInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -279,8 +279,8 @@ describe("HolderImpl", () => {
             const mockValue = mock<EAttributeInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<EAttribute>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, anything())).thenReturn(null)
 
             // set list with new contents
@@ -288,8 +288,8 @@ describe("HolderImpl", () => {
             // checks
             expect(o.getAttributes().size()).toBe(1)
             expect(o.getAttributes().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, anything())).once()
         }
 
@@ -298,8 +298,8 @@ describe("HolderImpl", () => {
             const mockValue = mock<EClassInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<EClass>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, anything())).thenReturn(null)
 
             // set list with new contents
@@ -307,8 +307,8 @@ describe("HolderImpl", () => {
             // checks
             expect(o.getClasses().size()).toBe(1)
             expect(o.getClasses().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, anything())).once()
         }
 
@@ -322,7 +322,7 @@ describe("HolderImpl", () => {
             const mockValue = mock<EOperationInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getInheritancePackage().getEOperation())
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
             o.eSetFromID(InheritanceConstants.HOLDER__OPERATION, value)
             expect(o.eGetFromID(InheritanceConstants.HOLDER__OPERATION, false)).toBe(value)
@@ -401,8 +401,8 @@ describe("HolderImpl", () => {
         {
             const mockValue = mock<EOperationInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             o.eBasicInverseAdd(value, InheritanceConstants.HOLDER__OPERATION, null)
             expect(o.getOperation()).toBe(value)
 
@@ -430,8 +430,8 @@ describe("HolderImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<EAttributeInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, anything())).thenReturn(null)
 
             o.getAttributes().add(value)
@@ -446,8 +446,8 @@ describe("HolderImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<EClassInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, anything())).thenReturn(null)
 
             o.getClasses().add(value)

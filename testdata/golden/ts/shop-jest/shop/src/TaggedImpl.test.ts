@@ -89,8 +89,8 @@ describe("TaggedImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new TaggedImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__CLEAR_LABEL, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__DESCRIBE_ESTRING, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__CLEAR_LABEL, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(ShopConstants.TAGGED__DESCRIBE_ESTRING, null!)).toThrow(Error)
     })
 })

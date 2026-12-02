@@ -22,15 +22,15 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _kind: any
     protected _label: string
     protected _medium: bigint
-    protected _mixed!: ecore.EList<any>
+    protected _mixed!: ecore.EList<any> | null
     protected _octet: byte
     protected _range: number
     protected _ratio: number
     protected _small: number
-    protected _tags!: ecore.EList<string>
+    protected _tags!: ecore.EList<string> | null
     protected _temperature: number
     protected _type: string
-    protected _values!: ecore.EList<number>
+    protected _values!: ecore.EList<number> | null
     protected _when: Date
 
     constructor() {
@@ -323,7 +323,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // isSetTags get if the value of tags is set
     isSetTags(): boolean {
-        return this._tags && !this._tags.isEmpty()
+        return this._tags != null && !this._tags.isEmpty()
     }
 
     // get the value of temperature
@@ -654,7 +654,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._medium != 0
             }
             case AttributesConstants.HOLDER__MIXED: {
-                return this._mixed && !this._mixed.isEmpty()
+                return this._mixed != null && !this._mixed.isEmpty()
             }
             case AttributesConstants.HOLDER__OCTET: {
                 return this._octet != 0
@@ -669,7 +669,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._small != 0
             }
             case AttributesConstants.HOLDER__TAGS: {
-                return this._tags && !this._tags.isEmpty()
+                return this._tags != null && !this._tags.isEmpty()
             }
             case AttributesConstants.HOLDER__TEMPERATURE: {
                 return this._temperature != -273.15
@@ -678,7 +678,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._type != ""
             }
             case AttributesConstants.HOLDER__VALUES: {
-                return this._values && !this._values.isEmpty()
+                return this._values != null && !this._values.isEmpty()
             }
             case AttributesConstants.HOLDER__WHEN: {
                 return this._when != null

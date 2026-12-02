@@ -19,10 +19,14 @@ import {
     HusbandImpl,
     Item,
     ItemImpl,
+    Part,
+    PartImpl,
     ReferencesConstants,
     ReferencesFactory,
     Root,
     RootImpl,
+    Whole,
+    WholeImpl,
     Wife,
     WifeImpl
 } from "./internal.js"
@@ -51,6 +55,10 @@ export class ReferencesFactoryImpl extends ecore.EFactoryExt implements Referenc
                 return this.createHusband()
             case ReferencesConstants.WIFE:
                 return this.createWife()
+            case ReferencesConstants.WHOLE:
+                return this.createWhole()
+            case ReferencesConstants.PART:
+                return this.createPart()
             default:
                 throw new Error(`create: ${eClass.getClassifierID()} not found`)
         }
@@ -94,6 +102,22 @@ export class ReferencesFactoryImpl extends ecore.EFactoryExt implements Referenc
 
     createWife(): Wife {
         return new WifeImpl()
+    }
+
+    createWhole(): Whole {
+        return new WholeImpl()
+    }
+
+    createPart(): Part {
+        return new PartImpl()
+    }
+
+    createPartFromContainer(eContainer: Whole): Part {
+        const element = this.createPart()
+        if (eContainer != null) {
+            eContainer.getParts().add(element)
+        }
+        return element
     }
 
     createFromString(eDataType: ecore.EDataType, literalValue: string): any {

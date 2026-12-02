@@ -54,7 +54,7 @@ expect(() => o.eSetFromID({{ .ID }}, null)).toThrow(Error)
 {
     {{ indent 1 (.TestValue "value") | trimLeft }}
     when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
-    when(mockValue.eStaticClass()).thenReturn(null)
+    when(mockValue.eStaticClass()).thenReturn(null!)
     when(mockValue.eIsProxy()).thenReturn(false)
     when(mockValue.eResource()).thenReturn(null)
     when(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
@@ -115,7 +115,7 @@ expect(() => o.eSetFromID({{ .ID }}, null)).toThrow(Error)
 {
     {{ indent 1 (.TestValue "value") | trimLeft }}
     when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
-    when(mockValue.eStaticClass()).thenReturn(null)
+    when(mockValue.eStaticClass()).thenReturn(null!)
     when(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
     o.eSetFromID({{ .ID }}, value)
     expect(o.eGetFromID({{ .ID }}, false)).toBe(value)
@@ -126,8 +126,8 @@ expect(() => o.eSetFromID({{ .ID }}, null)).toThrow(Error)
 {{ define "tests/reflectives.eset.containment" -}}
 {
     {{ indent 1 (.TestValue "value") | trimLeft }}
-    when(mockValue.eClass()).thenReturn(null)
-    when(mockValue.eStaticClass()).thenReturn(null)
+    when(mockValue.eClass()).thenReturn(null!)
+    when(mockValue.eStaticClass()).thenReturn(null!)
     when(mockValue.eInverseAdd(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, anything())).thenReturn(null)
     o.eSetFromID({{ .ID }}, value)
     expect(o.eGetFromID({{ .ID }}, false)).toBe(value)
@@ -193,7 +193,7 @@ test("eUnsetFromID", () => {
 {{ define "tests/reflectives.einvoke" -}}
 test("eInvokeFromID", () => {
     const o = new {{ .Class }}()
-    expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
+    expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
 {{ indent 1 (lines .Lines) }}
 })
 {{- end }}
@@ -228,8 +228,8 @@ test("eBasicInverseAdd", () => {
 {{ define "tests/reflectives.einverseadd.container" -}}
 {
     {{ indent 1 (.TestValue "value") | trimLeft }}
-    when(mockValue.eClass()).thenReturn(null)
-    when(mockValue.eStaticClass()).thenReturn(null)
+    when(mockValue.eClass()).thenReturn(null!)
+    when(mockValue.eStaticClass()).thenReturn(null!)
     when(mockValue.eResource()).thenReturn(null)
     when(mockValue.eIsProxy()).thenReturn(false)
     o.eBasicInverseAdd(value, {{ .ID }}, null)
@@ -253,8 +253,8 @@ test("eBasicInverseAdd", () => {
 {{ define "tests/reflectives.einverseadd.reference" -}}
 {
     {{ indent 1 (.TestValue "value") | trimLeft }}
-    when(mockValue.eClass()).thenReturn(null)
-    when(mockValue.eStaticClass()).thenReturn(null)
+    when(mockValue.eClass()).thenReturn(null!)
+    when(mockValue.eStaticClass()).thenReturn(null!)
 {{- if .IsProxy }}
     when(mockValue.eIsProxy()).thenReturn(false)
 {{- end }}

@@ -33,9 +33,9 @@ describe("GreeterImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new GreeterImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.GREETER__FIND_GREETER, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.GREETER__GREET_ESTRING, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(OperationsConstants.GREETER__WAVE, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.GREETER__FIND_GREETER, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.GREETER__GREET_ESTRING, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(OperationsConstants.GREETER__WAVE, null!)).toThrow(Error)
     })
 })

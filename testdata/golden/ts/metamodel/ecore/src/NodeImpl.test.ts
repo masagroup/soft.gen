@@ -89,7 +89,7 @@ describe("NodeImpl", () => {
 
         // set value
         when(mockValue.eClass()).thenReturn(getEcorePackage().getTree())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setParent(value)
@@ -115,9 +115,9 @@ describe("NodeImpl", () => {
         reset(mockValue)
         reset(mockResource)
         when(mockValue.eClass()).thenReturn(getEcorePackage().getTree())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getEcorePackage().getTree())
-        when(mockOther.eStaticClass()).thenReturn(null)
+        when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseRemove(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         when(mockOther.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
@@ -189,7 +189,7 @@ describe("NodeImpl", () => {
             const mockValue = mock<TreeInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getEcorePackage().getTree())
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
             when(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
@@ -224,8 +224,8 @@ describe("NodeImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new NodeImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(EcoreConstants.NODE__DESCRIBE_EINT, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(EcoreConstants.NODE__DESCRIBE_EINT, null!)).toThrow(Error)
     })
 
     test("eBasicInverseAdd", () => {
@@ -240,8 +240,8 @@ describe("NodeImpl", () => {
         {
             const mockValue = mock<TreeInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eResource()).thenReturn(null)
             when(mockValue.eIsProxy()).thenReturn(false)
             o.eBasicInverseAdd(value, EcoreConstants.NODE__PARENT, null)

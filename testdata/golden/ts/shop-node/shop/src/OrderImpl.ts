@@ -14,7 +14,7 @@ import { Customer, Order, Product, ShopConstants, getShopPackage } from "./inter
 
 export class OrderImpl extends ecore.EObjectImpl implements Order {
     protected _date: Date
-    protected _products: ecore.EList<Product>
+    protected _products: ecore.EList<Product> | null
 
     constructor() {
         super()
@@ -186,7 +186,7 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
                 return this._date != null
             }
             case ShopConstants.ORDER__PRODUCTS: {
-                return this._products && !this._products.isEmpty()
+                return this._products != null && !this._products.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

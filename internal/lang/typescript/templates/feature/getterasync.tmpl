@@ -23,7 +23,7 @@ if (this.{{ .Var }} != null && this.{{ .Var }}.eIsProxy()) {
         }
     }
 }
-return this.{{ .Var }}
+return this.{{ .Var }}{{ .Assert }}
 {{- end }}
 
 {{/* A volatile proxy. */}}

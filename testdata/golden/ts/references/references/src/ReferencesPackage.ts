@@ -39,6 +39,16 @@ export interface ReferencesPackage extends ecore.EPackage {
     // Returns the meta object for the Name
     getItem_Name(): ecore.EAttribute
 
+    // Returns the meta object for the Part
+    getPart(): ecore.EClass
+
+    // Returns the meta object for the Anchor
+    getPart_Anchor(): ecore.EReference
+    // Returns the meta object for the Pin
+    getPart_Pin(): ecore.EReference
+    // Returns the meta object for the Whole
+    getPart_Whole(): ecore.EReference
+
     // Returns the meta object for the Root
     getRoot(): ecore.EClass
 
@@ -62,6 +72,12 @@ export interface ReferencesPackage extends ecore.EPackage {
     getRoot_Optional(): ecore.EReference
     // Returns the meta object for the Shared
     getRoot_Shared(): ecore.EReference
+
+    // Returns the meta object for the Whole
+    getWhole(): ecore.EClass
+
+    // Returns the meta object for the Parts
+    getWhole_Parts(): ecore.EReference
 
     // Returns the meta object for the Wife
     getWife(): ecore.EClass

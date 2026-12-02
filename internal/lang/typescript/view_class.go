@@ -64,7 +64,7 @@ func (g *gen) implementationFile(c ecore.EClass) engine.File {
 	}
 	var declarations, initializations []string
 	for _, fv := range fields {
-		declarations = append(declarations, "protected "+fv.Var+fv.definite()+": "+fv.Type())
+		declarations = append(declarations, "protected "+fv.Var+fv.definite()+": "+fv.FieldType())
 		if fv.ESetVar != "" {
 			declarations = append(declarations, "protected "+fv.ESetVar+": boolean = false")
 		}

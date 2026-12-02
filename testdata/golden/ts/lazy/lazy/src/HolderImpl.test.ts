@@ -266,16 +266,16 @@ describe("HolderImpl", () => {
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
             when(mockValue.eIsProxy()).thenReturn(false)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
 
             // set list with new contents
             o.eSetFromID(LazyConstants.HOLDER__CACHE, l)
             // checks
             expect(o.getCache().size()).toBe(1)
             expect(o.getCache().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
         }
 
         {
@@ -295,8 +295,8 @@ describe("HolderImpl", () => {
             const mockValue = mock<ItemInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, anything())
             ).thenReturn(null)
@@ -306,8 +306,8 @@ describe("HolderImpl", () => {
             // checks
             expect(o.getItems().size()).toBe(1)
             expect(o.getItems().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, anything())
             ).once()
@@ -319,16 +319,16 @@ describe("HolderImpl", () => {
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
             when(mockValue.eIsProxy()).thenReturn(false)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
 
             // set list with new contents
             o.eSetFromID(LazyConstants.HOLDER__LINKS, l)
             // checks
             expect(o.getLinks().size()).toBe(1)
             expect(o.getLinks().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
         }
 
         {
@@ -442,8 +442,8 @@ describe("HolderImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<ItemInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, anything())
             ).thenReturn(null)

@@ -14,7 +14,7 @@ import { Product, Shop, ShopConstants, getShopPackage } from "./internal.js"
 
 export class ShopImpl extends ecore.EObjectImpl implements Shop {
     protected _name: string
-    protected _products: ecore.EList<Product>
+    protected _products: ecore.EList<Product> | null
 
     constructor() {
         super()
@@ -122,7 +122,7 @@ export class ShopImpl extends ecore.EObjectImpl implements Shop {
                 return this._name != ""
             }
             case ShopConstants.SHOP__PRODUCTS: {
-                return this._products && !this._products.isEmpty()
+                return this._products != null && !this._products.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

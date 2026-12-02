@@ -53,7 +53,7 @@ describe("OrderImpl", () => {
 
         // set value
         when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setCustomer(value)
@@ -79,9 +79,9 @@ describe("OrderImpl", () => {
         reset(mockValue)
         reset(mockResource)
         when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getShopPackage().getCustomer())
-        when(mockOther.eStaticClass()).thenReturn(null)
+        when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         when(mockOther.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
@@ -182,7 +182,7 @@ describe("OrderImpl", () => {
             const mockValue = mock<CustomerInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
             when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
@@ -203,16 +203,16 @@ describe("OrderImpl", () => {
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Product>([value])
             when(mockValue.eIsProxy()).thenReturn(false)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
 
             // set list with new contents
             o.eSetFromID(ShopConstants.ORDER__PRODUCTS, l)
             // checks
             expect(o.getProducts().size()).toBe(1)
             expect(o.getProducts().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
         }
     })
 
@@ -257,8 +257,8 @@ describe("OrderImpl", () => {
         {
             const mockValue = mock<CustomerInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eResource()).thenReturn(null)
             when(mockValue.eIsProxy()).thenReturn(false)
             o.eBasicInverseAdd(value, ShopConstants.ORDER__CUSTOMER, null)

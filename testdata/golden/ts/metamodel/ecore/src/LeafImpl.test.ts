@@ -63,7 +63,7 @@ describe("LeafImpl", () => {
         const mockURI = new URI("test:///uri")
         const mockResolved = mock<LeafInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -171,7 +171,7 @@ describe("LeafImpl", () => {
 
     test("eInvokeFromID", () => {
         const o = new LeafImpl()
-        expect(() => o.eInvokeFromID(-1, null)).toThrow(Error)
-        expect(() => o.eInvokeFromID(EcoreConstants.LEAF__TOUCH, null)).toThrow(Error)
+        expect(() => o.eInvokeFromID(-1, null!)).toThrow(Error)
+        expect(() => o.eInvokeFromID(EcoreConstants.LEAF__TOUCH, null!)).toThrow(Error)
     })
 })

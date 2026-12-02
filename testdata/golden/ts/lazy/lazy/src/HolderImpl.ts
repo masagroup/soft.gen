@@ -14,14 +14,14 @@ import { Holder, Item, LazyConstants, getLazyPackage } from "./internal.js"
 
 export class HolderImpl extends ecore.EObjectImpl implements Holder {
     protected _assigned: Item | null
-    protected _cache: ecore.EList<Item>
+    protected _cache: ecore.EList<Item> | null
     protected _computed: Item | null
     protected _favorite: Item | null
-    protected _items: ecore.EList<Item>
-    protected _links: ecore.EList<Item>
+    protected _items: ecore.EList<Item> | null
+    protected _links: ecore.EList<Item> | null
     protected _note: string
     protected _preferred: Item | null
-    protected _tags!: ecore.EList<string>
+    protected _tags!: ecore.EList<string> | null
     protected _title: string
 
     constructor() {
@@ -88,7 +88,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // isSetCache get if the value of cache is set
     isSetCache(): boolean {
-        return this._cache && !this._cache.isEmpty()
+        return this._cache != null && !this._cache.isEmpty()
     }
 
     // get the value of computed
@@ -190,7 +190,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     // get the value of items
     getItems(): ecore.EList<Item> {
         this.initItems()
-        return this._items
+        return this._items!
     }
 
     // set the value of items
@@ -202,7 +202,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
 
     // get the value of links
     getLinks(): ecore.EList<Item> {
-        return this._links
+        return this._links!
     }
 
     // set the value of links
@@ -300,7 +300,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     // get the value of tags
     getTags(): ecore.EList<string> {
         this.initTags()
-        return this._tags
+        return this._tags!
     }
 
     // set the value of tags
@@ -521,7 +521,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._assigned != null
             }
             case LazyConstants.HOLDER__CACHE: {
-                return this._cache && !this._cache.isEmpty()
+                return this._cache != null && !this._cache.isEmpty()
             }
             case LazyConstants.HOLDER__COMPUTED: {
                 return this._computed != null
@@ -530,10 +530,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._favorite != null
             }
             case LazyConstants.HOLDER__ITEMS: {
-                return this._items && !this._items.isEmpty()
+                return this._items != null && !this._items.isEmpty()
             }
             case LazyConstants.HOLDER__LINKS: {
-                return this._links && !this._links.isEmpty()
+                return this._links != null && !this._links.isEmpty()
             }
             case LazyConstants.HOLDER__NOTE: {
                 return this._note != ""
@@ -542,7 +542,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 return this._preferred != null
             }
             case LazyConstants.HOLDER__TAGS: {
-                return this._tags && !this._tags.isEmpty()
+                return this._tags != null && !this._tags.isEmpty()
             }
             case LazyConstants.HOLDER__TITLE: {
                 return this._title != ""

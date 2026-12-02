@@ -60,7 +60,7 @@ describe("HusbandImpl", () => {
         const mockURI = new ecore.URI("test:///uri")
         const mockResolved = mock<WifeInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -80,7 +80,7 @@ describe("HusbandImpl", () => {
         const mockValue = mock<WifeInternal>()
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getWife())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseAdd(o, ReferencesConstants.WIFE__HUSBAND, null)).thenReturn(null)
         o.setWife(value)
         verify(mockAdapter.notifyChanged(anything())).once()
@@ -97,9 +97,9 @@ describe("HusbandImpl", () => {
         reset(mockAdapter)
         reset(mockValue)
         when(mockOther.eClass()).thenReturn(getReferencesPackage().getWife())
-        when(mockOther.eStaticClass()).thenReturn(null)
+        when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getWife())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseRemove(o, ReferencesConstants.WIFE__HUSBAND, null)).thenReturn(null)
         when(mockOther.eInverseAdd(o, ReferencesConstants.WIFE__HUSBAND, null)).thenReturn(null)
         o.setWife(other)
@@ -164,8 +164,8 @@ describe("HusbandImpl", () => {
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Wife>([value])
             when(mockValue.eIsProxy()).thenReturn(false)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, ReferencesConstants.WIFE__FRIEND, anything())).thenReturn(null)
 
             // set list with new contents
@@ -173,8 +173,8 @@ describe("HusbandImpl", () => {
             // checks
             expect(o.getFriends().size()).toBe(1)
             expect(o.getFriends().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(mockValue.eInverseAdd(o, ReferencesConstants.WIFE__FRIEND, anything())).once()
         }
 
@@ -182,7 +182,7 @@ describe("HusbandImpl", () => {
             const mockValue = mock<WifeInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getWife())
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, ReferencesConstants.WIFE__HUSBAND, null)).thenReturn(null)
             o.eSetFromID(ReferencesConstants.HUSBAND__WIFE, value)
             expect(o.eGetFromID(ReferencesConstants.HUSBAND__WIFE, false)).toBe(value)
@@ -231,8 +231,8 @@ describe("HusbandImpl", () => {
         {
             const mockValue = mock<WifeInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             o.eBasicInverseAdd(value, ReferencesConstants.HUSBAND__WIFE, null)
             expect(o.getWife()).toBe(value)
@@ -261,8 +261,8 @@ describe("HusbandImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<WifeInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, ReferencesConstants.WIFE__FRIEND, anything())).thenReturn(null)
 
             o.getFriends().add(value)

@@ -27,7 +27,7 @@ import {
 
 export class TreeImpl extends EObjectImpl implements Tree {
     protected _name: string
-    protected _nodes: EList<Node>
+    protected _nodes: EList<Node> | null
 
     constructor() {
         super()
@@ -140,7 +140,7 @@ export class TreeImpl extends EObjectImpl implements Tree {
                 return this._name != ""
             }
             case EcoreConstants.TREE__NODES: {
-                return this._nodes && !this._nodes.isEmpty()
+                return this._nodes != null && !this._nodes.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)

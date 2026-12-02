@@ -91,7 +91,7 @@ describe("RootImpl", () => {
         const mockURI = new ecore.URI("test:///uri")
         const mockResolved = mock<ItemInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -140,7 +140,7 @@ describe("RootImpl", () => {
         const mockValue = mock<FixedInternal>()
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getFixed())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
         o.setFixed(value)
         verify(mockAdapter.notifyChanged(anything())).once()
@@ -157,9 +157,9 @@ describe("RootImpl", () => {
         reset(mockAdapter)
         reset(mockValue)
         when(mockOther.eClass()).thenReturn(getReferencesPackage().getFixed())
-        when(mockOther.eStaticClass()).thenReturn(null)
+        when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getFixed())
-        when(mockValue.eStaticClass()).thenReturn(null)
+        when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockValue.eInverseRemove(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
         when(mockOther.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
         o.setFixed(other)
@@ -323,7 +323,7 @@ describe("RootImpl", () => {
         const mockURI = new ecore.URI("test:///uri")
         const mockResolved = mock<ItemInternal>()
         const resolved = instance(mockResolved)
-        when(mockResolved.eProxyURI()).thenReturn(null)
+        when(mockResolved.eProxyURI()).thenReturn(null!)
         when(mockResource.eResourceSet()).thenReturn(resourceSet)
         when(mockResourceSet.getEObject(mockURI, true)).thenReturn(resolved)
         when(mockValue.eIsProxy()).thenReturn(true)
@@ -406,8 +406,8 @@ describe("RootImpl", () => {
             const mockValue = mock<ChildInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Child>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, anything())).thenReturn(null)
 
             // set list with new contents
@@ -415,8 +415,8 @@ describe("RootImpl", () => {
             // checks
             expect(o.getChildren().size()).toBe(1)
             expect(o.getChildren().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, anything())).once()
         }
 
@@ -436,7 +436,7 @@ describe("RootImpl", () => {
             const mockValue = mock<FixedInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getFixed())
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
             o.eSetFromID(ReferencesConstants.ROOT__FIXED, value)
             expect(o.eGetFromID(ReferencesConstants.ROOT__FIXED, false)).toBe(value)
@@ -447,8 +447,8 @@ describe("RootImpl", () => {
             const mockValue = mock<ItemInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS, anything())
             ).thenReturn(null)
@@ -458,8 +458,8 @@ describe("RootImpl", () => {
             // checks
             expect(o.getItems().size()).toBe(1)
             expect(o.getItems().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             verify(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS, anything())
             ).once()
@@ -471,16 +471,16 @@ describe("RootImpl", () => {
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
             when(mockValue.eIsProxy()).thenReturn(false)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
 
             // set list with new contents
             o.eSetFromID(ReferencesConstants.ROOT__LINKS, l)
             // checks
             expect(o.getLinks().size()).toBe(1)
             expect(o.getLinks().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
         }
 
         {
@@ -488,16 +488,16 @@ describe("RootImpl", () => {
             const mockValue = mock<ItemInternal>()
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
 
             // set list with new contents
             o.eSetFromID(ReferencesConstants.ROOT__LOCALS, l)
             // checks
             expect(o.getLocals().size()).toBe(1)
             expect(o.getLocals().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
         }
 
         {
@@ -506,23 +506,23 @@ describe("RootImpl", () => {
             const value = instance(mockValue)
             const l = new ecore.ImmutableEList<Item>([value])
             when(mockValue.eIsProxy()).thenReturn(false)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
 
             // set list with new contents
             o.eSetFromID(ReferencesConstants.ROOT__MARKS, l)
             // checks
             expect(o.getMarks().size()).toBe(1)
             expect(o.getMarks().get(0)).toBe(value)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
         }
 
         {
             const mockValue = mock<ItemInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL, anything())
             ).thenReturn(null)
@@ -633,8 +633,8 @@ describe("RootImpl", () => {
         {
             const mockValue = mock<FixedInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             o.eBasicInverseAdd(value, ReferencesConstants.ROOT__FIXED, null)
             expect(o.getFixed()).toBe(value)
 
@@ -662,8 +662,8 @@ describe("RootImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<ChildInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, anything())).thenReturn(null)
 
             o.getChildren().add(value)
@@ -683,8 +683,8 @@ describe("RootImpl", () => {
             // initialize list with a mock object
             const mockValue = mock<ItemInternal>()
             const value = instance(mockValue)
-            when(mockValue.eClass()).thenReturn(null)
-            when(mockValue.eStaticClass()).thenReturn(null)
+            when(mockValue.eClass()).thenReturn(null!)
+            when(mockValue.eStaticClass()).thenReturn(null!)
             when(
                 mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS, anything())
             ).thenReturn(null)

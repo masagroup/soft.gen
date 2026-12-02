@@ -13,14 +13,14 @@ import * as ecore from "@masagroup/ecore"
 import { Child, Fixed, Item, ReferencesConstants, Root, getReferencesPackage } from "./internal.js"
 
 export class RootImpl extends ecore.EObjectImpl implements Root {
-    protected _children: ecore.EList<Child>
+    protected _children: ecore.EList<Child> | null
     protected _direct: Item | null
     protected _favorite: Item | null
     protected _fixed: Fixed | null
-    protected _items: ecore.EList<Item>
-    protected _links: ecore.EList<Item>
-    protected _locals: ecore.EList<Item>
-    protected _marks: ecore.EList<Item>
+    protected _items: ecore.EList<Item> | null
+    protected _links: ecore.EList<Item> | null
+    protected _locals: ecore.EList<Item> | null
+    protected _marks: ecore.EList<Item> | null
     protected _optional: Item | null
     protected _shared: Item | null
 
@@ -313,7 +313,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
 
     // isSetMarks get if the value of marks is set
     isSetMarks(): boolean {
-        return this._marks && !this._marks.isEmpty()
+        return this._marks != null && !this._marks.isEmpty()
     }
 
     // get the value of optional
@@ -597,7 +597,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     eIsSetFromID(featureID: number): boolean {
         switch (featureID) {
             case ReferencesConstants.ROOT__CHILDREN: {
-                return this._children && !this._children.isEmpty()
+                return this._children != null && !this._children.isEmpty()
             }
             case ReferencesConstants.ROOT__DIRECT: {
                 return this._direct != null
@@ -609,16 +609,16 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                 return this._fixed != null
             }
             case ReferencesConstants.ROOT__ITEMS: {
-                return this._items && !this._items.isEmpty()
+                return this._items != null && !this._items.isEmpty()
             }
             case ReferencesConstants.ROOT__LINKS: {
-                return this._links && !this._links.isEmpty()
+                return this._links != null && !this._links.isEmpty()
             }
             case ReferencesConstants.ROOT__LOCALS: {
-                return this._locals && !this._locals.isEmpty()
+                return this._locals != null && !this._locals.isEmpty()
             }
             case ReferencesConstants.ROOT__MARKS: {
-                return this._marks && !this._marks.isEmpty()
+                return this._marks != null && !this._marks.isEmpty()
             }
             case ReferencesConstants.ROOT__OPTIONAL: {
                 return this._optional != null

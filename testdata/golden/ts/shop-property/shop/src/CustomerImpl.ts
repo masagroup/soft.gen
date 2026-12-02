@@ -17,8 +17,8 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
     protected _favorite: Product | null
     protected _favoriteESet: boolean = false
     protected _name: string
-    protected _orders: ecore.EList<Order>
-    protected _referrals: ecore.EList<Customer>
+    protected _orders: ecore.EList<Order> | null
+    protected _referrals: ecore.EList<Customer> | null
     protected _referrer: Customer | null
 
     constructor() {
@@ -491,10 +491,10 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
                 return this._name != ""
             }
             case ShopConstants.CUSTOMER__ORDERS: {
-                return this._orders && !this._orders.isEmpty()
+                return this._orders != null && !this._orders.isEmpty()
             }
             case ShopConstants.CUSTOMER__REFERRALS: {
-                return this._referrals && !this._referrals.isEmpty()
+                return this._referrals != null && !this._referrals.isEmpty()
             }
             case ShopConstants.CUSTOMER__REFERRER: {
                 return this._referrer != null

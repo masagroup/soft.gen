@@ -12,7 +12,7 @@
 import { describe, expect, test } from "vitest"
 import { anything, instance, mock, when } from "ts-mockito"
 import * as ecore from "@masagroup/ecore"
-import { Child, ReferencesConstants, ReferencesFactoryImpl, Root } from "./internal.js"
+import { Child, Part, ReferencesConstants, ReferencesFactoryImpl, Root, Whole } from "./internal.js"
 
 describe("ReferencesFactoryImpl", () => {
     test("createFromEClass", () => {
@@ -50,7 +50,19 @@ describe("ReferencesFactoryImpl", () => {
         {
             const mockEClass = mock<ecore.EClass>()
             const eClass = instance(mockEClass)
+            when(mockEClass.getClassifierID()).thenReturn(ReferencesConstants.PART)
+            expect(factory.create(eClass)).not.toBeNull()
+        }
+        {
+            const mockEClass = mock<ecore.EClass>()
+            const eClass = instance(mockEClass)
             when(mockEClass.getClassifierID()).thenReturn(ReferencesConstants.ROOT)
+            expect(factory.create(eClass)).not.toBeNull()
+        }
+        {
+            const mockEClass = mock<ecore.EClass>()
+            const eClass = instance(mockEClass)
+            when(mockEClass.getClassifierID()).thenReturn(ReferencesConstants.WHOLE)
             expect(factory.create(eClass)).not.toBeNull()
         }
         {
@@ -93,8 +105,26 @@ describe("ReferencesFactoryImpl", () => {
         expect(ReferencesFactoryImpl.getInstance().createItem()).not.toBeNull()
     })
 
+    test("createPart", () => {
+        expect(ReferencesFactoryImpl.getInstance().createPart()).not.toBeNull()
+    })
+
+    test("createPartFromContainer", () => {
+        const mockContainer = mock<Whole>()
+        const container = instance(mockContainer)
+        const mockList = mock<ecore.EList<Part>>()
+        const list = instance(mockList)
+        when(mockList.add(anything())).thenReturn(true)
+        when(mockContainer.getParts()).thenReturn(list)
+        expect(ReferencesFactoryImpl.getInstance().createPartFromContainer(container)).not.toBeNull()
+    })
+
     test("createRoot", () => {
         expect(ReferencesFactoryImpl.getInstance().createRoot()).not.toBeNull()
+    })
+
+    test("createWhole", () => {
+        expect(ReferencesFactoryImpl.getInstance().createWhole()).not.toBeNull()
     })
 
     test("createWife", () => {

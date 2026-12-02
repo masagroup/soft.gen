@@ -17,7 +17,7 @@ export class ItemStruct extends ecore.EObjectImpl implements ItemItf {
     protected _countESet: boolean = false
     protected _isActive: boolean
     protected _name: string
-    protected _parts: ecore.EList<IPart>
+    protected _parts: ecore.EList<IPart> | null
 
     constructor() {
         super()
@@ -213,7 +213,7 @@ export class ItemStruct extends ecore.EObjectImpl implements ItemItf {
                 return this._name != ""
             }
             case NamingValues.ITEM__PARTS: {
-                return this._parts && !this._parts.isEmpty()
+                return this._parts != null && !this._parts.isEmpty()
             }
             default: {
                 return super.eIsSetFromID(featureID)
