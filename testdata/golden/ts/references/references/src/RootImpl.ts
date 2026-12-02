@@ -14,15 +14,15 @@ import { Child, Fixed, Item, ReferencesConstants, Root, getReferencesPackage } f
 
 export class RootImpl extends ecore.EObjectImpl implements Root {
     protected _children: ecore.EList<Child>
-    protected _direct: Item
-    protected _favorite: Item
-    protected _fixed: Fixed
+    protected _direct: Item | null
+    protected _favorite: Item | null
+    protected _fixed: Fixed | null
     protected _items: ecore.EList<Item>
     protected _links: ecore.EList<Item>
     protected _locals: ecore.EList<Item>
     protected _marks: ecore.EList<Item>
-    protected _optional: Item
-    protected _shared: Item
+    protected _optional: Item | null
+    protected _shared: Item | null
 
     constructor() {
         super()
@@ -67,12 +67,12 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the value of direct
-    getDirect(): Item {
+    getDirect(): Item | null {
         return this._direct
     }
 
     // set the value of direct
-    setDirect(newDirect: Item): void {
+    setDirect(newDirect: Item | null): void {
         const oldDirect = this._direct
         this._direct = newDirect
         if (this.eNotificationRequired()) {
@@ -89,10 +89,10 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the value of favorite
-    getFavorite(): Item {
+    getFavorite(): Item | null {
         if (this._favorite != null && this._favorite.eIsProxy()) {
             const oldFavorite = this._favorite
-            const newFavorite = this.eResolveProxy(oldFavorite) as Item
+            const newFavorite = this.eResolveProxy(oldFavorite) as Item | null
             if (newFavorite != oldFavorite) {
                 this._favorite = newFavorite
                 if (this.eNotificationRequired()) {
@@ -112,10 +112,10 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the value of favorite asynchronously
-    async getFavoriteAsync(): Promise<Item> {
+    async getFavoriteAsync(): Promise<Item | null> {
         if (this._favorite != null && this._favorite.eIsProxy()) {
             const oldFavorite = this._favorite
-            const newFavorite = (await this.eResolveProxyAsync(oldFavorite)) as Item
+            const newFavorite = (await this.eResolveProxyAsync(oldFavorite)) as Item | null
             if (newFavorite != oldFavorite) {
                 this._favorite = newFavorite
                 if (this.eNotificationRequired()) {
@@ -135,7 +135,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // set the value of favorite
-    setFavorite(newFavorite: Item): void {
+    setFavorite(newFavorite: Item | null): void {
         const oldFavorite = this._favorite
         this._favorite = newFavorite
         if (this.eNotificationRequired()) {
@@ -152,20 +152,20 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the basic value of favorite with no proxy resolution
-    basicGetFavorite(): Item {
+    basicGetFavorite(): Item | null {
         return this._favorite
     }
 
     // get the value of fixed
-    getFixed(): Fixed {
+    getFixed(): Fixed | null {
         return this._fixed
     }
 
     // set the value of fixed
-    setFixed(newFixed: Fixed): void {
+    setFixed(newFixed: Fixed | null): void {
         const oldFixed = this._fixed
         if (newFixed != oldFixed) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldFixed)) {
                 notifications = oldFixed.eInverseRemove(
                     this,
@@ -187,7 +187,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
         }
     }
 
-    basicSetFixed(newFixed: Fixed, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetFixed(newFixed: Fixed | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldFixed = this._fixed
         this._fixed = newFixed
         let notifications = msgs
@@ -317,15 +317,15 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the value of optional
-    getOptional(): Item {
+    getOptional(): Item | null {
         return this._optional
     }
 
     // set the value of optional
-    setOptional(newOptional: Item): void {
+    setOptional(newOptional: Item | null): void {
         const oldOptional = this._optional
         if (newOptional != oldOptional) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldOptional)) {
                 notifications = oldOptional.eInverseRemove(
                     this,
@@ -347,7 +347,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
         }
     }
 
-    basicSetOptional(newOptional: Item, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetOptional(newOptional: Item | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldOptional = this._optional
         this._optional = newOptional
         let notifications = msgs
@@ -369,10 +369,10 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the value of shared
-    getShared(): Item {
+    getShared(): Item | null {
         if (this._shared != null && this._shared.eIsProxy()) {
             const oldShared = this._shared
-            const newShared = this.eResolveProxy(oldShared) as Item
+            const newShared = this.eResolveProxy(oldShared) as Item | null
             if (newShared != oldShared) {
                 this._shared = newShared
                 if (this.eNotificationRequired()) {
@@ -392,10 +392,10 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the value of shared asynchronously
-    async getSharedAsync(): Promise<Item> {
+    async getSharedAsync(): Promise<Item | null> {
         if (this._shared != null && this._shared.eIsProxy()) {
             const oldShared = this._shared
-            const newShared = (await this.eResolveProxyAsync(oldShared)) as Item
+            const newShared = (await this.eResolveProxyAsync(oldShared)) as Item | null
             if (newShared != oldShared) {
                 this._shared = newShared
                 if (this.eNotificationRequired()) {
@@ -415,7 +415,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // set the value of shared
-    setShared(newShared: Item): void {
+    setShared(newShared: Item | null): void {
         const oldShared = this._shared
         this._shared = newShared
         if (this.eNotificationRequired()) {
@@ -432,7 +432,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     }
 
     // get the basic value of shared with no proxy resolution
-    basicGetShared(): Item {
+    basicGetShared(): Item | null {
         return this._shared
     }
 
@@ -497,15 +497,15 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                 break
             }
             case ReferencesConstants.ROOT__DIRECT: {
-                this.setDirect(newValue as Item)
+                this.setDirect(newValue as Item | null)
                 break
             }
             case ReferencesConstants.ROOT__FAVORITE: {
-                this.setFavorite(newValue as Item)
+                this.setFavorite(newValue as Item | null)
                 break
             }
             case ReferencesConstants.ROOT__FIXED: {
-                this.setFixed(newValue as Fixed)
+                this.setFixed(newValue as Fixed | null)
                 break
             }
             case ReferencesConstants.ROOT__ITEMS: {
@@ -533,11 +533,11 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                 break
             }
             case ReferencesConstants.ROOT__OPTIONAL: {
-                this.setOptional(newValue as Item)
+                this.setOptional(newValue as Item | null)
                 break
             }
             case ReferencesConstants.ROOT__SHARED: {
-                this.setShared(newValue as Item)
+                this.setShared(newValue as Item | null)
                 break
             }
             default: {
@@ -635,8 +635,8 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.ROOT__CHILDREN: {
                 const list = this.getChildren() as ecore.ENotifyingList<Child>
@@ -653,7 +653,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                         msgs
                     )
                 }
-                return this.basicSetFixed(otherEnd as Fixed, msgs)
+                return this.basicSetFixed(otherEnd as Fixed | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -664,8 +664,8 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.ROOT__CHILDREN: {
                 const list = this.getChildren() as ecore.ENotifyingList<Child>

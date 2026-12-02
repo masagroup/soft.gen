@@ -14,9 +14,9 @@ import { Wife } from "./internal.js"
 
 export interface Husband extends ecore.EObject {
     // wife
-    getWife(): Wife
-    getWifeAsync(): Promise<Wife>
-    setWife(newWife: Wife): void
+    getWife(): Wife | null
+    getWifeAsync(): Promise<Wife | null>
+    setWife(newWife: Wife | null): void
 
     // friends
     getFriends(): ecore.EList<Wife>

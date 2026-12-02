@@ -14,11 +14,11 @@ import { Owner, Part, Partner, V1bugsConstants, getV1bugsPackage } from "./inter
 
 export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     protected _label: string
-    protected _optional: Part
+    protected _optional: Part | null
     protected _optionalESet: boolean = false
-    protected _partner: Partner
+    protected _partner: Partner | null
     protected _partnerESet: boolean = false
-    protected _point: com.example.Unknown
+    protected _point!: com.example.Unknown
 
     constructor() {
         super()
@@ -48,15 +48,15 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     }
 
     // get the value of optional
-    getOptional(): Part {
+    getOptional(): Part | null {
         return this._optional
     }
 
     // set the value of optional
-    setOptional(newOptional: Part): void {
+    setOptional(newOptional: Part | null): void {
         const oldOptional = this._optional
         if (newOptional != oldOptional) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldOptional)) {
                 notifications = oldOptional.eInverseRemove(
                     this,
@@ -83,7 +83,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     // unSetOptional unset the value of _optional
     unSetOptional(): void {
         if (this._optional != null) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(this._optional)) {
                 notifications = this._optional.eInverseRemove(
                     this,
@@ -105,7 +105,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
         }
     }
 
-    basicSetOptional(newOptional: Part, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetOptional(newOptional: Part | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldOptional = this._optional
         this._optional = newOptional
         this._optionalESet = true
@@ -127,7 +127,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
         return notifications
     }
 
-    basicUnSetOptional(msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicUnSetOptional(msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldOptional = this._optional
         let notifications = msgs
         this._optional = null
@@ -155,10 +155,10 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     }
 
     // get the value of partner
-    getPartner(): Partner {
+    getPartner(): Partner | null {
         if (this._partner != null && this._partner.eIsProxy()) {
             const oldPartner = this._partner
-            const newPartner = this.eResolveProxy(oldPartner) as Partner
+            const newPartner = this.eResolveProxy(oldPartner) as Partner | null
             if (newPartner != oldPartner) {
                 this._partner = newPartner
                 if (this.eNotificationRequired()) {
@@ -178,10 +178,10 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     }
 
     // get the value of partner asynchronously
-    async getPartnerAsync(): Promise<Partner> {
+    async getPartnerAsync(): Promise<Partner | null> {
         if (this._partner != null && this._partner.eIsProxy()) {
             const oldPartner = this._partner
-            const newPartner = (await this.eResolveProxyAsync(oldPartner)) as Partner
+            const newPartner = (await this.eResolveProxyAsync(oldPartner)) as Partner | null
             if (newPartner != oldPartner) {
                 this._partner = newPartner
                 if (this.eNotificationRequired()) {
@@ -201,10 +201,10 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     }
 
     // set the value of partner
-    setPartner(newPartner: Partner): void {
+    setPartner(newPartner: Partner | null): void {
         const oldPartner = this._partner
         if (newPartner != oldPartner) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldPartner)) {
                 notifications = oldPartner.eInverseRemove(
                     this,
@@ -231,7 +231,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     // unSetPartner unset the value of _partner
     unSetPartner(): void {
         if (this._partner != null) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(this._partner)) {
                 notifications = this._partner.eInverseRemove(
                     this,
@@ -254,11 +254,14 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     }
 
     // get the basic value of partner with no proxy resolution
-    basicGetPartner(): Partner {
+    basicGetPartner(): Partner | null {
         return this._partner
     }
 
-    basicSetPartner(newPartner: Partner, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetPartner(
+        newPartner: Partner | null,
+        msgs: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         const oldPartner = this._partner
         this._partner = newPartner
         this._partnerESet = true
@@ -280,7 +283,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
         return notifications
     }
 
-    basicUnSetPartner(msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicUnSetPartner(msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldPartner = this._partner
         let notifications = msgs
         this._partner = null
@@ -360,11 +363,11 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
                 break
             }
             case V1bugsConstants.OWNER__OPTIONAL: {
-                this.setOptional(newValue as Part)
+                this.setOptional(newValue as Part | null)
                 break
             }
             case V1bugsConstants.OWNER__PARTNER: {
-                this.setPartner(newValue as Partner)
+                this.setPartner(newValue as Partner | null)
                 break
             }
             case V1bugsConstants.OWNER__POINT: {
@@ -424,8 +427,8 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case V1bugsConstants.OWNER__PARTNER: {
                 let msgs = notifications
@@ -437,7 +440,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
                         msgs
                     )
                 }
-                return this.basicSetPartner(otherEnd as Partner, msgs)
+                return this.basicSetPartner(otherEnd as Partner | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -448,8 +451,8 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case V1bugsConstants.OWNER__OPTIONAL: {
                 return this.basicUnSetOptional(notifications)

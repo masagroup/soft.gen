@@ -19,8 +19,8 @@ export interface Order extends Base {
     setDate(newDate: Date): void
 
     // customer
-    getCustomer(): Customer
-    setCustomer(newCustomer: Customer): void
+    getCustomer(): Customer | null
+    setCustomer(newCustomer: Customer | null): void
 
     // products
     getProducts(): ecore.EList<Product>

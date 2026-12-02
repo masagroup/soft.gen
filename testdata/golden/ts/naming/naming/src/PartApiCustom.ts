@@ -20,6 +20,6 @@ export interface IPart extends ecore.EObject {
     knowsWeight(): boolean
 
     // owner
-    readOwner(): ItemItf
-    writeOwner(newOwner: ItemItf): void
+    readOwner(): ItemItf | null
+    writeOwner(newOwner: ItemItf | null): void
 }

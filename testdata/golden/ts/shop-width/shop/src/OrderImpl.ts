@@ -33,21 +33,21 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
     }
 
     // get the value of customer
-    getCustomer(): Customer {
+    getCustomer(): Customer | null {
         if (this.eContainerFeatureID() == ShopConstants.ORDER__CUSTOMER) {
-            return this.eContainer() as Customer
+            return this.eContainer() as Customer | null
         }
         return null
     }
 
     // set the value of customer
-    setCustomer(newCustomer: Customer): void {
+    setCustomer(newCustomer: Customer | null): void {
         if (
             newCustomer != this.eInternalContainer() ||
             (newCustomer != null &&
                 this.eContainerFeatureID() != ShopConstants.ORDER__CUSTOMER)
         ) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
@@ -78,9 +78,9 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
     }
 
     basicSetCustomer(
-        newCustomer: Customer,
-        msgs: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        newCustomer: Customer | null,
+        msgs: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         return this.eBasicSetContainer(
             newCustomer,
             ShopConstants.ORDER__CUSTOMER,
@@ -161,7 +161,7 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case ShopConstants.ORDER__CUSTOMER: {
-                this.setCustomer(newValue as Customer)
+                this.setCustomer(newValue as Customer | null)
                 break
             }
             case ShopConstants.ORDER__DATE: {
@@ -220,15 +220,15 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.ORDER__CUSTOMER: {
                 let msgs = notifications
                 if (this.eContainer() != null) {
                     msgs = this.eBasicRemoveFromContainer(msgs)
                 }
-                return this.basicSetCustomer(otherEnd as Customer, msgs)
+                return this.basicSetCustomer(otherEnd as Customer | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(
@@ -243,8 +243,8 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.ORDER__CUSTOMER: {
                 return this.basicSetCustomer(null, notifications)

@@ -13,12 +13,12 @@ import * as ecore from "@masagroup/ecore"
 import { V1bugsConstants, V1bugsFactory, V1bugsPackage, getV1bugsFactory } from "./internal.js"
 
 export class V1bugsPackageImpl extends ecore.EPackageExt implements V1bugsPackage {
-    private static _instance: V1bugsPackageImpl = null
-    private _ownerClass: ecore.EClass
-    private _partClass: ecore.EClass
-    private _partnerClass: ecore.EClass
+    private static _instance: V1bugsPackageImpl | null = null
+    private _ownerClass!: ecore.EClass
+    private _partClass!: ecore.EClass
+    private _partnerClass!: ecore.EClass
 
-    private _unknownType: ecore.EDataType
+    private _unknownType!: ecore.EDataType
 
     public static getInstance(): V1bugsPackageImpl {
         if (!this._instance) {

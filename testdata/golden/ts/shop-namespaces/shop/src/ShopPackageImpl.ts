@@ -13,15 +13,15 @@ import * as core from "@masagroup/ecore"
 import { ShopConstants, ShopFactory, ShopPackage, getShopFactory } from "./internal.js"
 
 export class ShopPackageImpl extends core.EPackageExt implements ShopPackage {
-    private static _instance: ShopPackageImpl = null
-    private _customerClass: core.EClass
-    private _namedClass: core.EClass
-    private _orderClass: core.EClass
-    private _productClass: core.EClass
-    private _shopClass: core.EClass
-    private _taggedClass: core.EClass
+    private static _instance: ShopPackageImpl | null = null
+    private _customerClass!: core.EClass
+    private _namedClass!: core.EClass
+    private _orderClass!: core.EClass
+    private _productClass!: core.EClass
+    private _shopClass!: core.EClass
+    private _taggedClass!: core.EClass
 
-    private _categoryType: core.EEnum
+    private _categoryType!: core.EEnum
 
     public static getInstance(): ShopPackageImpl {
         if (!this._instance) {

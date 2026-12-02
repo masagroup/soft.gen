@@ -1,6 +1,6 @@
 {{/* The basic unsetter of an unsettable bidirectional or containment reference. */}}
 {{ define "feature/basicunset" -}}
-{{ .BasicUnsetter }}(msgs: {{ .Ecore "ENotificationChain" }}): {{ .Ecore "ENotificationChain" }} {
+{{ .BasicUnsetter }}(msgs: {{ .Ecore "ENotificationChain" }} | null): {{ .Ecore "ENotificationChain" }} | null {
 {{ indent 1 (include (printf "feature/basicunset.%s" .BasicUnsetterStrategy) .) }}
 }
 {{- end }}

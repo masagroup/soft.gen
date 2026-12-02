@@ -26,24 +26,24 @@ export interface Holder extends ecore.EObject {
     isSetCode(): boolean
 
     // linked
-    getLinked(): Item
-    getLinkedAsync(): Promise<Item>
-    setLinked(newLinked: Item): void
+    getLinked(): Item | null
+    getLinkedAsync(): Promise<Item | null>
+    setLinked(newLinked: Item | null): void
 
     // target
-    getTarget(): Item
-    getTargetAsync(): Promise<Item>
-    setTarget(newTarget: Item): void
+    getTarget(): Item | null
+    getTargetAsync(): Promise<Item | null>
+    setTarget(newTarget: Item | null): void
 
     // owned
-    getOwned(): Item
-    setOwned(newOwned: Item): void
+    getOwned(): Item | null
+    setOwned(newOwned: Item | null): void
     unSetOwned(): void
     isSetOwned(): boolean
 
     // kept
-    getKept(): Item
-    setKept(newKept: Item): void
+    getKept(): Item | null
+    setKept(newKept: Item | null): void
     unSetKept(): void
     isSetKept(): boolean
 }

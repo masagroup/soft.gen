@@ -17,7 +17,7 @@ export interface Right extends Base {
     setRight(newRight: string): void
 
     // partner
-    getPartner(): Left
-    getPartnerAsync(): Promise<Left>
-    setPartner(newPartner: Left): void
+    getPartner(): Left | null
+    getPartnerAsync(): Promise<Left | null>
+    setPartner(newPartner: Left | null): void
 }

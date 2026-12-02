@@ -13,13 +13,13 @@ import * as ecore from "@masagroup/ecore"
 import { OperationsConstants, OperationsFactory, OperationsPackage, getOperationsFactory } from "./internal.js"
 
 export class OperationsPackageImpl extends ecore.EPackageExt implements OperationsPackage {
-    private static _instance: OperationsPackageImpl = null
-    private _calculatorClass: ecore.EClass
-    private _circleClass: ecore.EClass
-    private _greeterClass: ecore.EClass
-    private _measurableClass: ecore.EClass
-    private _politeClass: ecore.EClass
-    private _shapeClass: ecore.EClass
+    private static _instance: OperationsPackageImpl | null = null
+    private _calculatorClass!: ecore.EClass
+    private _circleClass!: ecore.EClass
+    private _greeterClass!: ecore.EClass
+    private _measurableClass!: ecore.EClass
+    private _politeClass!: ecore.EClass
+    private _shapeClass!: ecore.EClass
 
     public static getInstance(): OperationsPackageImpl {
         if (!this._instance) {
@@ -86,6 +86,9 @@ export class OperationsPackageImpl extends ecore.EPackageExt implements Operatio
         return this._greeterClass
     }
 
+    getGreeter_Find_Greeter(): ecore.EOperation {
+        return this._greeterClass.getEOperations().get(2) as ecore.EOperation
+    }
     getGreeter_Greet_EString(): ecore.EOperation {
         return this._greeterClass.getEOperations().get(0) as ecore.EOperation
     }
@@ -172,6 +175,10 @@ export class OperationsPackageImpl extends ecore.EPackageExt implements Operatio
             OperationsConstants.GREETER__GREET_ESTRING
         )
         ecoreFactory.createEOperationFromContainerAndClassID(this._greeterClass, OperationsConstants.GREETER__WAVE)
+        ecoreFactory.createEOperationFromContainerAndClassID(
+            this._greeterClass,
+            OperationsConstants.GREETER__FIND_GREETER
+        )
 
         this._measurableClass = ecoreFactory.createEClassFromContainerAndClassID(this, OperationsConstants.MEASURABLE)
         ecoreFactory.createEOperationFromContainerAndClassID(
@@ -270,6 +277,11 @@ export class OperationsPackageImpl extends ecore.EPackageExt implements Operatio
             this.addEParameter(operation, ecore.getEcorePackage().getEString(), "name", 0, 1, true, true)
         }
         this.initEOperation(this.getGreeter_Wave(), null, "wave", 0, 1, true, true)
+        {
+            const operation = this.getGreeter_Find_Greeter()
+            this.initEOperation(operation, this.getGreeter(), "find", 0, 1, true, true)
+            this.addEParameter(operation, this.getGreeter(), "near", 0, 1, true, true)
+        }
 
         this.initEClass(this._measurableClass, "Measurable", "operations/Measurable", true, true)
         {
@@ -309,6 +321,18 @@ export class OperationsPackageImpl extends ecore.EPackageExt implements Operatio
             const eAnnotation = ecoreFactory.createEAnnotationFromContainer(this.getCalculator_Custom_EString())
             eAnnotation.setSource(source)
             eAnnotation.getDetails().put("default", "false")
+        }
+        {
+            const eAnnotation = ecoreFactory.createEAnnotationFromContainer(this.getGreeter_Find_Greeter())
+            eAnnotation.setSource(source)
+            eAnnotation.getDetails().put("nullable", "true")
+        }
+        {
+            const eAnnotation = ecoreFactory.createEAnnotationFromContainer(
+                this.getGreeter_Find_Greeter().getEParameters().get(0) as ecore.EParameter
+            )
+            eAnnotation.setSource(source)
+            eAnnotation.getDetails().put("nullable", "true")
         }
     }
 }

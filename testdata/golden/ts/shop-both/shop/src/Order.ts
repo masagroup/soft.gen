@@ -16,7 +16,7 @@ export interface Order extends ecore.EObject {
     // date property
     date: Date
     // customer property
-    customer: Customer
+    customer: Customer | null
     // products property
     readonly products: ecore.EList<Product>
 
@@ -25,8 +25,8 @@ export interface Order extends ecore.EObject {
     setDate(newDate: Date): void
 
     // customer
-    getCustomer(): Customer
-    setCustomer(newCustomer: Customer): void
+    getCustomer(): Customer | null
+    setCustomer(newCustomer: Customer | null): void
 
     // products
     getProducts(): ecore.EList<Product>

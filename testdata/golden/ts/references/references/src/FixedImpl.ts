@@ -22,9 +22,9 @@ export class FixedImpl extends ecore.EObjectImpl implements Fixed {
     }
 
     // get the value of owner
-    getOwner(): Root {
+    getOwner(): Root | null {
         if (this.eContainerFeatureID() == ReferencesConstants.FIXED__OWNER) {
-            return this.eContainer() as Root
+            return this.eContainer() as Root | null
         }
         return null
     }
@@ -58,8 +58,8 @@ export class FixedImpl extends ecore.EObjectImpl implements Fixed {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.FIXED__OWNER: {
                 let msgs = notifications
@@ -77,8 +77,8 @@ export class FixedImpl extends ecore.EObjectImpl implements Fixed {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ReferencesConstants.FIXED__OWNER: {
                 return this.eBasicSetContainer(null, ReferencesConstants.FIXED__OWNER, notifications)

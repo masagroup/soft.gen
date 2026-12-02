@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { Owner, Partner, V1bugsConstants, getV1bugsPackage } from "./internal.js"
 
 export class PartnerImpl extends ecore.EObjectImpl implements Partner {
-    protected _owner: Owner
+    protected _owner: Owner | null
 
     constructor() {
         super()
@@ -25,10 +25,10 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     }
 
     // get the value of owner
-    getOwner(): Owner {
+    getOwner(): Owner | null {
         if (this._owner != null && this._owner.eIsProxy()) {
             const oldOwner = this._owner
-            const newOwner = this.eResolveProxy(oldOwner) as Owner
+            const newOwner = this.eResolveProxy(oldOwner) as Owner | null
             if (newOwner != oldOwner) {
                 this._owner = newOwner
                 if (this.eNotificationRequired()) {
@@ -48,10 +48,10 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     }
 
     // get the value of owner asynchronously
-    async getOwnerAsync(): Promise<Owner> {
+    async getOwnerAsync(): Promise<Owner | null> {
         if (this._owner != null && this._owner.eIsProxy()) {
             const oldOwner = this._owner
-            const newOwner = (await this.eResolveProxyAsync(oldOwner)) as Owner
+            const newOwner = (await this.eResolveProxyAsync(oldOwner)) as Owner | null
             if (newOwner != oldOwner) {
                 this._owner = newOwner
                 if (this.eNotificationRequired()) {
@@ -71,10 +71,10 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     }
 
     // set the value of owner
-    setOwner(newOwner: Owner): void {
+    setOwner(newOwner: Owner | null): void {
         const oldOwner = this._owner
         if (newOwner != oldOwner) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (ecore.isEObjectInternal(oldOwner)) {
                 notifications = oldOwner.eInverseRemove(
                     this,
@@ -97,11 +97,11 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     }
 
     // get the basic value of owner with no proxy resolution
-    basicGetOwner(): Owner {
+    basicGetOwner(): Owner | null {
         return this._owner
     }
 
-    basicSetOwner(newOwner: Owner, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetOwner(newOwner: Owner | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         const oldOwner = this._owner
         this._owner = newOwner
         let notifications = msgs
@@ -146,7 +146,7 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case V1bugsConstants.PARTNER__OWNER: {
-                this.setOwner(newValue as Owner)
+                this.setOwner(newValue as Owner | null)
                 break
             }
             default: {
@@ -181,8 +181,8 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case V1bugsConstants.PARTNER__OWNER: {
                 let msgs = notifications
@@ -194,7 +194,7 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
                         msgs
                     )
                 }
-                return this.basicSetOwner(otherEnd as Owner, msgs)
+                return this.basicSetOwner(otherEnd as Owner | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -205,8 +205,8 @@ export class PartnerImpl extends ecore.EObjectImpl implements Partner {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case V1bugsConstants.PARTNER__OWNER: {
                 return this.basicSetOwner(null, notifications)

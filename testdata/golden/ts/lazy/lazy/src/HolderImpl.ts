@@ -13,15 +13,15 @@ import * as ecore from "@masagroup/ecore"
 import { Holder, Item, LazyConstants, getLazyPackage } from "./internal.js"
 
 export class HolderImpl extends ecore.EObjectImpl implements Holder {
-    protected _assigned: Item
+    protected _assigned: Item | null
     protected _cache: ecore.EList<Item>
-    protected _computed: Item
-    protected _favorite: Item
+    protected _computed: Item | null
+    protected _favorite: Item | null
     protected _items: ecore.EList<Item>
     protected _links: ecore.EList<Item>
     protected _note: string
-    protected _preferred: Item
-    protected _tags: ecore.EList<string>
+    protected _preferred: Item | null
+    protected _tags!: ecore.EList<string>
     protected _title: string
 
     constructor() {
@@ -42,13 +42,13 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of assigned
-    getAssigned(): Item {
+    getAssigned(): Item | null {
         this.initAssigned()
         return this._assigned
     }
 
     // set the value of assigned
-    setAssigned(newAssigned: Item): void {
+    setAssigned(newAssigned: Item | null): void {
         const oldAssigned = this._assigned
         this._assigned = newAssigned
         if (this.eNotificationRequired()) {
@@ -92,7 +92,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of computed
-    getComputed(): Item {
+    getComputed(): Item | null {
         if (this._computed == null) {
             this._computed = this.initComputed()
         }
@@ -100,7 +100,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // set the value of computed
-    setComputed(newComputed: Item): void {
+    setComputed(newComputed: Item | null): void {
         const oldComputed = this._computed
         this._computed = newComputed
         if (this.eNotificationRequired()) {
@@ -117,10 +117,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of favorite
-    getFavorite(): Item {
+    getFavorite(): Item | null {
         if (this._favorite != null && this._favorite.eIsProxy()) {
             const oldFavorite = this._favorite
-            const newFavorite = this.eResolveProxy(oldFavorite) as Item
+            const newFavorite = this.eResolveProxy(oldFavorite) as Item | null
             if (newFavorite != oldFavorite) {
                 this._favorite = newFavorite
                 if (this.eNotificationRequired()) {
@@ -140,10 +140,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of favorite asynchronously
-    async getFavoriteAsync(): Promise<Item> {
+    async getFavoriteAsync(): Promise<Item | null> {
         if (this._favorite != null && this._favorite.eIsProxy()) {
             const oldFavorite = this._favorite
-            const newFavorite = (await this.eResolveProxyAsync(oldFavorite)) as Item
+            const newFavorite = (await this.eResolveProxyAsync(oldFavorite)) as Item | null
             if (newFavorite != oldFavorite) {
                 this._favorite = newFavorite
                 if (this.eNotificationRequired()) {
@@ -163,7 +163,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // set the value of favorite
-    setFavorite(newFavorite: Item): void {
+    setFavorite(newFavorite: Item | null): void {
         const oldFavorite = this._favorite
         this._favorite = newFavorite
         if (this.eNotificationRequired()) {
@@ -180,7 +180,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the basic value of favorite with no proxy resolution
-    basicGetFavorite(): Item {
+    basicGetFavorite(): Item | null {
         if (this._favorite == null) {
             this._favorite = this.initFavorite()
         }
@@ -229,10 +229,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of preferred
-    getPreferred(): Item {
+    getPreferred(): Item | null {
         if (this._preferred != null && this._preferred.eIsProxy()) {
             const oldPreferred = this._preferred
-            const newPreferred = this.eResolveProxy(oldPreferred) as Item
+            const newPreferred = this.eResolveProxy(oldPreferred) as Item | null
             if (newPreferred != oldPreferred) {
                 this._preferred = newPreferred
                 if (this.eNotificationRequired()) {
@@ -252,10 +252,10 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of preferred asynchronously
-    async getPreferredAsync(): Promise<Item> {
+    async getPreferredAsync(): Promise<Item | null> {
         if (this._preferred != null && this._preferred.eIsProxy()) {
             const oldPreferred = this._preferred
-            const newPreferred = (await this.eResolveProxyAsync(oldPreferred)) as Item
+            const newPreferred = (await this.eResolveProxyAsync(oldPreferred)) as Item | null
             if (newPreferred != oldPreferred) {
                 this._preferred = newPreferred
                 if (this.eNotificationRequired()) {
@@ -275,7 +275,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // set the value of preferred
-    setPreferred(newPreferred: Item): void {
+    setPreferred(newPreferred: Item | null): void {
         const oldPreferred = this._preferred
         this._preferred = newPreferred
         if (this.eNotificationRequired()) {
@@ -292,7 +292,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the basic value of preferred with no proxy resolution
-    basicGetPreferred(): Item {
+    basicGetPreferred(): Item | null {
         this.initPreferred()
         return this._preferred
     }
@@ -414,7 +414,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case LazyConstants.HOLDER__ASSIGNED: {
-                this.setAssigned(newValue as Item)
+                this.setAssigned(newValue as Item | null)
                 break
             }
             case LazyConstants.HOLDER__CACHE: {
@@ -424,11 +424,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 break
             }
             case LazyConstants.HOLDER__COMPUTED: {
-                this.setComputed(newValue as Item)
+                this.setComputed(newValue as Item | null)
                 break
             }
             case LazyConstants.HOLDER__FAVORITE: {
-                this.setFavorite(newValue as Item)
+                this.setFavorite(newValue as Item | null)
                 break
             }
             case LazyConstants.HOLDER__ITEMS: {
@@ -448,7 +448,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 break
             }
             case LazyConstants.HOLDER__PREFERRED: {
-                this.setPreferred(newValue as Item)
+                this.setPreferred(newValue as Item | null)
                 break
             }
             case LazyConstants.HOLDER__TAGS: {
@@ -556,8 +556,8 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case LazyConstants.HOLDER__ITEMS: {
                 const list = this.getItems() as ecore.ENotifyingList<Item>

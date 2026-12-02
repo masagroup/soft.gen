@@ -18,15 +18,15 @@ import {
 } from "./internal.js"
 
 export class ShopPackageImpl extends ecore.EPackageExt implements ShopPackage {
-    private static _instance: ShopPackageImpl = null
-    private _customerClass: ecore.EClass
-    private _namedClass: ecore.EClass
-    private _orderClass: ecore.EClass
-    private _productClass: ecore.EClass
-    private _shopClass: ecore.EClass
-    private _taggedClass: ecore.EClass
+    private static _instance: ShopPackageImpl | null = null
+    private _customerClass!: ecore.EClass
+    private _namedClass!: ecore.EClass
+    private _orderClass!: ecore.EClass
+    private _productClass!: ecore.EClass
+    private _shopClass!: ecore.EClass
+    private _taggedClass!: ecore.EClass
 
-    private _categoryType: ecore.EEnum
+    private _categoryType!: ecore.EEnum
 
     public static getInstance(): ShopPackageImpl {
         if (!this._instance) {

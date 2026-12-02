@@ -42,12 +42,12 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of kept
-    getKept(): Item {
+    getKept(): Item | null {
         throw new Error("getKept not implemented")
     }
 
     // set the value of kept
-    setKept(newKept: Item): void {
+    setKept(newKept: Item | null): void {
         throw new Error("setKept not implemented")
     }
 
@@ -56,11 +56,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
         throw new Error("unSetKept not implemented")
     }
 
-    basicSetKept(newKept: Item, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetKept(newKept: Item | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         throw new Error("basicSetKept not implemented")
     }
 
-    basicUnSetKept(msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicUnSetKept(msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         throw new Error("basicUnSetKept not implemented")
     }
 
@@ -90,32 +90,32 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of linked
-    getLinked(): Item {
+    getLinked(): Item | null {
         return null
     }
 
     // get the value of linked asynchronously
-    async getLinkedAsync(): Promise<Item> {
+    async getLinkedAsync(): Promise<Item | null> {
         throw new Error("getLinkedAsync not implemented")
     }
 
     // set the value of linked
-    setLinked(newLinked: Item): void {
+    setLinked(newLinked: Item | null): void {
         throw new Error("set linked")
     }
 
     // get the basic value of linked with no proxy resolution
-    basicGetLinked(): Item {
+    basicGetLinked(): Item | null {
         return null
     }
 
     // get the value of owned
-    getOwned(): Item {
+    getOwned(): Item | null {
         return null
     }
 
     // set the value of owned
-    setOwned(newOwned: Item): void {
+    setOwned(newOwned: Item | null): void {
         throw new Error("set owned")
     }
 
@@ -124,11 +124,11 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
         throw new Error("unset owned")
     }
 
-    basicSetOwned(newOwned: Item, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetOwned(newOwned: Item | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         throw new Error("set owned")
     }
 
-    basicUnSetOwned(msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicUnSetOwned(msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         throw new Error("basicUnSetOwned not implemented")
     }
 
@@ -138,22 +138,22 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     }
 
     // get the value of target
-    getTarget(): Item {
+    getTarget(): Item | null {
         throw new Error("getTarget not implemented")
     }
 
     // get the value of target asynchronously
-    async getTargetAsync(): Promise<Item> {
+    async getTargetAsync(): Promise<Item | null> {
         throw new Error("getTargetAsync not implemented")
     }
 
     // set the value of target
-    setTarget(newTarget: Item): void {
+    setTarget(newTarget: Item | null): void {
         throw new Error("setTarget not implemented")
     }
 
     // get the basic value of target with no proxy resolution
-    basicGetTarget(): Item {
+    basicGetTarget(): Item | null {
         throw new Error("basicGetTarget not implemented")
     }
 
@@ -202,7 +202,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 break
             }
             case VolatileConstants.HOLDER__KEPT: {
-                this.setKept(newValue as Item)
+                this.setKept(newValue as Item | null)
                 break
             }
             case VolatileConstants.HOLDER__LABEL: {
@@ -210,15 +210,15 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                 break
             }
             case VolatileConstants.HOLDER__LINKED: {
-                this.setLinked(newValue as Item)
+                this.setLinked(newValue as Item | null)
                 break
             }
             case VolatileConstants.HOLDER__OWNED: {
-                this.setOwned(newValue as Item)
+                this.setOwned(newValue as Item | null)
                 break
             }
             case VolatileConstants.HOLDER__TARGET: {
-                this.setTarget(newValue as Item)
+                this.setTarget(newValue as Item | null)
                 break
             }
             default: {
@@ -288,8 +288,8 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case VolatileConstants.HOLDER__KEPT: {
                 return this.basicUnSetKept(notifications)

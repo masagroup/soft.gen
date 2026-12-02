@@ -159,7 +159,11 @@ export class TreeImpl extends EObjectImpl implements Tree {
         }
     }
 
-    eBasicInverseAdd(otherEnd: EObject, featureID: number, notifications: ENotificationChain): ENotificationChain {
+    eBasicInverseAdd(
+        otherEnd: EObject,
+        featureID: number,
+        notifications: ENotificationChain | null
+    ): ENotificationChain | null {
         switch (featureID) {
             case EcoreConstants.TREE__NODES: {
                 const list = this.getNodes() as ENotifyingList<Node>
@@ -172,7 +176,11 @@ export class TreeImpl extends EObjectImpl implements Tree {
         }
     }
 
-    eBasicInverseRemove(otherEnd: EObject, featureID: number, notifications: ENotificationChain): ENotificationChain {
+    eBasicInverseRemove(
+        otherEnd: EObject,
+        featureID: number,
+        notifications: ENotificationChain | null
+    ): ENotificationChain | null {
         switch (featureID) {
             case EcoreConstants.TREE__NODES: {
                 const list = this.getNodes() as ENotifyingList<Node>

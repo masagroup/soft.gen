@@ -13,9 +13,9 @@ import * as ecore from "@masagroup/ecore"
 import { VolatileConstants, VolatileFactory, VolatilePackage, getVolatileFactory } from "./internal.js"
 
 export class VolatilePackageImpl extends ecore.EPackageExt implements VolatilePackage {
-    private static _instance: VolatilePackageImpl = null
-    private _holderClass: ecore.EClass
-    private _itemClass: ecore.EClass
+    private static _instance: VolatilePackageImpl | null = null
+    private _holderClass!: ecore.EClass
+    private _itemClass!: ecore.EClass
 
     public static getInstance(): VolatilePackageImpl {
         if (!this._instance) {

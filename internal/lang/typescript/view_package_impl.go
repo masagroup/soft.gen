@@ -69,14 +69,15 @@ func (g *gen) packageImplementationFile(p ecore.EPackage) engine.File {
 	dataTypes := sortedByName(g.allDataTypes(p))
 
 	// the fields: the instance, the classes, the data types
-	fields := []string{"private static _instance: " + name + " = null"}
+	fields := []string{"private static _instance: " + name + " | null = null"}
 	for _, c := range classes {
-		fields = append(fields, "private "+g.elementInstance(c)+": "+s.metaType(c))
+		// set by createPackageContents, called by the constructor
+		fields = append(fields, "private "+g.elementInstance(c)+"!: "+s.metaType(c))
 	}
 	if len(dataTypes) > 0 {
 		fields = append(fields, "")
 		for _, dt := range dataTypes {
-			fields = append(fields, "private "+g.elementInstance(dt)+": "+s.metaType(dt))
+			fields = append(fields, "private "+g.elementInstance(dt)+"!: "+s.metaType(dt))
 		}
 	}
 	view.add("impl/members.fields", fields)

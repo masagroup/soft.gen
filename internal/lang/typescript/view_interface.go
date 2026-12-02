@@ -90,7 +90,7 @@ func (s *scope) propertyDeclaration(f ecore.EStructuralFeature) []string {
 	if info.Get && !info.Set {
 		readonly = "readonly "
 	}
-	return []string{"// " + f.GetName() + " property", readonly + propertyName(f) + ": " + s.typedElementType(f)}
+	return []string{"// " + f.GetName() + " property", readonly + propertyName(f) + ": " + s.valueType(f)}
 }
 
 // methodsDeclaration declares the accessor methods of a feature: its getter,
@@ -99,7 +99,7 @@ func (s *scope) propertyDeclaration(f ecore.EStructuralFeature) []string {
 func (s *scope) methodsDeclaration(f ecore.EStructuralFeature) []string {
 	g := s.g
 	info := g.m.Feature(f)
-	t := s.typedElementType(f)
+	t := s.valueType(f)
 	lines := []string{"// " + f.GetName()}
 	if info.Get {
 		lines = append(lines, g.getterName(f)+"(): "+t)
@@ -129,7 +129,7 @@ func (g *gen) isAsyncGet(f ecore.EStructuralFeature) bool {
 // operationDeclarations declares an operation, and its async variant.
 func (s *scope) operationDeclarations(op ecore.EOperation) []string {
 	g := s.g
-	parameters, result := s.parameterList(op), s.typedElementType(op)
+	parameters, result := s.parameterList(op), s.valueType(op)
 	lines := []string{g.operationName(op) + "(" + parameters + "): " + result}
 	if g.isAsync(op) {
 		lines = append(lines, g.operationName(op)+"Async("+parameters+"): Promise<"+result+">")
@@ -142,7 +142,7 @@ func (s *scope) parameterList(op ecore.EOperation) string {
 	var parameters []string
 	for it := op.GetEParameters().Iterator(); it.HasNext(); {
 		p := it.Next().(ecore.EParameter)
-		parameters = append(parameters, parameterName(p)+": "+s.typedElementType(p))
+		parameters = append(parameters, parameterName(p)+": "+s.valueType(p))
 	}
 	return strings.Join(parameters, ", ")
 }

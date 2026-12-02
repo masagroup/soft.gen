@@ -133,8 +133,8 @@ export class ShopImpl extends ecore.EObjectImpl implements Shop {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.SHOP__PRODUCTS: {
                 const list = this.getProducts() as ecore.ENotifyingList<Product>
@@ -150,8 +150,8 @@ export class ShopImpl extends ecore.EObjectImpl implements Shop {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case ShopConstants.SHOP__PRODUCTS: {
                 const list = this.getProducts() as ecore.ENotifyingList<Product>

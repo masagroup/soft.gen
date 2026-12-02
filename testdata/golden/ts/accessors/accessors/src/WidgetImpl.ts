@@ -17,11 +17,11 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     protected _isEnabled: boolean
     protected _isVisible: boolean
     protected _label: string
-    protected _mixed: ecore.EList<any>
-    protected _peer: Widget
+    protected _mixed!: ecore.EList<any>
+    protected _peer: Widget | null
     protected _serial: string
     protected _settings: ecore.EMap<string, number>
-    protected _tags: ecore.EList<string>
+    protected _tags!: ecore.EList<string>
 
     constructor() {
         super()
@@ -69,12 +69,12 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     }
 
     // get the value of peer
-    get peer(): Widget {
+    get peer(): Widget | null {
         return this.getPeer()
     }
 
     // set the value of peer
-    set peer(newPeer: Widget) {
+    set peer(newPeer: Widget | null) {
         this.setPeer(newPeer)
     }
 
@@ -188,10 +188,10 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     }
 
     // get the value of peer
-    getPeer(): Widget {
+    getPeer(): Widget | null {
         if (this._peer != null && this._peer.eIsProxy()) {
             const oldPeer = this._peer
-            const newPeer = this.eResolveProxy(oldPeer) as Widget
+            const newPeer = this.eResolveProxy(oldPeer) as Widget | null
             if (newPeer != oldPeer) {
                 this._peer = newPeer
                 if (this.eNotificationRequired()) {
@@ -211,10 +211,10 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     }
 
     // get the value of peer asynchronously
-    async getPeerAsync(): Promise<Widget> {
+    async getPeerAsync(): Promise<Widget | null> {
         if (this._peer != null && this._peer.eIsProxy()) {
             const oldPeer = this._peer
-            const newPeer = (await this.eResolveProxyAsync(oldPeer)) as Widget
+            const newPeer = (await this.eResolveProxyAsync(oldPeer)) as Widget | null
             if (newPeer != oldPeer) {
                 this._peer = newPeer
                 if (this.eNotificationRequired()) {
@@ -234,7 +234,7 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     }
 
     // set the value of peer
-    setPeer(newPeer: Widget): void {
+    setPeer(newPeer: Widget | null): void {
         const oldPeer = this._peer
         this._peer = newPeer
         if (this.eNotificationRequired()) {
@@ -245,7 +245,7 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     }
 
     // get the basic value of peer with no proxy resolution
-    basicGetPeer(): Widget {
+    basicGetPeer(): Widget | null {
         return this._peer
     }
 
@@ -371,7 +371,7 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
                 break
             }
             case AccessorsConstants.WIDGET__PEER: {
-                this.setPeer(newValue as Widget)
+                this.setPeer(newValue as Widget | null)
                 break
             }
             case AccessorsConstants.WIDGET__SETTINGS: {
@@ -485,8 +485,8 @@ export class WidgetImpl extends ecore.EObjectImpl implements Widget {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case AccessorsConstants.WIDGET__SETTINGS: {
                 return notifications

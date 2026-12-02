@@ -56,12 +56,12 @@ export class WidgetImpl extends ecore.EStoreEObjectImpl implements Widget {
     }
 
     // get the value of peer
-    get peer(): Widget {
+    get peer(): Widget | null {
         return this.getPeer()
     }
 
     // set the value of peer
-    set peer(newPeer: Widget) {
+    set peer(newPeer: Widget | null) {
         this.setPeer(newPeer)
     }
 
@@ -130,17 +130,17 @@ export class WidgetImpl extends ecore.EStoreEObjectImpl implements Widget {
     }
 
     // get the value of peer
-    getPeer(): Widget {
-        return this.eGetFromID(AccessorsConstants.WIDGET__PEER, true) as Widget
+    getPeer(): Widget | null {
+        return this.eGetFromID(AccessorsConstants.WIDGET__PEER, true) as Widget | null
     }
 
     // get the value of peer asynchronously
-    async getPeerAsync(): Promise<Widget> {
-        return (await this.eGetFromIDAsync(AccessorsConstants.WIDGET__PEER, true)) as Widget
+    async getPeerAsync(): Promise<Widget | null> {
+        return (await this.eGetFromIDAsync(AccessorsConstants.WIDGET__PEER, true)) as Widget | null
     }
 
     // set the value of peer
-    setPeer(newPeer: Widget): void {
+    setPeer(newPeer: Widget | null): void {
         this.eSetFromID(AccessorsConstants.WIDGET__PEER, newPeer)
     }
 

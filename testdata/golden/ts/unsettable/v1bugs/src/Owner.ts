@@ -14,15 +14,15 @@ import { Part, Partner } from "./internal.js"
 
 export interface Owner extends ecore.EObject {
     // optional
-    getOptional(): Part
-    setOptional(newOptional: Part): void
+    getOptional(): Part | null
+    setOptional(newOptional: Part | null): void
     unSetOptional(): void
     isSetOptional(): boolean
 
     // partner
-    getPartner(): Partner
-    getPartnerAsync(): Promise<Partner>
-    setPartner(newPartner: Partner): void
+    getPartner(): Partner | null
+    getPartnerAsync(): Promise<Partner | null>
+    setPartner(newPartner: Partner | null): void
     unSetPartner(): void
     isSetPartner(): boolean
 

@@ -21,7 +21,7 @@ import {
 } from "./internal.js"
 
 export class AnnotationsFactoryImpl extends ecore.EFactoryExt implements AnnotationsFactory {
-    private static _instance: AnnotationsFactoryImpl = null
+    private static _instance: AnnotationsFactoryImpl | null = null
 
     public static getInstance(): AnnotationsFactoryImpl {
         if (!this._instance) {

@@ -26,7 +26,7 @@ import {
 } from "./internal.js"
 
 export class NamingBuilderStruct extends ecore.EFactoryExt implements NamingBuilder {
-    private static _instance: NamingBuilderStruct = null
+    private static _instance: NamingBuilderStruct | null = null
 
     public static getInstance(): NamingBuilderStruct {
         if (!this._instance) {

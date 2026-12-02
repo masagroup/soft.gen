@@ -239,8 +239,8 @@ export class ItemStruct extends ecore.EObjectImpl implements ItemItf {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case NamingValues.ITEM__PARTS: {
                 const list = this.readParts() as ecore.ENotifyingList<IPart>
@@ -256,8 +256,8 @@ export class ItemStruct extends ecore.EObjectImpl implements ItemItf {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case NamingValues.ITEM__PARTS: {
                 const list = this.readParts() as ecore.ENotifyingList<IPart>

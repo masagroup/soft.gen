@@ -23,6 +23,6 @@ export interface Product extends Named, Tagged {
     isSetCategory(): boolean
 
     // shop
-    getShop(): Shop
-    setShop(newShop: Shop): void
+    getShop(): Shop | null
+    setShop(newShop: Shop | null): void
 }

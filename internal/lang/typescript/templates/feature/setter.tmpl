@@ -14,7 +14,7 @@ this.eSetFromID({{ .ID }}, {{ .NewVar }})
 {{/* A container reference: the object moves to the new container. */}}
 {{ define "feature/setter.container" -}}
 if ({{ .NewVar }} != this.eInternalContainer() || ({{ .NewVar }} != null && this.eContainerFeatureID() != {{ .ID }})) {
-    let notifications: {{ .Ecore "ENotificationChain" }} = null
+    let notifications: {{ .Ecore "ENotificationChain" }} | null = null
     if (this.eInternalContainer() != null) {
         notifications = this.eBasicRemoveFromContainer(notifications)
     }
@@ -34,7 +34,7 @@ if ({{ .NewVar }} != this.eInternalContainer() || ({{ .NewVar }} != null && this
 {{ define "feature/setter.inverse" -}}
 {{ .CheckImplementation }}const {{ .OldVar }} = this.{{ .Var }}
 if ({{ .NewVar }} != {{ .OldVar }}) {
-    let notifications: {{ .Ecore "ENotificationChain" }} = null
+    let notifications: {{ .Ecore "ENotificationChain" }} | null = null
     if ({{ .Ecore "isEObjectInternal" }}({{ .OldVar }})) {
         notifications = {{ .OldVar }}.eInverseRemove(this, {{ .InverseOld }}, notifications)
     }

@@ -14,7 +14,7 @@ import { Customer, Order, Product, Shop, ShopConstants, ShopFactory, getShopPack
 import { CustomerImpl, OrderImpl, ProductImpl, ShopImpl } from "./internal.js"
 
 export class ShopFactoryImpl extends ecore.EFactoryExt implements ShopFactory {
-    private static _instance: ShopFactoryImpl = null
+    private static _instance: ShopFactoryImpl | null = null
 
     // the factory of this implementation, whose package is the shared package
     public static getInstance(): ShopFactoryImpl {

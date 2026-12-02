@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { Owner, OwnerImpl, Part, PartImpl, Partner, PartnerImpl, V1bugsConstants, V1bugsFactory } from "./internal.js"
 
 export class V1bugsFactoryImpl extends ecore.EFactoryExt implements V1bugsFactory {
-    private static _instance: V1bugsFactoryImpl = null
+    private static _instance: V1bugsFactoryImpl | null = null
 
     public static getInstance(): V1bugsFactoryImpl {
         if (!this._instance) {

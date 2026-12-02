@@ -17,7 +17,7 @@ type operationView struct {
 
 // operationView builds the view of an operation.
 func (s *scope) operationView(op ecore.EOperation) operationView {
-	return operationView{Name: s.g.operationName(op), Parameters: s.parameterList(op), Type: s.typedElementType(op)}
+	return operationView{Name: s.g.operationName(op), Parameters: s.parameterList(op), Type: s.valueType(op)}
 }
 
 // isDefaultOperation reports whether an operation has a default

@@ -18,6 +18,6 @@ export interface EOperation extends ecore.EObject {
     setOperationID(newOperationID: number): void
 
     // holder
-    getHolder(): Holder
-    setHolder(newHolder: Holder): void
+    getHolder(): Holder | null
+    setHolder(newHolder: Holder | null): void
 }

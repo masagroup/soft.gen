@@ -32,27 +32,27 @@ export class CustomerImpl extends ecore.EStoreEObjectImpl implements Customer {
     }
 
     // get the value of advisor
-    getAdvisor(): Customer {
-        return this.eGetFromID(ShopConstants.CUSTOMER__ADVISOR, true) as Customer
+    getAdvisor(): Customer | null {
+        return this.eGetFromID(ShopConstants.CUSTOMER__ADVISOR, true) as Customer | null
     }
 
     // set the value of advisor
-    setAdvisor(newAdvisor: Customer): void {
+    setAdvisor(newAdvisor: Customer | null): void {
         this.eSetFromID(ShopConstants.CUSTOMER__ADVISOR, newAdvisor)
     }
 
     // get the value of favorite
-    getFavorite(): Product {
-        return this.eGetFromID(ShopConstants.CUSTOMER__FAVORITE, true) as Product
+    getFavorite(): Product | null {
+        return this.eGetFromID(ShopConstants.CUSTOMER__FAVORITE, true) as Product | null
     }
 
     // get the value of favorite asynchronously
-    async getFavoriteAsync(): Promise<Product> {
-        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__FAVORITE, true)) as Product
+    async getFavoriteAsync(): Promise<Product | null> {
+        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__FAVORITE, true)) as Product | null
     }
 
     // set the value of favorite
-    setFavorite(newFavorite: Product): void {
+    setFavorite(newFavorite: Product | null): void {
         this.eSetFromID(ShopConstants.CUSTOMER__FAVORITE, newFavorite)
     }
 
@@ -101,17 +101,17 @@ export class CustomerImpl extends ecore.EStoreEObjectImpl implements Customer {
     }
 
     // get the value of referrer
-    getReferrer(): Customer {
-        return this.eGetFromID(ShopConstants.CUSTOMER__REFERRER, true) as Customer
+    getReferrer(): Customer | null {
+        return this.eGetFromID(ShopConstants.CUSTOMER__REFERRER, true) as Customer | null
     }
 
     // get the value of referrer asynchronously
-    async getReferrerAsync(): Promise<Customer> {
-        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__REFERRER, true)) as Customer
+    async getReferrerAsync(): Promise<Customer | null> {
+        return (await this.eGetFromIDAsync(ShopConstants.CUSTOMER__REFERRER, true)) as Customer | null
     }
 
     // set the value of referrer
-    setReferrer(newReferrer: Customer): void {
+    setReferrer(newReferrer: Customer | null): void {
         this.eSetFromID(ShopConstants.CUSTOMER__REFERRER, newReferrer)
     }
 }

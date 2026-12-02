@@ -17,8 +17,8 @@ export interface Node extends EObject {
     setLabel(newLabel: string): void
 
     // parent
-    getParent(): Tree
-    setParent(newParent: Tree): void
+    getParent(): Tree | null
+    setParent(newParent: Tree | null): void
 
     // operations
     describe(depth: number): string

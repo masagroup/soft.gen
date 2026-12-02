@@ -46,6 +46,8 @@ export interface OperationsPackage extends ecore.EPackage {
     // Returns the meta object for the Greeter
     getGreeter(): ecore.EClass
 
+    // Returns the meta object for the Find
+    getGreeter_Find_Greeter(): ecore.EOperation
     // Returns the meta object for the Greet
     getGreeter_Greet_EString(): ecore.EOperation
     // Returns the meta object for the Wave

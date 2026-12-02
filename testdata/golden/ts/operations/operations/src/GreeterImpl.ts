@@ -21,6 +21,11 @@ export class GreeterImpl extends ecore.EObjectImpl implements Greeter {
         return getOperationsPackage().getGreeter()
     }
 
+    // find default implementation
+    find(near: Greeter | null): Greeter | null {
+        throw new Error("find not implemented")
+    }
+
     // greet default implementation
     greet(name: string): string {
         throw new Error("greet not implemented")
@@ -33,6 +38,9 @@ export class GreeterImpl extends ecore.EObjectImpl implements Greeter {
 
     eInvokeFromID(operationID: number, args: ecore.EList<any>): any {
         switch (operationID) {
+            case OperationsConstants.GREETER__FIND_GREETER: {
+                return this.find(args.get(0) as Greeter)
+            }
             case OperationsConstants.GREETER__GREET_ESTRING: {
                 return this.greet(args.get(0) as string)
             }

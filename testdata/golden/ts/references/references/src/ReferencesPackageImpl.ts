@@ -13,13 +13,13 @@ import * as ecore from "@masagroup/ecore"
 import { ReferencesConstants, ReferencesFactory, ReferencesPackage, getReferencesFactory } from "./internal.js"
 
 export class ReferencesPackageImpl extends ecore.EPackageExt implements ReferencesPackage {
-    private static _instance: ReferencesPackageImpl = null
-    private _childClass: ecore.EClass
-    private _fixedClass: ecore.EClass
-    private _husbandClass: ecore.EClass
-    private _itemClass: ecore.EClass
-    private _rootClass: ecore.EClass
-    private _wifeClass: ecore.EClass
+    private static _instance: ReferencesPackageImpl | null = null
+    private _childClass!: ecore.EClass
+    private _fixedClass!: ecore.EClass
+    private _husbandClass!: ecore.EClass
+    private _itemClass!: ecore.EClass
+    private _rootClass!: ecore.EClass
+    private _wifeClass!: ecore.EClass
 
     public static getInstance(): ReferencesPackageImpl {
         if (!this._instance) {

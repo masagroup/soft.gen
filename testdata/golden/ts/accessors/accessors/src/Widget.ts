@@ -21,7 +21,7 @@ export interface Widget extends ecore.EObject {
     // tags property
     readonly tags: ecore.EList<string>
     // peer property
-    peer: Widget
+    peer: Widget | null
 
     // visible
     getVisible(): boolean

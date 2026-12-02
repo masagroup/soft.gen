@@ -23,7 +23,7 @@ import {
 } from "./internal.js"
 
 export class EcoreFactoryImpl extends EFactoryExt implements EcoreFactory {
-    private static _instance: EcoreFactoryImpl = null
+    private static _instance: EcoreFactoryImpl | null = null
 
     public static getInstance(): EcoreFactoryImpl {
         if (!this._instance) {

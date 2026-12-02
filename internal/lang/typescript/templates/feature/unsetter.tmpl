@@ -28,7 +28,7 @@ if (this.{{ .Var }} != null) {
 {{/* A bidirectional or containment reference: the inverse of the value is updated; the basic unsetter clears the ESet flag. */}}
 {{ define "feature/unsetter.inverse" -}}
 if (this.{{ .Var }} != null) {
-    let notifications: {{ .Ecore "ENotificationChain" }} = null
+    let notifications: {{ .Ecore "ENotificationChain" }} | null = null
     if ({{ .Ecore "isEObjectInternal" }}(this.{{ .Var }})) {
         notifications = this.{{ .Var }}.eInverseRemove(this, {{ .InverseThis }}, notifications)
     }

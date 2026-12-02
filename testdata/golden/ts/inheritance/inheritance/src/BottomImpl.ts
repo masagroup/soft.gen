@@ -14,7 +14,7 @@ import { Bottom, InheritanceConstants, Left, LeftImpl, getInheritancePackage } f
 
 export class BottomImpl extends LeftImpl implements Bottom {
     protected _isBottom: boolean
-    protected _partner: Left
+    protected _partner: Left | null
     protected _right: string
 
     constructor() {
@@ -51,10 +51,10 @@ export class BottomImpl extends LeftImpl implements Bottom {
     }
 
     // get the value of partner
-    getPartner(): Left {
+    getPartner(): Left | null {
         if (this._partner != null && this._partner.eIsProxy()) {
             const oldPartner = this._partner
-            const newPartner = this.eResolveProxy(oldPartner) as Left
+            const newPartner = this.eResolveProxy(oldPartner) as Left | null
             if (newPartner != oldPartner) {
                 this._partner = newPartner
                 if (this.eNotificationRequired()) {
@@ -74,10 +74,10 @@ export class BottomImpl extends LeftImpl implements Bottom {
     }
 
     // get the value of partner asynchronously
-    async getPartnerAsync(): Promise<Left> {
+    async getPartnerAsync(): Promise<Left | null> {
         if (this._partner != null && this._partner.eIsProxy()) {
             const oldPartner = this._partner
-            const newPartner = (await this.eResolveProxyAsync(oldPartner)) as Left
+            const newPartner = (await this.eResolveProxyAsync(oldPartner)) as Left | null
             if (newPartner != oldPartner) {
                 this._partner = newPartner
                 if (this.eNotificationRequired()) {
@@ -97,7 +97,7 @@ export class BottomImpl extends LeftImpl implements Bottom {
     }
 
     // set the value of partner
-    setPartner(newPartner: Left): void {
+    setPartner(newPartner: Left | null): void {
         const oldPartner = this._partner
         this._partner = newPartner
         if (this.eNotificationRequired()) {
@@ -114,7 +114,7 @@ export class BottomImpl extends LeftImpl implements Bottom {
     }
 
     // get the basic value of partner with no proxy resolution
-    basicGetPartner(): Left {
+    basicGetPartner(): Left | null {
         return this._partner
     }
 
@@ -192,7 +192,7 @@ export class BottomImpl extends LeftImpl implements Bottom {
                 break
             }
             case InheritanceConstants.BOTTOM__PARTNER: {
-                this.setPartner(newValue as Left)
+                this.setPartner(newValue as Left | null)
                 break
             }
             case InheritanceConstants.BOTTOM__RIGHT: {

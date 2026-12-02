@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { MapsConstants, NamesToAnyEntry, getMapsPackage } from "./internal.js"
 
 export class NamesToAnyEntryImpl extends ecore.EObjectImpl implements NamesToAnyEntry {
-    protected _key: ecore.EList<string>
+    protected _key!: ecore.EList<string>
     protected _value: any
 
     constructor() {

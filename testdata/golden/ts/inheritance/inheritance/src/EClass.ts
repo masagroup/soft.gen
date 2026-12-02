@@ -13,6 +13,6 @@ import { EClassifier, Holder } from "./internal.js"
 
 export interface EClass extends EClassifier {
     // holder
-    getHolder(): Holder
-    setHolder(newHolder: Holder): void
+    getHolder(): Holder | null
+    setHolder(newHolder: Holder | null): void
 }

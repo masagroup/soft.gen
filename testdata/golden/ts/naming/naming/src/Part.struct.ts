@@ -26,20 +26,20 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
     }
 
     // get the value of owner
-    readOwner(): ItemItf {
+    readOwner(): ItemItf | null {
         if (this.eContainerFeatureID() == NamingValues.PART__OWNER) {
-            return this.eContainer() as ItemItf
+            return this.eContainer() as ItemItf | null
         }
         return null
     }
 
     // set the value of owner
-    writeOwner(newOwner: ItemItf): void {
+    writeOwner(newOwner: ItemItf | null): void {
         if (
             newOwner != this.eInternalContainer() ||
             (newOwner != null && this.eContainerFeatureID() != NamingValues.PART__OWNER)
         ) {
-            let notifications: ecore.ENotificationChain = null
+            let notifications: ecore.ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
@@ -61,7 +61,7 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
         }
     }
 
-    basicSetOwner(newOwner: ItemItf, msgs: ecore.ENotificationChain): ecore.ENotificationChain {
+    basicSetOwner(newOwner: ItemItf | null, msgs: ecore.ENotificationChain | null): ecore.ENotificationChain | null {
         return this.eBasicSetContainer(newOwner, NamingValues.PART__OWNER, msgs)
     }
 
@@ -118,7 +118,7 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case NamingValues.PART__OWNER: {
-                this.writeOwner(newValue as ItemItf)
+                this.writeOwner(newValue as ItemItf | null)
                 break
             }
             case NamingValues.PART__WEIGHT: {
@@ -164,15 +164,15 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
     eBasicInverseAdd(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case NamingValues.PART__OWNER: {
                 let msgs = notifications
                 if (this.eContainer() != null) {
                     msgs = this.eBasicRemoveFromContainer(msgs)
                 }
-                return this.basicSetOwner(otherEnd as ItemItf, msgs)
+                return this.basicSetOwner(otherEnd as ItemItf | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -183,8 +183,8 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
     eBasicInverseRemove(
         otherEnd: ecore.EObject,
         featureID: number,
-        notifications: ecore.ENotificationChain
-    ): ecore.ENotificationChain {
+        notifications: ecore.ENotificationChain | null
+    ): ecore.ENotificationChain | null {
         switch (featureID) {
             case NamingValues.PART__OWNER: {
                 return this.basicSetOwner(null, notifications)

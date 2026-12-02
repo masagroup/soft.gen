@@ -13,11 +13,11 @@ import * as ecore from "@masagroup/ecore"
 import { MapsConstants, MapsFactory, MapsPackage, getMapsFactory } from "./internal.js"
 
 export class MapsPackageImpl extends ecore.EPackageExt implements MapsPackage {
-    private static _instance: MapsPackageImpl = null
-    private _holderClass: ecore.EClass
-    private _namesToAnyEntryClass: ecore.EClass
-    private _ownedEntryClass: ecore.EClass
-    private _pseudoEntryClass: ecore.EClass
+    private static _instance: MapsPackageImpl | null = null
+    private _holderClass!: ecore.EClass
+    private _namesToAnyEntryClass!: ecore.EClass
+    private _ownedEntryClass!: ecore.EClass
+    private _pseudoEntryClass!: ecore.EClass
 
     public static getInstance(): MapsPackageImpl {
         if (!this._instance) {

@@ -12,7 +12,7 @@
 import { EClass, EList, EcoreConstants, EventType, Leaf, NodeImpl, Notification, getEcorePackage } from "./internal.js"
 
 export class LeafImpl extends NodeImpl implements Leaf {
-    protected _next: Leaf
+    protected _next: Leaf | null
     protected _weight: number
 
     constructor() {
@@ -26,10 +26,10 @@ export class LeafImpl extends NodeImpl implements Leaf {
     }
 
     // get the value of next
-    getNext(): Leaf {
+    getNext(): Leaf | null {
         if (this._next != null && this._next.eIsProxy()) {
             const oldNext = this._next
-            const newNext = this.eResolveProxy(oldNext) as Leaf
+            const newNext = this.eResolveProxy(oldNext) as Leaf | null
             if (newNext != oldNext) {
                 this._next = newNext
                 if (this.eNotificationRequired()) {
@@ -41,10 +41,10 @@ export class LeafImpl extends NodeImpl implements Leaf {
     }
 
     // get the value of next asynchronously
-    async getNextAsync(): Promise<Leaf> {
+    async getNextAsync(): Promise<Leaf | null> {
         if (this._next != null && this._next.eIsProxy()) {
             const oldNext = this._next
-            const newNext = (await this.eResolveProxyAsync(oldNext)) as Leaf
+            const newNext = (await this.eResolveProxyAsync(oldNext)) as Leaf | null
             if (newNext != oldNext) {
                 this._next = newNext
                 if (this.eNotificationRequired()) {
@@ -56,7 +56,7 @@ export class LeafImpl extends NodeImpl implements Leaf {
     }
 
     // set the value of next
-    setNext(newNext: Leaf): void {
+    setNext(newNext: Leaf | null): void {
         const oldNext = this._next
         this._next = newNext
         if (this.eNotificationRequired()) {
@@ -65,7 +65,7 @@ export class LeafImpl extends NodeImpl implements Leaf {
     }
 
     // get the basic value of next with no proxy resolution
-    basicGetNext(): Leaf {
+    basicGetNext(): Leaf | null {
         return this._next
     }
 
@@ -115,7 +115,7 @@ export class LeafImpl extends NodeImpl implements Leaf {
     eSetFromID(featureID: number, newValue: any) {
         switch (featureID) {
             case EcoreConstants.LEAF__NEXT: {
-                this.setNext(newValue as Leaf)
+                this.setNext(newValue as Leaf | null)
                 break
             }
             case EcoreConstants.LEAF__WEIGHT: {

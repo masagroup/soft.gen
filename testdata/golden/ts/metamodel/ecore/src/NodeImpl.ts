@@ -51,20 +51,20 @@ export class NodeImpl extends EObjectImpl implements Node {
     }
 
     // get the value of parent
-    getParent(): Tree {
+    getParent(): Tree | null {
         if (this.eContainerFeatureID() == EcoreConstants.NODE__PARENT) {
-            return this.eContainer() as Tree
+            return this.eContainer() as Tree | null
         }
         return null
     }
 
     // set the value of parent
-    setParent(newParent: Tree): void {
+    setParent(newParent: Tree | null): void {
         if (
             newParent != this.eInternalContainer() ||
             (newParent != null && this.eContainerFeatureID() != EcoreConstants.NODE__PARENT)
         ) {
-            let notifications: ENotificationChain = null
+            let notifications: ENotificationChain | null = null
             if (this.eInternalContainer() != null) {
                 notifications = this.eBasicRemoveFromContainer(notifications)
             }
@@ -80,7 +80,7 @@ export class NodeImpl extends EObjectImpl implements Node {
         }
     }
 
-    basicSetParent(newParent: Tree, msgs: ENotificationChain): ENotificationChain {
+    basicSetParent(newParent: Tree | null, msgs: ENotificationChain | null): ENotificationChain | null {
         return this.eBasicSetContainer(newParent, EcoreConstants.NODE__PARENT, msgs)
     }
 
@@ -114,7 +114,7 @@ export class NodeImpl extends EObjectImpl implements Node {
                 break
             }
             case EcoreConstants.NODE__PARENT: {
-                this.setParent(newValue as Tree)
+                this.setParent(newValue as Tree | null)
                 break
             }
             default: {
@@ -164,14 +164,18 @@ export class NodeImpl extends EObjectImpl implements Node {
         }
     }
 
-    eBasicInverseAdd(otherEnd: EObject, featureID: number, notifications: ENotificationChain): ENotificationChain {
+    eBasicInverseAdd(
+        otherEnd: EObject,
+        featureID: number,
+        notifications: ENotificationChain | null
+    ): ENotificationChain | null {
         switch (featureID) {
             case EcoreConstants.NODE__PARENT: {
                 let msgs = notifications
                 if (this.eContainer() != null) {
                     msgs = this.eBasicRemoveFromContainer(msgs)
                 }
-                return this.basicSetParent(otherEnd as Tree, msgs)
+                return this.basicSetParent(otherEnd as Tree | null, msgs)
             }
             default: {
                 return super.eBasicInverseAdd(otherEnd, featureID, notifications)
@@ -179,7 +183,11 @@ export class NodeImpl extends EObjectImpl implements Node {
         }
     }
 
-    eBasicInverseRemove(otherEnd: EObject, featureID: number, notifications: ENotificationChain): ENotificationChain {
+    eBasicInverseRemove(
+        otherEnd: EObject,
+        featureID: number,
+        notifications: ENotificationChain | null
+    ): ENotificationChain | null {
         switch (featureID) {
             case EcoreConstants.NODE__PARENT: {
                 return this.basicSetParent(null, notifications)

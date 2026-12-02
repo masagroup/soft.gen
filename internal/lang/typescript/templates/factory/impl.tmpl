@@ -1,6 +1,6 @@
 {{/* The instance of the factory, built on first use; the one of a shared package implementation uses the shared package. */}}
 {{ define "factory/impl.instance" -}}
-private static _instance: {{ .Name }} = null
+private static _instance: {{ .Name }} | null = null
 {{ blank }}
 {{- if .Shared }}
 // the factory of this implementation, whose package is the shared package

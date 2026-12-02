@@ -17,7 +17,7 @@ export interface Product extends Named, Tagged {
     // category property
     category: Category
     // shop property
-    shop: Shop
+    shop: Shop | null
 
     // price
     getPrice(): number
@@ -30,6 +30,6 @@ export interface Product extends Named, Tagged {
     isSetCategory(): boolean
 
     // shop
-    getShop(): Shop
-    setShop(newShop: Shop): void
+    getShop(): Shop | null
+    setShop(newShop: Shop | null): void
 }

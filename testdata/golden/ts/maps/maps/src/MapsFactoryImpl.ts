@@ -24,7 +24,7 @@ import {
 } from "./internal.js"
 
 export class MapsFactoryImpl extends ecore.EFactoryExt implements MapsFactory {
-    private static _instance: MapsFactoryImpl = null
+    private static _instance: MapsFactoryImpl | null = null
 
     public static getInstance(): MapsFactoryImpl {
         if (!this._instance) {

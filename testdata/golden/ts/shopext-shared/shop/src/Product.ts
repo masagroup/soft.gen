@@ -18,6 +18,6 @@ export interface Product extends ecore.EObject {
     setPrice(newPrice: number): void
 
     // shop
-    getShop(): Shop
-    setShop(newShop: Shop): void
+    getShop(): Shop | null
+    setShop(newShop: Shop | null): void
 }

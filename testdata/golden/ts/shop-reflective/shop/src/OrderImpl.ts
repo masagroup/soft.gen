@@ -26,12 +26,12 @@ export class OrderImpl extends ecore.EStoreEObjectImpl implements Order {
     }
 
     // get the value of customer
-    getCustomer(): Customer {
-        return this.eGetFromID(ShopConstants.ORDER__CUSTOMER, true) as Customer
+    getCustomer(): Customer | null {
+        return this.eGetFromID(ShopConstants.ORDER__CUSTOMER, true) as Customer | null
     }
 
     // set the value of customer
-    setCustomer(newCustomer: Customer): void {
+    setCustomer(newCustomer: Customer | null): void {
         this.eSetFromID(ShopConstants.ORDER__CUSTOMER, newCustomer)
     }
 

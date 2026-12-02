@@ -76,12 +76,12 @@ export class ProductImpl extends ecore.EStoreEObjectImpl implements Product {
     }
 
     // get the value of shop
-    getShop(): Shop {
-        return this.eGetFromID(ShopConstants.PRODUCT__SHOP, true) as Shop
+    getShop(): Shop | null {
+        return this.eGetFromID(ShopConstants.PRODUCT__SHOP, true) as Shop | null
     }
 
     // set the value of shop
-    setShop(newShop: Shop): void {
+    setShop(newShop: Shop | null): void {
         this.eSetFromID(ShopConstants.PRODUCT__SHOP, newShop)
     }
 

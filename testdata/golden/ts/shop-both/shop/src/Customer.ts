@@ -14,31 +14,31 @@ import { Named, Order, Product } from "./internal.js"
 
 export interface Customer extends Named {
     // favorite property
-    favorite: Product
+    favorite: Product | null
     // advisor property
-    advisor: Customer
+    advisor: Customer | null
     // referrer property
-    referrer: Customer
+    referrer: Customer | null
     // referrals property
     readonly referrals: ecore.EList<Customer>
     // orders property
     readonly orders: ecore.EList<Order>
 
     // favorite
-    getFavorite(): Product
-    getFavoriteAsync(): Promise<Product>
-    setFavorite(newFavorite: Product): void
+    getFavorite(): Product | null
+    getFavoriteAsync(): Promise<Product | null>
+    setFavorite(newFavorite: Product | null): void
     unSetFavorite(): void
     isSetFavorite(): boolean
 
     // advisor
-    getAdvisor(): Customer
-    setAdvisor(newAdvisor: Customer): void
+    getAdvisor(): Customer | null
+    setAdvisor(newAdvisor: Customer | null): void
 
     // referrer
-    getReferrer(): Customer
-    getReferrerAsync(): Promise<Customer>
-    setReferrer(newReferrer: Customer): void
+    getReferrer(): Customer | null
+    getReferrerAsync(): Promise<Customer | null>
+    setReferrer(newReferrer: Customer | null): void
 
     // referrals
     getReferrals(): ecore.EList<Customer>

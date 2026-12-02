@@ -13,7 +13,7 @@ import * as ecore from "@masagroup/ecore"
 import { Holder, HolderImpl, Item, ItemImpl, VolatileConstants, VolatileFactory } from "./internal.js"
 
 export class VolatileFactoryImpl extends ecore.EFactoryExt implements VolatileFactory {
-    private static _instance: VolatileFactoryImpl = null
+    private static _instance: VolatileFactoryImpl | null = null
 
     public static getInstance(): VolatileFactoryImpl {
         if (!this._instance) {
