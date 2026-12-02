@@ -331,9 +331,10 @@ func (s *scope) operationTypeGetter(t ecore.EClassifier, op ecore.EOperation) st
 }
 
 // packageInstance is the package of a classifier seen from a class: this in
-// the same package (by name), else get<Package>() of its package.
+// the same package (Model.SamePackage, v1 compared the names), else
+// get<Package>() of its package.
 func (s *scope) packageInstance(t ecore.EClassifier, owner ecore.EClass) string {
-	if t.GetEPackage().GetName() == owner.GetEPackage().GetName() {
+	if s.g.m.SamePackage(t.GetEPackage(), owner.GetEPackage()) {
 		return "this"
 	}
 	return s.qualify(s.g.packageGetterIdentifier(t.GetEPackage())) + "()"
@@ -342,7 +343,7 @@ func (s *scope) packageInstance(t ecore.EClassifier, owner ecore.EClass) string 
 // classGetter is the meta object of a super class: the field of this package,
 // else the getter of its package (v1 getGetter).
 func (s *scope) classGetter(c ecore.EClass, p ecore.EPackage) string {
-	if c.GetEPackage() == p || c.GetEPackage().GetName() == p.GetName() {
+	if s.g.m.SamePackage(c.GetEPackage(), p) {
 		return "this." + s.g.elementInstance(c)
 	}
 	return s.qualify(s.g.packageGetterIdentifier(c.GetEPackage())) + "()." + s.g.ReflectiveGetterName(c) + "()"

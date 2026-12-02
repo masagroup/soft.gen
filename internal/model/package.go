@@ -170,3 +170,18 @@ func annotationSourceIdentifier(source string) string {
 	}
 	return source
 }
+
+// SamePackage reports whether p and q are the same package: the same object,
+// two loads of a package of the same nsURI, or two ecore packages (IsEcore: a
+// package named ecore generates the Ecore package, whose classifiers it uses
+// as its own). Two other packages of the same name are not the same package
+// (simulation/reports.ecore and physical/reports.ecore are both named reports).
+func (m *Model) SamePackage(p, q ecore.EPackage) bool {
+	if p == q {
+		return true
+	}
+	if p == nil || q == nil {
+		return false
+	}
+	return (p.GetNsURI() != "" && p.GetNsURI() == q.GetNsURI()) || (m.IsEcore(p) && m.IsEcore(q))
+}

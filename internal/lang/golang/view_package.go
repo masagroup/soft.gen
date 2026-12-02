@@ -161,7 +161,7 @@ func (g *gen) packageConstantGroups(p ecore.EPackage, scope *fileScope) [][]cons
 // qualified when that is another package (a class extending a class of
 // another model).
 func (g *gen) constantValue(p ecore.EPackage, scope *fileScope, e model.Expr) string {
-	if !e.HasBase || e.Package == nil || e.Package == p {
+	if !e.HasBase || e.Package == nil || g.m.SamePackage(e.Package, p) {
 		return e.String()
 	}
 	base := model.Expr{Value: e.Value, Base: scope.qualify(g.qualifiedInterfaceIdentifier(e.Package, e.Base)), Offset: e.Offset, HasBase: true, HasOffset: e.HasOffset}

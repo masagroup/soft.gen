@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="reports" nsURI="http://soft.gen/test/simulation/reports" nsPrefix="simulation">
+  <eClassifiers xsi:type="ecore:EClass" name="Report" eSuperTypes="../physical/reports.ecore#//Entry">
+    <eOperations name="classify" eType="ecore:EClass ../physical/reports.ecore#//ReportType">
+      <eParameters name="severity" eType="ecore:EEnum ../physical/reports.ecore#//Severity"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="ecore:EClass ../physical/reports.ecore#//ReportType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="severity" eType="ecore:EEnum ../physical/reports.ecore#//Severity"/>
+  </eClassifiers>
+</ecore:EPackage>

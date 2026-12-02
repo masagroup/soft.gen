@@ -216,3 +216,23 @@ func TestAnnotationSourceIdentifier(t *testing.T) {
 	assert.Equal(t, "", annotationSourceIdentifier(""))
 	assert.Equal(t, "", annotationSourceIdentifier("/"))
 }
+
+// TestSamePackage checks that two packages of the same name but of other
+// nsURIs are not the same package (the reports packages of simulation and
+// physical), that a package is itself, and that two ecore packages are the
+// same (the metamodel package, named ecore, and the Ecore package).
+func TestSamePackage(t *testing.T) {
+	m := loadModel(t, "samename/simulation/reports")
+	simulation := m.Root()
+	report, ok := simulation.GetEClassifier("Report").(ecore.EClass)
+	require.True(t, ok)
+	physical := report.GetEReferences().Get(0).(ecore.EReference).GetEReferenceType().GetEPackage()
+	require.Equal(t, "reports", physical.GetName())
+	assert.True(t, m.SamePackage(simulation, simulation))
+	assert.False(t, m.SamePackage(simulation, physical))
+	assert.False(t, m.SamePackage(simulation, nil))
+	assert.False(t, m.SamePackage(simulation, m.Ecore()))
+
+	metamodel := loadModel(t, "metamodel")
+	assert.True(t, metamodel.SamePackage(metamodel.Root(), metamodel.Ecore()))
+}
