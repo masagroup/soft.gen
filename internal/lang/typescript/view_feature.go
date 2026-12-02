@@ -118,16 +118,14 @@ func (s *scope) classifierID(c ecore.EClassifier) string {
 }
 
 // oppositeID writes the id of an opposite feature in the class of the object
-// target (v1 getImportedOppositeIDName): its id in the ecore package, else
-// target.eClass().getFeatureID(<package>.<getter>()), the id in the class of
-// the target differing from the id in the class declaring the opposite with
-// multiple inheritance.
+// target: target.eClass().getFeatureID(<package>.<getter>()), the id in the
+// class of the target differing from the id in the class declaring the
+// opposite with multiple inheritance. v1 (getImportedOppositeIDName) wrote the
+// constant for an opposite declared in the ecore package, wrong for a user
+// class inheriting an Ecore class as a non-first super type.
 func (s *scope) oppositeID(opposite ecore.EStructuralFeature, target string) string {
 	g := s.g
 	class := opposite.GetEContainingClass()
-	if g.m.IsEcore(class.GetEPackage()) {
-		return s.featureID(class, opposite)
-	}
 	return target + ".eClass().getFeatureID(" + s.qualify(g.packageGetterIdentifier(class.GetEPackage())) + "()." +
 		g.ReflectiveGetterName(opposite) + "())"
 }
