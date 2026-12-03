@@ -53,7 +53,7 @@ describe("OwnedEntryImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getMapsPackage().getHolder())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, MapsConstants.HOLDER__OWNED, null)).thenReturn(null)
+        when(mockValue.eInverseAdd(o, MapsConstants.HOLDER__OWNED, getMapsPackage().getHolder(), null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setHolder(value)
         verify(mockResource.attached(o)).once()
@@ -81,9 +81,9 @@ describe("OwnedEntryImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getMapsPackage().getHolder())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, MapsConstants.HOLDER__OWNED, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, MapsConstants.HOLDER__OWNED, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, MapsConstants.HOLDER__OWNED, null)).thenReturn(null)
+        when(mockOther.eInverseAdd(o, MapsConstants.HOLDER__OWNED, getMapsPackage().getHolder(), null)).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setHolder(other)
         verify(mockResource.detached(o)).once()
@@ -200,12 +200,14 @@ describe("OwnedEntryImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, MapsConstants.HOLDER__OWNED, null)).thenReturn(null)
+            when(mockValue.eInverseAdd(o, MapsConstants.HOLDER__OWNED, getMapsPackage().getHolder(), null)).thenReturn(
+                null
+            )
             o.eSetFromID(MapsConstants.OWNED_ENTRY__HOLDER, value)
             expect(o.eGetFromID(MapsConstants.OWNED_ENTRY__HOLDER, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, MapsConstants.HOLDER__OWNED, null)).once()
+            verify(mockValue.eInverseAdd(o, MapsConstants.HOLDER__OWNED, getMapsPackage().getHolder(), null)).once()
         }
         {
             const value = "Test String"
@@ -271,7 +273,9 @@ describe("OwnedEntryImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, MapsConstants.HOLDER__OWNED, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, MapsConstants.HOLDER__OWNED, getMapsPackage().getHolder(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, MapsConstants.OWNED_ENTRY__HOLDER, null)
             expect(o.getHolder()).toBe(other)
         }

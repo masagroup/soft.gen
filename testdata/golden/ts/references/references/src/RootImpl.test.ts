@@ -141,7 +141,9 @@ describe("RootImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getFixed())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, getReferencesPackage().getFixed(), null)
+        ).thenReturn(null)
         o.setFixed(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -160,8 +162,12 @@ describe("RootImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getFixed())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(o, ReferencesConstants.FIXED__OWNER, getReferencesPackage().getFixed(), null)
+        ).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, getReferencesPackage().getFixed(), null)
+        ).thenReturn(null)
         o.setFixed(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -408,7 +414,7 @@ describe("RootImpl", () => {
             const l = new ecore.ImmutableEList<Child>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(ReferencesConstants.ROOT__CHILDREN, l)
@@ -417,7 +423,7 @@ describe("RootImpl", () => {
             expect(o.getChildren().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, anything())).once()
+            verify(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, null, anything())).once()
         }
 
         {
@@ -437,10 +443,14 @@ describe("RootImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getFixed())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, getReferencesPackage().getFixed(), null)
+            ).thenReturn(null)
             o.eSetFromID(ReferencesConstants.ROOT__FIXED, value)
             expect(o.eGetFromID(ReferencesConstants.ROOT__FIXED, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, ReferencesConstants.FIXED__OWNER, getReferencesPackage().getFixed(), null)
+            ).once()
         }
         {
             // list with a value
@@ -450,7 +460,12 @@ describe("RootImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS,
+                    null,
+                    anything()
+                )
             ).thenReturn(null)
 
             // set list with new contents
@@ -461,7 +476,12 @@ describe("RootImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             verify(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS,
+                    null,
+                    anything()
+                )
             ).once()
         }
 
@@ -524,12 +544,22 @@ describe("RootImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL,
+                    null,
+                    anything()
+                )
             ).thenReturn(null)
             o.eSetFromID(ReferencesConstants.ROOT__OPTIONAL, value)
             expect(o.eGetFromID(ReferencesConstants.ROOT__OPTIONAL, false)).toBe(value)
             verify(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL,
+                    null,
+                    anything()
+                )
             ).once()
         }
         {
@@ -642,7 +672,7 @@ describe("RootImpl", () => {
             const mockOther = mock<FixedInternal>()
             const other = instance(mockOther)
             when(
-                mockValue.eInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__FIXED, null)
+                mockValue.eInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__FIXED, null, null)
             ).thenReturn(null)
             o.eBasicInverseAdd(other, ReferencesConstants.ROOT__FIXED, null)
             expect(o.getFixed()).toBe(other)
@@ -664,7 +694,7 @@ describe("RootImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ReferencesConstants.CHILD__PARENT, null, anything())).thenReturn(null)
 
             o.getChildren().add(value)
 
@@ -686,7 +716,12 @@ describe("RootImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__ITEMS,
+                    null,
+                    anything()
+                )
             ).thenReturn(null)
 
             o.getItems().add(value)

@@ -70,7 +70,8 @@ export class EAttributeImpl extends ecore.EObjectImpl implements EAttribute {
             if (ecore.isEObjectInternal(newHolder)) {
                 notifications = newHolder.eInverseAdd(
                     this,
-                    newHolder.eClass().getFeatureID(getInheritancePackage().getHolder_Attributes()),
+                    InheritanceConstants.HOLDER__ATTRIBUTES,
+                    getInheritancePackage().getHolder(),
                     notifications
                 )
             }

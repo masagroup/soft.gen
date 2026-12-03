@@ -91,7 +91,7 @@ describe("ShopImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ShopConstants.SHOP__CUSTOMERS, anything())
+                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ShopConstants.SHOP__CUSTOMERS, null, anything())
             ).thenReturn(null)
 
             // set list with new contents
@@ -102,7 +102,7 @@ describe("ShopImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             verify(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ShopConstants.SHOP__CUSTOMERS, anything())
+                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ShopConstants.SHOP__CUSTOMERS, null, anything())
             ).once()
         }
 
@@ -118,7 +118,7 @@ describe("ShopImpl", () => {
             const l = new ecore.ImmutableEList<Product>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.PRODUCT__SHOP, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.PRODUCT__SHOP, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(ShopConstants.SHOP__PRODUCTS, l)
@@ -127,7 +127,7 @@ describe("ShopImpl", () => {
             expect(o.getProducts().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, ShopConstants.PRODUCT__SHOP, anything())).once()
+            verify(mockValue.eInverseAdd(o, ShopConstants.PRODUCT__SHOP, null, anything())).once()
         }
     })
 
@@ -196,7 +196,7 @@ describe("ShopImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ShopConstants.SHOP__CUSTOMERS, anything())
+                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - ShopConstants.SHOP__CUSTOMERS, null, anything())
             ).thenReturn(null)
 
             o.getCustomers().add(value)
@@ -213,7 +213,7 @@ describe("ShopImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.PRODUCT__SHOP, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.PRODUCT__SHOP, null, anything())).thenReturn(null)
 
             o.getProducts().add(value)
 

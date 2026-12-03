@@ -104,14 +104,16 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
             if (ecore.isEObjectInternal(oldWife)) {
                 notifications = oldWife.eInverseRemove(
                     this,
-                    oldWife.eClass().getFeatureID(getReferencesPackage().getWife_Husband()),
+                    ReferencesConstants.WIFE__HUSBAND,
+                    getReferencesPackage().getWife(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newWife)) {
                 notifications = newWife.eInverseAdd(
                     this,
-                    newWife.eClass().getFeatureID(getReferencesPackage().getWife_Husband()),
+                    ReferencesConstants.WIFE__HUSBAND,
+                    getReferencesPackage().getWife(),
                     notifications
                 )
             }
@@ -238,7 +240,8 @@ export class HusbandImpl extends ecore.EObjectImpl implements Husband {
                 if (ecore.isEObjectInternal(wife)) {
                     msgs = wife.eInverseRemove(
                         this,
-                        wife.eClass().getFeatureID(getReferencesPackage().getWife_Husband()),
+                        ReferencesConstants.WIFE__HUSBAND,
+                        getReferencesPackage().getWife(),
                         msgs
                     )
                 }

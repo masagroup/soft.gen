@@ -218,7 +218,9 @@ describe("CustomerImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, getShopPackage().getCustomer(), null)
+        ).thenReturn(null)
         o.setReferrer(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -237,8 +239,12 @@ describe("CustomerImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__REFERRALS, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__REFERRALS, getShopPackage().getCustomer(), null)
+        ).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, getShopPackage().getCustomer(), null)
+        ).thenReturn(null)
         o.setReferrer(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -329,7 +335,7 @@ describe("CustomerImpl", () => {
             const l = new ecore.ImmutableEList<Order>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.ORDER__CUSTOMER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.ORDER__CUSTOMER, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(ShopConstants.CUSTOMER__ORDERS, l)
@@ -338,7 +344,7 @@ describe("CustomerImpl", () => {
             expect(o.getOrders().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, ShopConstants.ORDER__CUSTOMER, anything())).once()
+            verify(mockValue.eInverseAdd(o, ShopConstants.ORDER__CUSTOMER, null, anything())).once()
         }
 
         {
@@ -349,7 +355,7 @@ describe("CustomerImpl", () => {
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRER, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(ShopConstants.CUSTOMER__REFERRALS, l)
@@ -358,7 +364,7 @@ describe("CustomerImpl", () => {
             expect(o.getReferrals().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRER, anything())).once()
+            verify(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRER, null, anything())).once()
         }
 
         {
@@ -366,10 +372,14 @@ describe("CustomerImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, getShopPackage().getCustomer(), null)
+            ).thenReturn(null)
             o.eSetFromID(ShopConstants.CUSTOMER__REFERRER, value)
             expect(o.eGetFromID(ShopConstants.CUSTOMER__REFERRER, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRALS, getShopPackage().getCustomer(), null)
+            ).once()
         }
     })
 
@@ -455,7 +465,9 @@ describe("CustomerImpl", () => {
             const other = instance(mockOther)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
-            when(mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__REFERRALS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__REFERRALS, getShopPackage().getCustomer(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ShopConstants.CUSTOMER__REFERRER, null)
             expect(o.getReferrer()).toBe(other)
         }
@@ -476,7 +488,7 @@ describe("CustomerImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.ORDER__CUSTOMER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.ORDER__CUSTOMER, null, anything())).thenReturn(null)
 
             o.getOrders().add(value)
 
@@ -492,7 +504,7 @@ describe("CustomerImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__REFERRER, null, anything())).thenReturn(null)
 
             o.getReferrals().add(value)
 

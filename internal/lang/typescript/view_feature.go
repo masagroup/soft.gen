@@ -117,17 +117,23 @@ func (s *scope) classifierID(c ecore.EClassifier) string {
 	return s.qualify(s.g.constantsIdentifier(c.GetEPackage(), s.g.m.ClassifierIDName(c)))
 }
 
-// oppositeID writes the id of an opposite feature in the class of the object
-// target: target.eClass().getFeatureID(<package>.<getter>()), the id in the
-// class of the target differing from the id in the class declaring the
-// opposite with multiple inheritance. v1 (getImportedOppositeIDName) wrote the
-// constant for an opposite declared in the ecore package, wrong for a user
-// class inheriting an Ecore class as a non-first super type.
-func (s *scope) oppositeID(opposite ecore.EStructuralFeature, target string) string {
+// opposite writes the id of an opposite feature and the class declaring it,
+// as EMF: <ID>, <package>().<getter>(); the object receiving them maps the id
+// to its id in its own class (eDerivedFeatureID), which differs under multiple
+// inheritance. In the ecore package the class is
+// ecoreClassWhenBuilt(() => <class>): its setters run while getEcorePackage
+// builds the package, which would build it again; null then, the id is
+// unchanged, right for the objects of the ecore package (none of its classes
+// inherits a feature from a super type other than its first one). c is the
+// class of the setter.
+func (s *scope) opposite(c ecore.EClass, opposite ecore.EStructuralFeature) string {
 	g := s.g
 	class := opposite.GetEContainingClass()
-	return target + ".eClass().getFeatureID(" + s.qualify(g.packageGetterIdentifier(class.GetEPackage())) + "()." +
-		g.ReflectiveGetterName(opposite) + "())"
+	getter := s.qualify(g.packageGetterIdentifier(class.GetEPackage())) + "()." + g.ReflectiveGetterName(class) + "()"
+	if g.m.IsEcore(c.GetEPackage()) {
+		getter = s.qualify(g.ecoreIdentifier("ecoreClassWhenBuilt")) + "(() => " + getter + ")"
+	}
+	return s.featureID(class, opposite) + ", " + getter
 }
 
 // constructor writes the constructor of the list or map of a feature (v1
@@ -478,26 +484,15 @@ func (v *featureView) Guard() string {
 // Constructor is the list or map constructor of a many feature.
 func (v *featureView) Constructor() string { return v.s.constructor(v.c, v.f) }
 
-// inverse is the id given to eInverseAdd and eInverseRemove on target: the id
-// of the opposite in the class of target, else EOPPOSITE_FEATURE_BASE - ID.
-func (v *featureView) inverse(target string) string {
+// Inverse is the id and the class given to eInverseAdd and eInverseRemove:
+// the id of the opposite and the class declaring it, else
+// EOPPOSITE_FEATURE_BASE - ID with no class.
+func (v *featureView) Inverse() string {
 	if opposite := v.s.g.m.Feature(v.f).Opposite; opposite != nil {
-		return v.s.oppositeID(opposite, target)
+		return v.s.opposite(v.c, opposite)
 	}
-	return v.Ecore("EOPPOSITE_FEATURE_BASE") + " - " + v.ID()
+	return v.Ecore("EOPPOSITE_FEATURE_BASE") + " - " + v.ID() + ", null"
 }
-
-// InverseOld is the inverse id on the old value.
-func (v *featureView) InverseOld() string { return v.inverse(v.OldVar) }
-
-// InverseNew is the inverse id on the new value.
-func (v *featureView) InverseNew() string { return v.inverse(v.NewVar) }
-
-// InverseThis is the inverse id on the value of the field.
-func (v *featureView) InverseThis() string { return v.inverse("this." + v.Var) }
-
-// InverseOf is the inverse id on a local variable.
-func (v *featureView) InverseOf(target string) string { return v.inverse(target) }
 
 // CheckImplementation is the line of the setter of a reference of a shared
 // package checking that the new value shares the implementation, followed by

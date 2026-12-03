@@ -147,7 +147,8 @@ export class ProductImpl extends core.EObjectImpl implements Product {
             if (core.isEObjectInternal(newShop)) {
                 notifications = newShop.eInverseAdd(
                     this,
-                    newShop.eClass().getFeatureID(getShopPackage().getShop_Products()),
+                    ShopConstants.SHOP__PRODUCTS,
+                    getShopPackage().getShop(),
                     notifications
                 )
             }

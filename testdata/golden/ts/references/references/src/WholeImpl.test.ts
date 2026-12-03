@@ -50,7 +50,7 @@ describe("WholeImpl", () => {
             const l = new ecore.ImmutableEList<Part>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.PART__WHOLE, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ReferencesConstants.PART__WHOLE, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(ReferencesConstants.WHOLE__PARTS, l)
@@ -59,7 +59,7 @@ describe("WholeImpl", () => {
             expect(o.getParts().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.PART__WHOLE, anything())).once()
+            verify(mockValue.eInverseAdd(o, ReferencesConstants.PART__WHOLE, null, anything())).once()
         }
     })
 
@@ -113,7 +113,7 @@ describe("WholeImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.PART__WHOLE, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ReferencesConstants.PART__WHOLE, null, anything())).thenReturn(null)
 
             o.getParts().add(value)
 

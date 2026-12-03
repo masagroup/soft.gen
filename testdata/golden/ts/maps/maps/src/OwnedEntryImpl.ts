@@ -50,7 +50,8 @@ export class OwnedEntryImpl extends ecore.EObjectImpl implements OwnedEntry {
             if (ecore.isEObjectInternal(newHolder)) {
                 notifications = newHolder.eInverseAdd(
                     this,
-                    newHolder.eClass().getFeatureID(getMapsPackage().getHolder_Owned()),
+                    MapsConstants.HOLDER__OWNED,
+                    getMapsPackage().getHolder(),
                     notifications
                 )
             }

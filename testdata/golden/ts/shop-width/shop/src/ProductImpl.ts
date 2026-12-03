@@ -174,9 +174,8 @@ export class ProductImpl extends ecore.EObjectImpl implements Product {
             if (ecore.isEObjectInternal(newShop)) {
                 notifications = newShop.eInverseAdd(
                     this,
-                    newShop
-                        .eClass()
-                        .getFeatureID(getShopPackage().getShop_Products()),
+                    ShopConstants.SHOP__PRODUCTS,
+                    getShopPackage().getShop(),
                     notifications
                 )
             }

@@ -45,7 +45,8 @@ export class EClassImpl extends EClassifierImpl implements EClass {
             if (ecore.isEObjectInternal(newHolder)) {
                 notifications = newHolder.eInverseAdd(
                     this,
-                    newHolder.eClass().getFeatureID(getInheritancePackage().getHolder_Classes()),
+                    InheritanceConstants.HOLDER__CLASSES,
+                    getInheritancePackage().getHolder(),
                     notifications
                 )
             }

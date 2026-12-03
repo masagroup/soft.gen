@@ -61,6 +61,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
                 notifications = oldOptional.eInverseRemove(
                     this,
                     ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL,
+                    null,
                     notifications
                 )
             }
@@ -68,6 +69,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
                 notifications = newOptional.eInverseAdd(
                     this,
                     ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL,
+                    null,
                     notifications
                 )
             }
@@ -88,6 +90,7 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
                 notifications = this._optional.eInverseRemove(
                     this,
                     ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL,
+                    null,
                     notifications
                 )
             }
@@ -208,14 +211,16 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
             if (ecore.isEObjectInternal(oldPartner)) {
                 notifications = oldPartner.eInverseRemove(
                     this,
-                    oldPartner.eClass().getFeatureID(getV1bugsPackage().getPartner_Owner()),
+                    V1bugsConstants.PARTNER__OWNER,
+                    getV1bugsPackage().getPartner(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newPartner)) {
                 notifications = newPartner.eInverseAdd(
                     this,
-                    newPartner.eClass().getFeatureID(getV1bugsPackage().getPartner_Owner()),
+                    V1bugsConstants.PARTNER__OWNER,
+                    getV1bugsPackage().getPartner(),
                     notifications
                 )
             }
@@ -235,7 +240,8 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
             if (ecore.isEObjectInternal(this._partner)) {
                 notifications = this._partner.eInverseRemove(
                     this,
-                    this._partner.eClass().getFeatureID(getV1bugsPackage().getPartner_Owner()),
+                    V1bugsConstants.PARTNER__OWNER,
+                    getV1bugsPackage().getPartner(),
                     notifications
                 )
             }
@@ -436,7 +442,8 @@ export class OwnerImpl extends ecore.EObjectImpl implements Owner {
                 if (ecore.isEObjectInternal(partner)) {
                     msgs = partner.eInverseRemove(
                         this,
-                        partner.eClass().getFeatureID(getV1bugsPackage().getPartner_Owner()),
+                        V1bugsConstants.PARTNER__OWNER,
+                        getV1bugsPackage().getPartner(),
                         msgs
                     )
                 }

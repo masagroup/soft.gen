@@ -22,7 +22,7 @@ if ({{ .NewVar }} != this.eInternalContainer() || ({{ .NewVar }} != null && this
         notifications = this.eBasicRemoveFromContainer(notifications)
     }
     if ({{ .Ecore "isEObjectInternal" }}({{ .NewVar }})) {
-        notifications = {{ .NewVar }}.eInverseAdd(this, {{ .InverseNew }}, notifications)
+        notifications = {{ .NewVar }}.eInverseAdd(this, {{ .Inverse }}, notifications)
     }
     notifications = this.{{ .BasicSetter }}({{ .NewVar }}, notifications)
     if (notifications != null) {
@@ -39,10 +39,10 @@ if ({{ .NewVar }} != this.eInternalContainer() || ({{ .NewVar }} != null && this
 if ({{ .NewVar }} != {{ .OldVar }}) {
     let notifications: {{ .Ecore "ENotificationChain" }} | null = null
     if ({{ .Ecore "isEObjectInternal" }}({{ .OldVar }})) {
-        notifications = {{ .OldVar }}.eInverseRemove(this, {{ .InverseOld }}, notifications)
+        notifications = {{ .OldVar }}.eInverseRemove(this, {{ .Inverse }}, notifications)
     }
     if ({{ .Ecore "isEObjectInternal" }}({{ .NewVar }})) {
-        notifications = {{ .NewVar }}.eInverseAdd(this, {{ .InverseNew }}, notifications)
+        notifications = {{ .NewVar }}.eInverseAdd(this, {{ .Inverse }}, notifications)
     }
     notifications = this.{{ .BasicSetter }}({{ .NewVar }}, notifications)
     if (notifications != null) {

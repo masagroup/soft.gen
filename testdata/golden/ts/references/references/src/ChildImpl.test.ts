@@ -53,7 +53,9 @@ describe("ChildImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getRoot())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, getReferencesPackage().getRoot(), null)
+        ).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setParent(value)
         verify(mockResource.attached(o)).once()
@@ -81,9 +83,11 @@ describe("ChildImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getReferencesPackage().getRoot())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ReferencesConstants.ROOT__CHILDREN, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, ReferencesConstants.ROOT__CHILDREN, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, null)).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, getReferencesPackage().getRoot(), null)
+        ).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setParent(other)
         verify(mockResource.detached(o)).once()
@@ -144,12 +148,16 @@ describe("ChildImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, getReferencesPackage().getRoot(), null)
+            ).thenReturn(null)
             o.eSetFromID(ReferencesConstants.CHILD__PARENT, value)
             expect(o.eGetFromID(ReferencesConstants.CHILD__PARENT, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, ReferencesConstants.ROOT__CHILDREN, getReferencesPackage().getRoot(), null)
+            ).once()
         }
     })
 
@@ -193,7 +201,9 @@ describe("ChildImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, ReferencesConstants.ROOT__CHILDREN, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, ReferencesConstants.ROOT__CHILDREN, getReferencesPackage().getRoot(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ReferencesConstants.CHILD__PARENT, null)
             expect(o.getParent()).toBe(other)
         }

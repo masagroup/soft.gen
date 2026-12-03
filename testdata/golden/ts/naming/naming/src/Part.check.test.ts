@@ -53,7 +53,7 @@ describe("PartStruct", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getINamingMeta().getItem())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, NamingValues.ITEM__PARTS, null)).thenReturn(null)
+        when(mockValue.eInverseAdd(o, NamingValues.ITEM__PARTS, getINamingMeta().getItem(), null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.writeOwner(value)
         verify(mockResource.attached(o)).once()
@@ -81,9 +81,9 @@ describe("PartStruct", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getINamingMeta().getItem())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, NamingValues.ITEM__PARTS, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, NamingValues.ITEM__PARTS, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, NamingValues.ITEM__PARTS, null)).thenReturn(null)
+        when(mockOther.eInverseAdd(o, NamingValues.ITEM__PARTS, getINamingMeta().getItem(), null)).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.writeOwner(other)
         verify(mockResource.detached(o)).once()
@@ -204,12 +204,12 @@ describe("PartStruct", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, NamingValues.ITEM__PARTS, null)).thenReturn(null)
+            when(mockValue.eInverseAdd(o, NamingValues.ITEM__PARTS, getINamingMeta().getItem(), null)).thenReturn(null)
             o.eSetFromID(NamingValues.PART__OWNER, value)
             expect(o.eGetFromID(NamingValues.PART__OWNER, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, NamingValues.ITEM__PARTS, null)).once()
+            verify(mockValue.eInverseAdd(o, NamingValues.ITEM__PARTS, getINamingMeta().getItem(), null)).once()
         }
         {
             const value = 45
@@ -264,7 +264,9 @@ describe("PartStruct", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, NamingValues.ITEM__PARTS, null)).thenReturn(null)
+            when(mockValue.eInverseRemove(o, NamingValues.ITEM__PARTS, getINamingMeta().getItem(), null)).thenReturn(
+                null
+            )
             o.eBasicInverseAdd(other, NamingValues.PART__OWNER, null)
             expect(o.readOwner()).toBe(other)
         }

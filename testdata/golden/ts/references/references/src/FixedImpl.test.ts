@@ -75,7 +75,9 @@ describe("FixedImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, ReferencesConstants.ROOT__FIXED, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, ReferencesConstants.ROOT__FIXED, getReferencesPackage().getRoot(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ReferencesConstants.FIXED__OWNER, null)
             expect(o.getOwner()).toBe(other)
         }

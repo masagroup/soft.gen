@@ -21,6 +21,7 @@ import {
     Node,
     Notification,
     Tree,
+    ecoreClassWhenBuilt,
     getEcorePackage,
     isEObjectInternal
 } from "./internal.js"
@@ -75,7 +76,8 @@ export class NodeImpl extends EObjectImpl implements Node {
             if (isEObjectInternal(newParent)) {
                 notifications = newParent.eInverseAdd(
                     this,
-                    newParent.eClass().getFeatureID(getEcorePackage().getTree_Nodes()),
+                    EcoreConstants.TREE__NODES,
+                    ecoreClassWhenBuilt(() => getEcorePackage().getTree()),
                     notifications
                 )
             }

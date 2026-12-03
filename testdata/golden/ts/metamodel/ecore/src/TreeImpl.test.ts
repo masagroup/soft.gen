@@ -99,7 +99,7 @@ describe("TreeImpl", () => {
             const l = new ImmutableEList<Node>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(EcoreConstants.TREE__NODES, l)
@@ -108,7 +108,7 @@ describe("TreeImpl", () => {
             expect(o.getNodes().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, anything())).once()
+            verify(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, null, anything())).once()
         }
     })
 
@@ -174,7 +174,7 @@ describe("TreeImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, EcoreConstants.NODE__PARENT, null, anything())).thenReturn(null)
 
             o.getNodes().add(value)
 

@@ -52,14 +52,15 @@ type reflectiveCase struct {
 	containment bool
 }
 
-// InverseRemoveOf is the id given to eInverseRemove on the current value of a
-// single reference in eBasicInverseAdd: EOPPOSITE_FEATURE_BASE - ID for a
-// containment, else the id of the opposite in the class of the value (v1).
-func (rc reflectiveCase) InverseRemoveOf(target string) string {
+// InverseRemove is the id and the class given to eInverseRemove on the
+// current value of a single reference in eBasicInverseAdd:
+// EOPPOSITE_FEATURE_BASE - ID with no class for a containment, else the id of
+// the opposite and the class declaring it (v1).
+func (rc reflectiveCase) InverseRemove() string {
 	if rc.containment {
-		return rc.Ecore("EOPPOSITE_FEATURE_BASE") + " - " + rc.ID()
+		return rc.Ecore("EOPPOSITE_FEATURE_BASE") + " - " + rc.ID() + ", null"
 	}
-	return rc.InverseOf(target)
+	return rc.Inverse()
 }
 
 // reflectiveView is the view model of a reflective method: its cases.

@@ -134,7 +134,8 @@ export class PartImpl extends ecore.EObjectImpl implements Part {
             if (ecore.isEObjectInternal(newWhole)) {
                 notifications = newWhole.eInverseAdd(
                     this,
-                    newWhole.eClass().getFeatureID(getReferencesPackage().getWhole_Parts()),
+                    ReferencesConstants.WHOLE__PARTS,
+                    getReferencesPackage().getWhole(),
                     notifications
                 )
             }

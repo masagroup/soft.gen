@@ -190,7 +190,7 @@ describe("ItemStruct", () => {
             const l = new ecore.ImmutableEList<IPart>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(NamingValues.ITEM__PARTS, l)
@@ -199,7 +199,7 @@ describe("ItemStruct", () => {
             expect(o.readParts().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, anything())).once()
+            verify(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, null, anything())).once()
         }
     })
 
@@ -278,7 +278,7 @@ describe("ItemStruct", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, NamingValues.PART__OWNER, null, anything())).thenReturn(null)
 
             o.readParts().add(value)
 

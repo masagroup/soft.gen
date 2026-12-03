@@ -261,14 +261,16 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
             if (ecore.isEObjectInternal(oldReferrer)) {
                 notifications = oldReferrer.eInverseRemove(
                     this,
-                    oldReferrer.eClass().getFeatureID(getShopPackage().getCustomer_Referrals()),
+                    ShopConstants.CUSTOMER__REFERRALS,
+                    getShopPackage().getCustomer(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newReferrer)) {
                 notifications = newReferrer.eInverseAdd(
                     this,
-                    newReferrer.eClass().getFeatureID(getShopPackage().getCustomer_Referrals()),
+                    ShopConstants.CUSTOMER__REFERRALS,
+                    getShopPackage().getCustomer(),
                     notifications
                 )
             }
@@ -463,7 +465,8 @@ export class CustomerImpl extends ecore.EObjectImpl implements Customer {
                 if (ecore.isEObjectInternal(referrer)) {
                     msgs = referrer.eInverseRemove(
                         this,
-                        referrer.eClass().getFeatureID(getShopPackage().getCustomer_Referrals()),
+                        ShopConstants.CUSTOMER__REFERRALS,
+                        getShopPackage().getCustomer(),
                         msgs
                     )
                 }
