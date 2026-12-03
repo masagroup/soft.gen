@@ -114,10 +114,10 @@ func (h *holderImpl) SetOperation(newOperation EOperation) {
 	if newOperation != h.operation {
 		var notifications ecore.ENotificationChain
 		if oldOperationInternal, _ := h.operation.(ecore.EObjectInternal); oldOperationInternal != nil {
-			notifications = oldOperationInternal.EInverseRemove(h.AsEObject(), ecore.OppositeFeatureID(oldOperationInternal, func() ecore.EClass { return GetPackage().GetEOperation() }, EOPERATION__HOLDER), notifications)
+			notifications = oldOperationInternal.EInverseRemove(h.AsEObject(), EOPERATION__HOLDER, GetPackage().GetEOperation(), notifications)
 		}
 		if newOperationInternal, _ := newOperation.(ecore.EObjectInternal); newOperationInternal != nil {
-			notifications = newOperationInternal.EInverseAdd(h.AsEObject(), ecore.OppositeFeatureID(newOperationInternal, func() ecore.EClass { return GetPackage().GetEOperation() }, EOPERATION__HOLDER), notifications)
+			notifications = newOperationInternal.EInverseAdd(h.AsEObject(), EOPERATION__HOLDER, GetPackage().GetEOperation(), notifications)
 		}
 		notifications = h.asBasics().basicSetOperation(newOperation, notifications)
 		if notifications != nil {
@@ -263,7 +263,7 @@ func (h *holderImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, not
 		operation := h.operation
 		if operation != nil {
 			operationInternal := operation.(ecore.EObjectInternal)
-			msgs = operationInternal.EInverseRemove(h.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-HOLDER__OPERATION, msgs)
+			msgs = operationInternal.EInverseRemove(h.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-HOLDER__OPERATION, nil, msgs)
 		}
 		return h.asBasics().basicSetOperation(otherEnd.(EOperation), msgs)
 	default:

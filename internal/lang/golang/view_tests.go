@@ -72,13 +72,12 @@ type featureTestView struct {
 	// ID is the feature id in the class; ReverseID the id of the opposite in
 	// its class; ReverseGetter the meta object getter call of the opposite.
 	ID, ReverseID, ReverseGetter string
-	// OppositeClass is the getter call of the class declaring the opposite
-	// ("" without opposite): the other end maps ReverseID with
-	// EDerivedFeatureID(OppositeClass, ReverseID).
-	OppositeClass string
-	// InverseAddDerived and RemoveDerived are whether InverseAddID and
-	// RemoveID are the id of the opposite, mapped by the other end.
-	InverseAddDerived, RemoveDerived bool
+	// ReverseClass is the getter call of the class declaring the opposite
+	// ("" without opposite), given with ReverseID to EInverseAdd/EInverseRemove
+	// of the other end, which maps the id (EDerivedFeatureID). InverseAddClass
+	// and RemoveClass are the classes given with InverseAddID and RemoveID:
+	// ReverseClass, or nil with EOPPOSITE_FEATURE_BASE - ID.
+	ReverseClass, InverseAddClass, RemoveClass string
 	// DefaultNil is whether the default value is nil: asserted with Nil.
 	DefaultNil bool
 	// Any is the any type.
@@ -229,16 +228,16 @@ func (g *gen) featureTestView(c ecore.EClass, f ecore.EStructuralFeature, names 
 		v.ReverseID = g.featureID(info.Opposite.GetEContainingClass(), info.Opposite, scope)
 		v.ReverseGetter = scope.qualify(g.packageInstance(c.GetEPackage())) + "." + g.reflectiveGetterName(info.Opposite) + "()"
 		oppositeClass := info.Opposite.GetEContainingClass()
-		v.OppositeClass = scope.qualify(g.packageInstance(oppositeClass.GetEPackage())) + "." + g.reflectiveGetterName(oppositeClass) + "()"
+		v.ReverseClass = scope.qualify(g.packageInstance(oppositeClass.GetEPackage())) + "." + g.reflectiveGetterName(oppositeClass) + "()"
 	}
-	v.RemoveID = v.ReverseID
-	v.RemoveDerived = info.Opposite != nil
+	v.RemoveID, v.RemoveClass = v.ReverseID, v.ReverseClass
 	if info.IsContainment {
-		v.RemoveID = names.Ecore + "EOPPOSITE_FEATURE_BASE - " + v.ID
-		v.RemoveDerived = false
+		v.RemoveID, v.RemoveClass = names.Ecore+"EOPPOSITE_FEATURE_BASE - "+v.ID, "nil"
 	}
-	v.InverseAddID = g.inverseAddID(v, info)
-	v.InverseAddDerived = info.Reference != nil && info.Opposite != nil
+	v.InverseAddID, v.InverseAddClass = g.inverseAddID(v, info), v.ReverseClass
+	if info.Opposite == nil {
+		v.InverseAddClass = "nil"
+	}
 	g.featureTestKinds(v, info)
 	v.values = featureTestValues{g: g, f: f, scope: scope}
 	v.DefaultNil = g.defaultValueWithType(f) == "nil"

@@ -177,8 +177,7 @@ func TestItemESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewStubPart(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetPart(), PART__OWNER).Return(PART__OWNER).Once()
-		mockValue.EXPECT().EInverseAdd(o, PART__OWNER, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, PART__OWNER, GetPackage().GetPart(), mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(ITEM__PARTS, l)
@@ -260,8 +259,7 @@ func TestItemEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewStubPart(t)
-		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetPart(), PART__OWNER).Return(PART__OWNER).Once()
-		mockObject.EXPECT().EInverseAdd(o, PART__OWNER, mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, PART__OWNER, GetPackage().GetPart(), mock.Anything).Return(nil).Once()
 
 		l := o.ReadParts()
 		l.Add(mockObject)

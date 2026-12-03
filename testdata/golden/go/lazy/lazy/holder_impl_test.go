@@ -312,7 +312,7 @@ func TestHolderESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewMockItem(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
-		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-HOLDER__ITEMS, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-HOLDER__ITEMS, nil, mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(HOLDER__ITEMS, l)
@@ -443,7 +443,7 @@ func TestHolderEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockItem(t)
-		mockObject.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-HOLDER__ITEMS, mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-HOLDER__ITEMS, nil, mock.Anything).Return(nil).Once()
 
 		l := o.GetItems()
 		l.Add(mockObject)

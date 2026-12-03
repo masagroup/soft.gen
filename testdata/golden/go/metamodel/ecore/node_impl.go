@@ -86,7 +86,7 @@ func (n *nodeImpl) SetParent(newParent Tree) {
 			notifications = n.EBasicRemoveFromContainer(notifications)
 		}
 		if newParentInternal, _ := newParent.(EObjectInternal); newParentInternal != nil {
-			notifications = newParentInternal.EInverseAdd(n.AsEObject(), OppositeFeatureID(newParentInternal, func() EClass { return GetPackage().GetTree() }, TREE__NODES), notifications)
+			notifications = newParentInternal.EInverseAdd(n.AsEObject(), TREE__NODES, ecoreClassWhenBuilt(func() EClass { return GetPackage().GetTree() }), notifications)
 		}
 		notifications = n.asBasics().basicSetParent(newParent, notifications)
 		if notifications != nil {

@@ -88,7 +88,7 @@ func (o *ownedEntryImpl) SetTypedHolder(newHolder Holder) {
 			notifications = o.EBasicRemoveFromContainer(notifications)
 		}
 		if newHolderInternal, _ := newHolder.(ecore.EObjectInternal); newHolderInternal != nil {
-			notifications = newHolderInternal.EInverseAdd(o.AsEObject(), ecore.OppositeFeatureID(newHolderInternal, func() ecore.EClass { return GetPackage().GetHolder() }, HOLDER__OWNED), notifications)
+			notifications = newHolderInternal.EInverseAdd(o.AsEObject(), HOLDER__OWNED, GetPackage().GetHolder(), notifications)
 		}
 		notifications = o.asBasics().basicSetTypedHolder(newHolder, notifications)
 		if notifications != nil {

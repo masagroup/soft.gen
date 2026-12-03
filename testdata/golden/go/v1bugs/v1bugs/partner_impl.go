@@ -79,10 +79,10 @@ func (p *partnerImpl) SetOwner(newOwner Owner) {
 	if newOwner != p.owner {
 		var notifications ecore.ENotificationChain
 		if oldOwnerInternal, _ := p.owner.(ecore.EObjectInternal); oldOwnerInternal != nil {
-			notifications = oldOwnerInternal.EInverseRemove(p.AsEObject(), ecore.OppositeFeatureID(oldOwnerInternal, func() ecore.EClass { return GetPackage().GetOwner() }, OWNER__PARTNER), notifications)
+			notifications = oldOwnerInternal.EInverseRemove(p.AsEObject(), OWNER__PARTNER, GetPackage().GetOwner(), notifications)
 		}
 		if newOwnerInternal, _ := newOwner.(ecore.EObjectInternal); newOwnerInternal != nil {
-			notifications = newOwnerInternal.EInverseAdd(p.AsEObject(), ecore.OppositeFeatureID(newOwnerInternal, func() ecore.EClass { return GetPackage().GetOwner() }, OWNER__PARTNER), notifications)
+			notifications = newOwnerInternal.EInverseAdd(p.AsEObject(), OWNER__PARTNER, GetPackage().GetOwner(), notifications)
 		}
 		notifications = p.asBasics().basicSetOwner(newOwner, notifications)
 		if notifications != nil {
@@ -153,7 +153,7 @@ func (p *partnerImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, no
 		owner := p.owner
 		if owner != nil {
 			ownerInternal := owner.(ecore.EObjectInternal)
-			msgs = ownerInternal.EInverseRemove(p.AsEObject(), ecore.OppositeFeatureID(ownerInternal, func() ecore.EClass { return GetPackage().GetOwner() }, OWNER__PARTNER), msgs)
+			msgs = ownerInternal.EInverseRemove(p.AsEObject(), OWNER__PARTNER, GetPackage().GetOwner(), msgs)
 		}
 		return p.asBasics().basicSetOwner(otherEnd.(Owner), msgs)
 	default:

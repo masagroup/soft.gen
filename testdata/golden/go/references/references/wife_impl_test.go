@@ -93,18 +93,15 @@ func TestWifeFriendSet(t *testing.T) {
 
 	// first value
 	mockValue1 := NewMockHusband(t)
-	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__FRIENDS).Return(HUSBAND__FRIENDS).Once()
-	mockValue1.EXPECT().EInverseAdd(o, HUSBAND__FRIENDS, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, HUSBAND__FRIENDS, GetPackage().GetHusband(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetFriend(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockHusband(t)
-	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__FRIENDS).Return(HUSBAND__FRIENDS).Once()
-	mockValue1.EXPECT().EInverseRemove(o, HUSBAND__FRIENDS, nil).Return(nil).Once()
-	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__FRIENDS).Return(HUSBAND__FRIENDS).Once()
-	mockValue2.EXPECT().EInverseAdd(o, HUSBAND__FRIENDS, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, HUSBAND__FRIENDS, GetPackage().GetHusband(), nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, HUSBAND__FRIENDS, GetPackage().GetHusband(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetFriend(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -180,18 +177,15 @@ func TestWifeHusbandSet(t *testing.T) {
 
 	// first value
 	mockValue1 := NewMockHusband(t)
-	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__WIFE).Return(HUSBAND__WIFE).Once()
-	mockValue1.EXPECT().EInverseAdd(o, HUSBAND__WIFE, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, HUSBAND__WIFE, GetPackage().GetHusband(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetHusband(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockHusband(t)
-	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__WIFE).Return(HUSBAND__WIFE).Once()
-	mockValue1.EXPECT().EInverseRemove(o, HUSBAND__WIFE, nil).Return(nil).Once()
-	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__WIFE).Return(HUSBAND__WIFE).Once()
-	mockValue2.EXPECT().EInverseAdd(o, HUSBAND__WIFE, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, HUSBAND__WIFE, GetPackage().GetHusband(), nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, HUSBAND__WIFE, GetPackage().GetHusband(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetHusband(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -227,14 +221,12 @@ func TestWifeESetFromID(t *testing.T) {
 	assert.Panics(t, func() { o.ESetFromID(-1, nil) })
 	{
 		mockValue := NewMockHusband(t)
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__FRIENDS).Return(HUSBAND__FRIENDS).Once()
-		mockValue.EXPECT().EInverseAdd(o, HUSBAND__FRIENDS, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, HUSBAND__FRIENDS, GetPackage().GetHusband(), nil).Return(nil).Once()
 		o.ESetFromID(WIFE__FRIEND, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(WIFE__FRIEND, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__FRIENDS).Return(HUSBAND__FRIENDS).Once()
-		mockValue.EXPECT().EInverseRemove(o, HUSBAND__FRIENDS, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, HUSBAND__FRIENDS, GetPackage().GetHusband(), nil).Return(nil).Once()
 		o.ESetFromID(WIFE__FRIEND, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(WIFE__FRIEND, false))
@@ -242,14 +234,12 @@ func TestWifeESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := NewMockHusband(t)
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__WIFE).Return(HUSBAND__WIFE).Once()
-		mockValue.EXPECT().EInverseAdd(o, HUSBAND__WIFE, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, HUSBAND__WIFE, GetPackage().GetHusband(), nil).Return(nil).Once()
 		o.ESetFromID(WIFE__HUSBAND, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(WIFE__HUSBAND, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__WIFE).Return(HUSBAND__WIFE).Once()
-		mockValue.EXPECT().EInverseRemove(o, HUSBAND__WIFE, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, HUSBAND__WIFE, GetPackage().GetHusband(), nil).Return(nil).Once()
 		o.ESetFromID(WIFE__HUSBAND, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(WIFE__HUSBAND, false))
@@ -294,8 +284,7 @@ func TestWifeEBasicInverseAdd(t *testing.T) {
 
 		mockObject2 := NewMockHusband(t)
 		mockObject2.EXPECT().EIsProxy().Return(false)
-		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__FRIENDS).Return(HUSBAND__FRIENDS).Once()
-		mockObject.EXPECT().EInverseRemove(o, HUSBAND__FRIENDS, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, HUSBAND__FRIENDS, GetPackage().GetHusband(), nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, WIFE__FRIEND, nil)
 		assert.Equal(t, mockObject2, o.GetFriend())
 		mock.AssertExpectationsForObjects(t, mockObject2)
@@ -309,8 +298,7 @@ func TestWifeEBasicInverseAdd(t *testing.T) {
 
 		mockObject2 := NewMockHusband(t)
 		mockObject2.EXPECT().EIsProxy().Return(false)
-		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetHusband(), HUSBAND__WIFE).Return(HUSBAND__WIFE).Once()
-		mockObject.EXPECT().EInverseRemove(o, HUSBAND__WIFE, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, HUSBAND__WIFE, GetPackage().GetHusband(), nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, WIFE__HUSBAND, nil)
 		assert.Equal(t, mockObject2, o.GetHusband())
 		mock.AssertExpectationsForObjects(t, mockObject2)

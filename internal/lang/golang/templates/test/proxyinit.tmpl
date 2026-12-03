@@ -11,7 +11,7 @@
 	mockClass := {{ .Ecore }}NewMockEClass(t)
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
 	mockValue.EXPECT().EClass().Return(mockClass).Once()
-	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	o.{{ .Setter }}(mockValue)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockValue, mockClass)
 {{- end }}

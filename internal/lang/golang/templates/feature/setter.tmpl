@@ -22,7 +22,7 @@ func ({{ .Receiver }} *{{ .Impl }}) {{ .Setter }}({{ .NewVar }} {{ .Type }}) {
 			notifications = {{ .Receiver }}.EBasicRemoveFromContainer(notifications)
 		}
 		if {{ .NewVar }}Internal, _ := {{ .NewVar }}.({{ .EObjectInternal }}); {{ .NewVar }}Internal != nil {
-			notifications = {{ .NewVar }}Internal.EInverseAdd({{ .Receiver }}.AsEObject(), {{ .InverseIDOf (print .NewVar "Internal") }}, notifications)
+			notifications = {{ .NewVar }}Internal.EInverseAdd({{ .Receiver }}.AsEObject(), {{ .InverseID }}, {{ .InverseClass }}, notifications)
 		}
 		notifications = {{ .Receiver }}.asBasics().{{ .BasicSetter }}({{ .NewVar }}, notifications)
 		if notifications != nil {
@@ -38,10 +38,10 @@ func ({{ .Receiver }} *{{ .Impl }}) {{ .Setter }}({{ .NewVar }} {{ .Type }}) {
 	if {{ .NewVar }} != {{ .Receiver }}.{{ .Var }} {
 		var notifications {{ .ENotificationChain }}
 		if {{ .OldVar }}Internal, _ := {{ .Receiver }}.{{ .Var }}.({{ .EObjectInternal }}); {{ .OldVar }}Internal != nil {
-			notifications = {{ .OldVar }}Internal.EInverseRemove({{ .Receiver }}.AsEObject(), {{ .InverseIDOf (print .OldVar "Internal") }}, notifications)
+			notifications = {{ .OldVar }}Internal.EInverseRemove({{ .Receiver }}.AsEObject(), {{ .InverseID }}, {{ .InverseClass }}, notifications)
 		}
 		if {{ .NewVar }}Internal, _ := {{ .NewVar }}.({{ .EObjectInternal }}); {{ .NewVar }}Internal != nil {
-			notifications = {{ .NewVar }}Internal.EInverseAdd({{ .Receiver }}.AsEObject(), {{ .InverseIDOf (print .NewVar "Internal") }}, notifications)
+			notifications = {{ .NewVar }}Internal.EInverseAdd({{ .Receiver }}.AsEObject(), {{ .InverseID }}, {{ .InverseClass }}, notifications)
 		}
 		notifications = {{ .Receiver }}.asBasics().{{ .BasicSetter }}({{ .NewVar }}, notifications)
 		if notifications != nil {

@@ -92,7 +92,7 @@ func (p *productImpl) SetShop(newShop shop.Shop) {
 			notifications = p.EBasicRemoveFromContainer(notifications)
 		}
 		if newShopInternal, _ := newShop.(ecore.EObjectInternal); newShopInternal != nil {
-			notifications = newShopInternal.EInverseAdd(p.AsEObject(), ecore.OppositeFeatureID(newShopInternal, func() ecore.EClass { return shop.GetPackage().GetShop() }, shop.SHOP__PRODUCTS), notifications)
+			notifications = newShopInternal.EInverseAdd(p.AsEObject(), shop.SHOP__PRODUCTS, shop.GetPackage().GetShop(), notifications)
 		}
 		notifications = p.asBasics().basicSetShop(newShop, notifications)
 		if notifications != nil {

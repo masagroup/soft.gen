@@ -64,7 +64,7 @@ func (c *childImpl) SetParent(newParent Root) {
 			notifications = c.EBasicRemoveFromContainer(notifications)
 		}
 		if newParentInternal, _ := newParent.(ecore.EObjectInternal); newParentInternal != nil {
-			notifications = newParentInternal.EInverseAdd(c.AsEObject(), ecore.OppositeFeatureID(newParentInternal, func() ecore.EClass { return GetPackage().GetRoot() }, ROOT__CHILDREN), notifications)
+			notifications = newParentInternal.EInverseAdd(c.AsEObject(), ROOT__CHILDREN, GetPackage().GetRoot(), notifications)
 		}
 		notifications = c.asBasics().basicSetParent(newParent, notifications)
 		if notifications != nil {

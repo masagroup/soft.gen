@@ -87,7 +87,7 @@ func TestFixedEBasicInverseAdd(t *testing.T) {
 		mockOther.EXPECT().EIsProxy().Return(false).Once()
 		mockObject.EXPECT().EResource().Return(nil).Once()
 		mockObject.EXPECT().EClass().Return(GetPackage().GetRoot()).Once()
-		mockObject.EXPECT().EInverseRemove(o, ROOT__FIXED, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, ROOT__FIXED, nil, nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockOther, FIXED__OWNER, nil)
 		assert.Equal(t, mockOther, o.GetOwner())
 		mock.AssertExpectationsForObjects(t, mockObject, mockOther)

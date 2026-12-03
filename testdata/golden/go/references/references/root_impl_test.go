@@ -143,18 +143,15 @@ func TestRootFixedSet(t *testing.T) {
 
 	// first value
 	mockValue1 := NewMockFixed(t)
-	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
-	mockValue1.EXPECT().EInverseAdd(o, FIXED__OWNER, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, FIXED__OWNER, GetPackage().GetFixed(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetFixed(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockFixed(t)
-	mockValue1.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
-	mockValue1.EXPECT().EInverseRemove(o, FIXED__OWNER, nil).Return(nil).Once()
-	mockValue2.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
-	mockValue2.EXPECT().EInverseAdd(o, FIXED__OWNER, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, FIXED__OWNER, GetPackage().GetFixed(), nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, FIXED__OWNER, GetPackage().GetFixed(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetFixed(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -235,15 +232,15 @@ func TestRootOptionalSet(t *testing.T) {
 	mock.AssertExpectationsForObjects(t, mockAdapter)
 
 	mockValue1 := NewMockItem(t)
-	mockValue1.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, mock.Anything).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, mock.Anything).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetOptional(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockItem(t)
-	mockValue1.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil).Return(nil).Once()
-	mockValue2.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetOptional(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -347,8 +344,7 @@ func TestRootESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewMockChild(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetChild(), CHILD__PARENT).Return(CHILD__PARENT).Once()
-		mockValue.EXPECT().EInverseAdd(o, CHILD__PARENT, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, CHILD__PARENT, GetPackage().GetChild(), mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(ROOT__CHILDREN, l)
@@ -373,14 +369,12 @@ func TestRootESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := NewMockFixed(t)
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
-		mockValue.EXPECT().EInverseAdd(o, FIXED__OWNER, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, FIXED__OWNER, GetPackage().GetFixed(), nil).Return(nil).Once()
 		o.ESetFromID(ROOT__FIXED, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(ROOT__FIXED, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EDerivedFeatureID(GetPackage().GetFixed(), FIXED__OWNER).Return(FIXED__OWNER).Once()
-		mockValue.EXPECT().EInverseRemove(o, FIXED__OWNER, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, FIXED__OWNER, GetPackage().GetFixed(), nil).Return(nil).Once()
 		o.ESetFromID(ROOT__FIXED, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(ROOT__FIXED, false))
@@ -390,7 +384,7 @@ func TestRootESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewMockItem(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
-		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__ITEMS, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__ITEMS, nil, mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(ROOT__ITEMS, l)
@@ -439,12 +433,12 @@ func TestRootESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := NewMockItem(t)
-		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, mock.Anything).Return(nil).Once()
 		o.ESetFromID(ROOT__OPTIONAL, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(ROOT__OPTIONAL, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, mock.Anything).Return(nil).Once()
 		o.ESetFromID(ROOT__OPTIONAL, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(ROOT__OPTIONAL, false))
@@ -555,7 +549,7 @@ func TestRootEBasicInverseAdd(t *testing.T) {
 		mock.AssertExpectationsForObjects(t, mockObject)
 
 		mockObject2 := NewMockFixed(t)
-		mockObject.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__FIXED, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__FIXED, nil, nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, ROOT__FIXED, nil)
 		assert.Equal(t, mockObject2, o.GetFixed())
 		mock.AssertExpectationsForObjects(t, mockObject2)
@@ -573,8 +567,7 @@ func TestRootEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockChild(t)
-		mockObject.EXPECT().EDerivedFeatureID(GetPackage().GetChild(), CHILD__PARENT).Return(CHILD__PARENT).Once()
-		mockObject.EXPECT().EInverseAdd(o, CHILD__PARENT, mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, CHILD__PARENT, GetPackage().GetChild(), mock.Anything).Return(nil).Once()
 
 		l := o.GetChildren()
 		l.Add(mockObject)
@@ -594,7 +587,7 @@ func TestRootEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockItem(t)
-		mockObject.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__ITEMS, mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-ROOT__ITEMS, nil, mock.Anything).Return(nil).Once()
 
 		l := o.GetItems()
 		l.Add(mockObject)

@@ -24,7 +24,7 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	mockClass := {{ .Ecore }}NewMockEClass(t)
 	mockValue.EXPECT().EClass().Return(mockClass).Once()
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
-	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
@@ -41,11 +41,11 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	mockResource2 := {{ .Ecore }}NewMockEResource(t)
 	mockValue.EXPECT().EClass().Return(mockClass).Once()
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
-	mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockValue2.EXPECT().EClass().Return(mockClass).Once()
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
-	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
 	mockResource2.EXPECT().Attached(o).Once()
@@ -69,8 +69,7 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	// set with the mock value
 	mockValue := {{ .TestValue }}
 	mockResource := {{ .Ecore }}NewMockEResource(t)
-	mockValue.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
-	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
@@ -86,10 +85,9 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	mockValue2 := {{ .TestValue }}
 	mockResource2 := {{ .Ecore }}NewMockEResource(t)
 	mockValue.EXPECT().EClass().Return({{ .TypeClass }}).Once()
-	mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
-	mockValue2.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
-	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
 	mockResource2.EXPECT().Attached(o).Once()
@@ -114,7 +112,7 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	mockClass := {{ .Ecore }}NewMockEClass(t)
 	mockValue1.EXPECT().EClass().Return(mockClass).Once()
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
-	mockValue1.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue1)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockClass)
@@ -123,10 +121,10 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	mockValue2 := {{ .TestValue }}
 	mockValue1.EXPECT().EClass().Return(mockClass).Once()
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
-	mockValue1.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockValue2.EXPECT().EClass().Return(mockClass).Once()
 	mockClass.EXPECT().GetFeatureID({{ .ReverseGetter }}).Return({{ .ReverseID }}).Once()
-	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue2)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2, mockClass)
@@ -145,18 +143,15 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 
 	// first value
 	mockValue1 := {{ .TestValue }}
-	mockValue1.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
-	mockValue1.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue1)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := {{ .TestValue }}
-	mockValue1.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
-	mockValue1.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
-	mockValue2.EXPECT().EDerivedFeatureID({{ .OppositeClass }}, {{ .ReverseID }}).Return({{ .ReverseID }}).Once()
-	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue2)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -174,15 +169,15 @@ func Test{{ .Class }}{{ .Name }}Set(t *{{ .T }}) {
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter)
 
 	mockValue1 := {{ .TestValue }}
-	mockValue1.EXPECT().EInverseAdd(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, {{ .Mock }}Anything).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil, {{ .Mock }}Anything).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue1)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := {{ .TestValue }}
-	mockValue1.EXPECT().EInverseRemove(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil).Return(nil).Once()
-	mockValue2.EXPECT().EInverseAdd(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged({{ .Mock }}Anything).Once()
 	o.{{ .Setter }}(mockValue2)
 	{{ .Mock }}AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)

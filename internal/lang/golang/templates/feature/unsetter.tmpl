@@ -23,7 +23,7 @@ func ({{ .Receiver }} *{{ .Impl }}) {{ .Unsetter }}() {
 	if {{ .Receiver }}.{{ .Var }} != nil {
 		var notifications {{ .ENotificationChain }}
 		{{ .OldVar }}Internal := {{ .Receiver }}.{{ .Var }}.({{ .EObjectInternal }})
-		notifications = {{ .OldVar }}Internal.EInverseRemove({{ .Receiver }}.AsEObject(), {{ .InverseIDOf (print .OldVar "Internal") }}, notifications)
+		notifications = {{ .OldVar }}Internal.EInverseRemove({{ .Receiver }}.AsEObject(), {{ .InverseID }}, {{ .InverseClass }}, notifications)
 		notifications = {{ .Receiver }}.asBasics().{{ .BasicUnsetter }}(notifications)
 		if notifications != nil {
 			notifications.Dispatch()

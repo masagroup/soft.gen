@@ -176,10 +176,10 @@ func (c *customerImpl) SetReferrer(newReferrer Customer) {
 	if newReferrer != c.referrer {
 		var notifications ecore.ENotificationChain
 		if oldReferrerInternal, _ := c.referrer.(ecore.EObjectInternal); oldReferrerInternal != nil {
-			notifications = oldReferrerInternal.EInverseRemove(c.AsEObject(), ecore.OppositeFeatureID(oldReferrerInternal, func() ecore.EClass { return GetPackage().GetCustomer() }, CUSTOMER__REFERRALS), notifications)
+			notifications = oldReferrerInternal.EInverseRemove(c.AsEObject(), CUSTOMER__REFERRALS, GetPackage().GetCustomer(), notifications)
 		}
 		if newReferrerInternal, _ := newReferrer.(ecore.EObjectInternal); newReferrerInternal != nil {
-			notifications = newReferrerInternal.EInverseAdd(c.AsEObject(), ecore.OppositeFeatureID(newReferrerInternal, func() ecore.EClass { return GetPackage().GetCustomer() }, CUSTOMER__REFERRALS), notifications)
+			notifications = newReferrerInternal.EInverseAdd(c.AsEObject(), CUSTOMER__REFERRALS, GetPackage().GetCustomer(), notifications)
 		}
 		notifications = c.asBasics().basicSetReferrer(newReferrer, notifications)
 		if notifications != nil {
@@ -311,7 +311,7 @@ func (c *customerImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, n
 		referrer := c.referrer
 		if referrer != nil {
 			referrerInternal := referrer.(ecore.EObjectInternal)
-			msgs = referrerInternal.EInverseRemove(c.AsEObject(), ecore.OppositeFeatureID(referrerInternal, func() ecore.EClass { return GetPackage().GetCustomer() }, CUSTOMER__REFERRALS), msgs)
+			msgs = referrerInternal.EInverseRemove(c.AsEObject(), CUSTOMER__REFERRALS, GetPackage().GetCustomer(), msgs)
 		}
 		return c.asBasics().basicSetReferrer(otherEnd.(Customer), msgs)
 	default:

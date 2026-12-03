@@ -88,10 +88,10 @@ func (h *husbandImpl) SetWife(newWife Wife) {
 	if newWife != h.wife {
 		var notifications ecore.ENotificationChain
 		if oldWifeInternal, _ := h.wife.(ecore.EObjectInternal); oldWifeInternal != nil {
-			notifications = oldWifeInternal.EInverseRemove(h.AsEObject(), ecore.OppositeFeatureID(oldWifeInternal, func() ecore.EClass { return GetPackage().GetWife() }, WIFE__HUSBAND), notifications)
+			notifications = oldWifeInternal.EInverseRemove(h.AsEObject(), WIFE__HUSBAND, GetPackage().GetWife(), notifications)
 		}
 		if newWifeInternal, _ := newWife.(ecore.EObjectInternal); newWifeInternal != nil {
-			notifications = newWifeInternal.EInverseAdd(h.AsEObject(), ecore.OppositeFeatureID(newWifeInternal, func() ecore.EClass { return GetPackage().GetWife() }, WIFE__HUSBAND), notifications)
+			notifications = newWifeInternal.EInverseAdd(h.AsEObject(), WIFE__HUSBAND, GetPackage().GetWife(), notifications)
 		}
 		notifications = h.asBasics().basicSetWife(newWife, notifications)
 		if notifications != nil {
@@ -181,7 +181,7 @@ func (h *husbandImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, no
 		wife := h.wife
 		if wife != nil {
 			wifeInternal := wife.(ecore.EObjectInternal)
-			msgs = wifeInternal.EInverseRemove(h.AsEObject(), ecore.OppositeFeatureID(wifeInternal, func() ecore.EClass { return GetPackage().GetWife() }, WIFE__HUSBAND), msgs)
+			msgs = wifeInternal.EInverseRemove(h.AsEObject(), WIFE__HUSBAND, GetPackage().GetWife(), msgs)
 		}
 		return h.asBasics().basicSetWife(otherEnd.(Wife), msgs)
 	default:

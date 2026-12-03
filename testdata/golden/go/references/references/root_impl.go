@@ -126,10 +126,10 @@ func (r *rootImpl) SetFixed(newFixed Fixed) {
 	if newFixed != r.fixed {
 		var notifications ecore.ENotificationChain
 		if oldFixedInternal, _ := r.fixed.(ecore.EObjectInternal); oldFixedInternal != nil {
-			notifications = oldFixedInternal.EInverseRemove(r.AsEObject(), ecore.OppositeFeatureID(oldFixedInternal, func() ecore.EClass { return GetPackage().GetFixed() }, FIXED__OWNER), notifications)
+			notifications = oldFixedInternal.EInverseRemove(r.AsEObject(), FIXED__OWNER, GetPackage().GetFixed(), notifications)
 		}
 		if newFixedInternal, _ := newFixed.(ecore.EObjectInternal); newFixedInternal != nil {
-			notifications = newFixedInternal.EInverseAdd(r.AsEObject(), ecore.OppositeFeatureID(newFixedInternal, func() ecore.EClass { return GetPackage().GetFixed() }, FIXED__OWNER), notifications)
+			notifications = newFixedInternal.EInverseAdd(r.AsEObject(), FIXED__OWNER, GetPackage().GetFixed(), notifications)
 		}
 		notifications = r.asBasics().basicSetFixed(newFixed, notifications)
 		if notifications != nil {
@@ -207,10 +207,10 @@ func (r *rootImpl) SetOptional(newOptional Item) {
 	if newOptional != r.optional {
 		var notifications ecore.ENotificationChain
 		if oldOptionalInternal, _ := r.optional.(ecore.EObjectInternal); oldOptionalInternal != nil {
-			notifications = oldOptionalInternal.EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, notifications)
+			notifications = oldOptionalInternal.EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, notifications)
 		}
 		if newOptionalInternal, _ := newOptional.(ecore.EObjectInternal); newOptionalInternal != nil {
-			notifications = newOptionalInternal.EInverseAdd(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, notifications)
+			notifications = newOptionalInternal.EInverseAdd(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__OPTIONAL, nil, notifications)
 		}
 		notifications = r.asBasics().basicSetOptional(newOptional, notifications)
 		if notifications != nil {
@@ -413,7 +413,7 @@ func (r *rootImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, notif
 		fixed := r.fixed
 		if fixed != nil {
 			fixedInternal := fixed.(ecore.EObjectInternal)
-			msgs = fixedInternal.EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__FIXED, msgs)
+			msgs = fixedInternal.EInverseRemove(r.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-ROOT__FIXED, nil, msgs)
 		}
 		return r.asBasics().basicSetFixed(otherEnd.(Fixed), msgs)
 	default:
