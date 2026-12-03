@@ -118,7 +118,8 @@ convertToString(eDataType: {{ .Ecore "EDataType" }}, instanceValue: any): string
 }
 {{- end }}
 
-{{/* The creation of a value of a data type from a string; the variant is its type. */}}
+{{/* The creation of a value of a data type from a string; the variant is its type. An invalid literal
+     throws, as EMF: it does not become a zero value or NaN. */}}
 {{ define "factory/impl.createfromstring" -}}
 create{{ .DataType.Name }}FromString(eDataType: {{ .Ecore "EDataType" }}, literalValue: string): any {
 {{ indent 1 (include (printf "factory/impl.createfromstring.%s" .DataType.Create) .DataType) }}
@@ -133,35 +134,17 @@ return {{ .Var }}FromString(literalValue)
 return literalValue
 {{- end }}
 
-{{ define "factory/impl.createfromstring.boolean" -}}
-return literalValue.toLowerCase() === "true"
-{{- end }}
-
-{{ define "factory/impl.createfromstring.number" -}}
-return Number(literalValue)
-{{- end }}
-
-{{ define "factory/impl.createfromstring.byte" -}}
-if (literalValue.length == 0) {
-    return 0
-} else {
-    return literalValue.charCodeAt(0)
-}
-{{- end }}
-
-{{ define "factory/impl.createfromstring.Uint8Array" -}}
-return new TextEncoder().encode(literalValue)
-{{- end }}
-
-{{ define "factory/impl.createfromstring.Date" -}}
-return new Date(literalValue)
+{{/* The formats of the conversions are the ones of EMF and soft.go (DataTypeConversions). */}}
+{{ define "factory/impl.createfromstring.conversion" -}}
+return {{ .FromString }}(literalValue, {{ quote .Name }}{{ .FromStringArgs }})
 {{- end }}
 
 {{ define "factory/impl.createfromstring.unknown" -}}
 throw new Error("NotImplementedException")
 {{- end }}
 
-{{/* The conversion of a value of a data type to a string; the variant is its type. */}}
+{{/* The conversion of a value of a data type to a string; the variant is its type. null is the empty
+     string, as EMF null; a value of another type is converted with String(), as EMF toString. */}}
 {{ define "factory/impl.converttostring" -}}
 convert{{ .DataType.Name }}ToString(eDataType: {{ .Ecore "EDataType" }}, instanceValue: any): string {
 {{ indent 1 (include (printf "factory/impl.converttostring.%s" .DataType.Convert) .DataType) }}
@@ -169,27 +152,11 @@ convert{{ .DataType.Name }}ToString(eDataType: {{ .Ecore "EDataType" }}, instanc
 {{- end }}
 
 {{ define "factory/impl.converttostring.enum" -}}
-return {{ .Var }}ToString(instanceValue as {{ .Enum }})
+return instanceValue == null ? "" : {{ .Var }}ToString(instanceValue as {{ .Enum }})
 {{- end }}
 
-{{ define "factory/impl.converttostring.string" -}}
-return instanceValue as string
-{{- end }}
-
-{{ define "factory/impl.converttostring.number" -}}
-return instanceValue.toString()
-{{- end }}
-
-{{ define "factory/impl.converttostring.byte" -}}
-return String.fromCharCode(instanceValue as number)
-{{- end }}
-
-{{ define "factory/impl.converttostring.Uint8Array" -}}
-return new TextDecoder().decode(instanceValue as Uint8Array)
-{{- end }}
-
-{{ define "factory/impl.converttostring.Date" -}}
-return (instanceValue as Date).toISOString()
+{{ define "factory/impl.converttostring.conversion" -}}
+return {{ .ToString }}(instanceValue)
 {{- end }}
 
 {{ define "factory/impl.converttostring.unknown" -}}

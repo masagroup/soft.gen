@@ -80,10 +80,78 @@ type creatorView struct {
 type dataTypeView struct {
 	Name, ID string
 	// Create and Convert are the variants of the conversions: enum, string,
-	// boolean, number, byte, Uint8Array, Date, unknown.
+	// conversion (a function of DataTypeConversions) or unknown.
 	Create, Convert string
 	// Enum is the enum name and Var its first-lower name, for an enum.
 	Enum, Var string
+	// FromString and ToString are the functions of DataTypeConversions of
+	// the variant conversion; FromStringArgs the arguments FromString takes
+	// after the literal and the data type name.
+	FromString, ToString, FromStringArgs string
+}
+
+// dataTypeConversion is the conversion of the values of a data type that is
+// not an enum: its variant (string, boolean, integer, short, float, double,
+// byte, char, bytes, date or unknown), the functions of DataTypeConversions
+// converting it and the arguments of its creation after the literal and the
+// data type name. Its variant is the one of its instance type name as the
+// model declares it, else the one of its TypeScript type (a number is a
+// double). The formats are the ones of EMF and soft.go.
+func (g *gen) dataTypeConversion(dt ecore.EDataType) (variant, fromString, toString, fromStringArgs string) {
+	name, ok := g.KeyValue(dt, "instanceTypeName")
+	if !ok {
+		name = dt.GetInstanceTypeName()
+	}
+	switch name {
+	case "java.lang.String":
+		variant = "string"
+	case "boolean", "java.lang.Boolean":
+		variant = "boolean"
+	case "int", "java.lang.Integer", "long", "java.lang.Long", "java.math.BigInteger":
+		variant = "integer"
+	case "short", "java.lang.Short":
+		variant = "short"
+	case "float", "java.lang.Float":
+		variant = "float"
+	case "double", "java.lang.Double", "java.math.BigDecimal":
+		variant = "double"
+	case "byte", "java.lang.Byte":
+		variant = "byte"
+	case "char", "java.lang.Character":
+		variant = "char"
+	case "byte[]":
+		variant = "bytes"
+	case "java.util.Date":
+		variant = "date"
+	default:
+		switch g.instanceTypeName(dt) {
+		case "string":
+			variant = "string"
+		case "boolean":
+			variant = "boolean"
+		case "number":
+			variant = "double"
+		case "Uint8Array":
+			variant = "bytes"
+		case "Date":
+			variant = "date"
+		default:
+			return "unknown", "", "", ""
+		}
+	}
+	switch variant {
+	case "string":
+		return variant, "", "stringToString", ""
+	case "integer":
+		return variant, "integerFromString", "numberToString", ""
+	case "short":
+		return variant, "integerFromString", "numberToString", ", -32768, 32767"
+	case "float":
+		return variant, "floatFromString", "numberToString", ", true"
+	case "double":
+		return variant, "floatFromString", "numberToString", ""
+	}
+	return variant, variant + "FromString", variant + "ToString", ""
 }
 
 // factoryImplementationFile is the implementation of the factory of a
@@ -226,14 +294,21 @@ func (g *gen) addDataTypeConversions(view *classView, data factoryView, p ecore.
 			s.qualify(g.interfaceIdentifier(p, v.Var+"FromString"))
 			s.qualify(g.interfaceIdentifier(p, v.Var+"ToString"))
 		} else {
-			switch t := g.instanceTypeName(dt); t {
-			case "string", "boolean", "number", "byte", "Uint8Array", "Date":
-				v.Create, v.Convert = t, t
-			default:
+			variant, fromString, toString, args := g.dataTypeConversion(dt)
+			switch variant {
+			case "unknown":
 				v.Create, v.Convert = "unknown", "unknown"
+			case "string":
+				v.Create, v.Convert = "string", "conversion"
+			default:
+				v.Create, v.Convert = "conversion", "conversion"
 			}
-			if v.Convert == "boolean" {
-				v.Convert = "number"
+			if variant != "unknown" {
+				conversions := s.qualify(g.ecoreIdentifier("DataTypeConversions"))
+				if fromString != "" {
+					v.FromString, v.FromStringArgs = conversions+"."+fromString, args
+				}
+				v.ToString = conversions + "." + toString
 			}
 		}
 		data.DataTypes = append(data.DataTypes, v)

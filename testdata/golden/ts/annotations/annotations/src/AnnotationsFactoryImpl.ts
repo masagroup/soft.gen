@@ -66,6 +66,6 @@ export class AnnotationsFactoryImpl extends ecore.EFactoryExt implements Annotat
     }
 
     convertFormatToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return formatToString(instanceValue as Format)
+        return instanceValue == null ? "" : formatToString(instanceValue as Format)
     }
 }

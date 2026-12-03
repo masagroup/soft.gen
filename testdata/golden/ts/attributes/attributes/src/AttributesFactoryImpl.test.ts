@@ -52,8 +52,11 @@ describe("AttributesFactoryImpl", () => {
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.BOOL_TYPE)
-        expect(factory.createFromString(eDataType, "true")).toBeTruthy()
-        expect(factory.createFromString(eDataType, "false")).toBeFalsy()
+        expect(factory.createFromString(eDataType, "true")).toStrictEqual(true)
+        expect(factory.createFromString(eDataType, "FALSE")).toStrictEqual(false)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'BoolType'"
+        )
     })
     test("convertBoolTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -62,48 +65,86 @@ describe("AttributesFactoryImpl", () => {
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.BOOL_TYPE)
         expect(factory.convertToString(eDataType, true)).toStrictEqual("true")
         expect(factory.convertToString(eDataType, false)).toStrictEqual("false")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createByteTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.BYTE_TYPE)
-        expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "97")).toStrictEqual(97)
+        expect(factory.createFromString(eDataType, "-1")).toStrictEqual(255)
+        expect(() => factory.createFromString(eDataType, "256")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'ByteType'"
+        )
     })
     test("convertByteTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.BYTE_TYPE)
-        expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
+        expect(factory.convertToString(eDataType, 255)).toStrictEqual("-1")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createBytesTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.BYTES_TYPE)
-        expect(factory.createFromString(eDataType, "ab")).toStrictEqual(Uint8Array.from([97, 98]))
+        expect(factory.createFromString(eDataType, "0aFf")).toStrictEqual(Uint8Array.from([10, 255]))
+        expect(factory.createFromString(eDataType, "abc")).toStrictEqual(Uint8Array.from([171, 12]))
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'BytesType'"
+        )
     })
     test("convertBytesTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.BYTES_TYPE)
-        expect(factory.convertToString(eDataType, Uint8Array.from([97, 98]))).toStrictEqual("ab")
+        expect(factory.convertToString(eDataType, Uint8Array.from([10, 255]))).toStrictEqual("0AFF")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createCelsiusFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.CELSIUS)
-        expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+        expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'Celsius'"
+        )
     })
     test("convertCelsiusToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.CELSIUS)
-        expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
+    })
+    test("createCharTypeFromString", () => {
+        const factory = AttributesFactoryImpl.getInstance()
+        const mockDataType = mock<ecore.EDataType>()
+        const eDataType = instance(mockDataType)
+        when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.CHAR_TYPE)
+        expect(factory.createFromString(eDataType, "97")).toStrictEqual(97)
+        expect(factory.createFromString(eDataType, "a")).toStrictEqual(97)
+        expect(() => factory.createFromString(eDataType, "256")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "")).toThrow(
+            "the value '' is not a valid literal of 'CharType'"
+        )
+    })
+    test("convertCharTypeToString", () => {
+        const factory = AttributesFactoryImpl.getInstance()
+        const mockDataType = mock<ecore.EDataType>()
+        const eDataType = instance(mockDataType)
+        when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.CHAR_TYPE)
+        expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createClassTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -127,6 +168,14 @@ describe("AttributesFactoryImpl", () => {
         expect(factory.createFromString(eDataType, "2020-05-12T17:33:10.770Z")).toEqual(
             new Date(Date.UTC(2020, 4, 12, 17, 33, 10, 770))
         )
+        expect(factory.createFromString(eDataType, "2020-05-12T19:33:10.770+0200")).toEqual(
+            new Date(Date.UTC(2020, 4, 12, 17, 33, 10, 770))
+        )
+        expect(factory.createFromString(eDataType, "2020-05-12")).toEqual(new Date(Date.UTC(2020, 4, 12)))
+        expect(factory.createFromString(eDataType, "")).toBeNull()
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'DateType'"
+        )
     })
     test("convertDateTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -136,49 +185,66 @@ describe("AttributesFactoryImpl", () => {
         expect(factory.convertToString(eDataType, new Date(Date.UTC(2020, 4, 12, 17, 33, 10, 770)))).toStrictEqual(
             "2020-05-12T17:33:10.770Z"
         )
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createDoubleTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.DOUBLE_TYPE)
-        expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+        expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'DoubleType'"
+        )
     })
     test("convertDoubleTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.DOUBLE_TYPE)
-        expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createECharFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.ECHAR)
-        expect(factory.createFromString(eDataType, "")).toStrictEqual(0)
-        expect(factory.createFromString(eDataType, "a")).toStrictEqual(97)
+        expect(factory.createFromString(eDataType, "97")).toStrictEqual(97)
+        expect(factory.createFromString(eDataType, "-1")).toStrictEqual(255)
+        expect(() => factory.createFromString(eDataType, "256")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'EChar'"
+        )
     })
     test("convertECharToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.ECHAR)
-        expect(factory.convertToString(eDataType, 97)).toStrictEqual("a")
+        expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
+        expect(factory.convertToString(eDataType, 255)).toStrictEqual("-1")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createFloatTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.FLOAT_TYPE)
-        expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+        expect(() => factory.createFromString(eDataType, "1e39")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'FloatType'"
+        )
     })
     test("convertFloatTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.FLOAT_TYPE)
-        expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createInt32TypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -199,14 +265,19 @@ describe("AttributesFactoryImpl", () => {
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.INT8_TYPE)
-        expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+        expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'Int8Type'"
+        )
     })
     test("convertInt8TypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.INT8_TYPE)
-        expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createIntTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -214,6 +285,11 @@ describe("AttributesFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.INT_TYPE)
         expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "-3")).toStrictEqual(-3)
+        expect(() => factory.createFromString(eDataType, "3.5")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'IntType'"
+        )
     })
     test("convertIntTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -221,6 +297,7 @@ describe("AttributesFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.INT_TYPE)
         expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createLongTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -228,6 +305,11 @@ describe("AttributesFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.LONG_TYPE)
         expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "-3")).toStrictEqual(-3)
+        expect(() => factory.createFromString(eDataType, "3.5")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'LongType'"
+        )
     })
     test("convertLongTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -235,6 +317,7 @@ describe("AttributesFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.LONG_TYPE)
         expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createObjectTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -255,15 +338,21 @@ describe("AttributesFactoryImpl", () => {
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.OCTET)
-        expect(factory.createFromString(eDataType, "")).toStrictEqual(0)
-        expect(factory.createFromString(eDataType, "a")).toStrictEqual(97)
+        expect(factory.createFromString(eDataType, "97")).toStrictEqual(97)
+        expect(factory.createFromString(eDataType, "-1")).toStrictEqual(255)
+        expect(() => factory.createFromString(eDataType, "256")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'Octet'"
+        )
     })
     test("convertOctetToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.OCTET)
-        expect(factory.convertToString(eDataType, 97)).toStrictEqual("a")
+        expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
+        expect(factory.convertToString(eDataType, 255)).toStrictEqual("-1")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createPointFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -284,7 +373,11 @@ describe("AttributesFactoryImpl", () => {
         const mockDataType = mock<ecore.EDataType>()
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.SHORT_TYPE)
-        expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
+        expect(factory.createFromString(eDataType, "-32768")).toStrictEqual(-32768)
+        expect(() => factory.createFromString(eDataType, "32768")).toThrow(Error)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'ShortType'"
+        )
     })
     test("convertShortTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -292,6 +385,7 @@ describe("AttributesFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.SHORT_TYPE)
         expect(factory.convertToString(eDataType, 3)).toStrictEqual("3")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createStringTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -306,6 +400,7 @@ describe("AttributesFactoryImpl", () => {
         const eDataType = instance(mockDataType)
         when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.STRING_TYPE)
         expect(factory.convertToString(eDataType, "test")).toStrictEqual("test")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
     test("createUnknownTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()

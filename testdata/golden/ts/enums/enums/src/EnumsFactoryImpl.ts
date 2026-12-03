@@ -101,7 +101,7 @@ export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory 
     }
 
     convertColorToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return colorToString(instanceValue as Color)
+        return instanceValue == null ? "" : colorToString(instanceValue as Color)
     }
 
     createEmptyFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -109,7 +109,7 @@ export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory 
     }
 
     convertEmptyToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return emptyToString(instanceValue as Empty)
+        return instanceValue == null ? "" : emptyToString(instanceValue as Empty)
     }
 
     createLevelFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -117,7 +117,7 @@ export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory 
     }
 
     convertLevelToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return levelToString(instanceValue as Level)
+        return instanceValue == null ? "" : levelToString(instanceValue as Level)
     }
 
     createLightFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -125,7 +125,7 @@ export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory 
     }
 
     convertLightToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return lightToString(instanceValue as Light)
+        return instanceValue == null ? "" : lightToString(instanceValue as Light)
     }
 
     createSingleFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -133,7 +133,7 @@ export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory 
     }
 
     convertSingleToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return singleToString(instanceValue as Single)
+        return instanceValue == null ? "" : singleToString(instanceValue as Single)
     }
 
     createStatusFromString(eDataType: ecore.EDataType, literalValue: string): any {
@@ -141,6 +141,6 @@ export class EnumsFactoryImpl extends ecore.EFactoryExt implements EnumsFactory 
     }
 
     convertStatusToString(eDataType: ecore.EDataType, instanceValue: any): string {
-        return statusToString(instanceValue as Status)
+        return instanceValue == null ? "" : statusToString(instanceValue as Status)
     }
 }

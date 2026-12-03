@@ -17,7 +17,7 @@ export class AttributesConstants {
     public static readonly eNS_PREFIX: string = "attributes"
 
     // HOLDER is the meta object id for the class Holder.
-    public static readonly HOLDER: number = 21
+    public static readonly HOLDER: number = 22
 
     // HOLDER__LABEL is the feature id for the Holder 'Label' attribute.
     public static readonly HOLDER__LABEL: number = 0
@@ -84,19 +84,21 @@ export class AttributesConstants {
     // BYTE_TYPE The meta object id for the data type ByteType.
     public static readonly BYTE_TYPE: number = 8
     // BYTES_TYPE The meta object id for the data type BytesType.
-    public static readonly BYTES_TYPE: number = 9
+    public static readonly BYTES_TYPE: number = 10
     // CELSIUS The meta object id for the data type Celsius.
-    public static readonly CELSIUS: number = 16
+    public static readonly CELSIUS: number = 17
+    // CHAR_TYPE The meta object id for the data type CharType.
+    public static readonly CHAR_TYPE: number = 9
     // CLASS_TYPE The meta object id for the data type ClassType.
-    public static readonly CLASS_TYPE: number = 12
+    public static readonly CLASS_TYPE: number = 13
     // DATE_TYPE The meta object id for the data type DateType.
-    public static readonly DATE_TYPE: number = 13
+    public static readonly DATE_TYPE: number = 14
     // DOUBLE_TYPE The meta object id for the data type DoubleType.
-    public static readonly DOUBLE_TYPE: number = 10
+    public static readonly DOUBLE_TYPE: number = 11
     // ECHAR The meta object id for the data type EChar.
-    public static readonly ECHAR: number = 18
+    public static readonly ECHAR: number = 19
     // FLOAT_TYPE The meta object id for the data type FloatType.
-    public static readonly FLOAT_TYPE: number = 11
+    public static readonly FLOAT_TYPE: number = 12
     // INT32_TYPE The meta object id for the data type Int32Type.
     public static readonly INT32_TYPE: number = 5
     // INT8_TYPE The meta object id for the data type Int8Type.
@@ -106,17 +108,17 @@ export class AttributesConstants {
     // LONG_TYPE The meta object id for the data type LongType.
     public static readonly LONG_TYPE: number = 4
     // OBJECT_TYPE The meta object id for the data type ObjectType.
-    public static readonly OBJECT_TYPE: number = 14
+    public static readonly OBJECT_TYPE: number = 15
     // OCTET The meta object id for the data type Octet.
-    public static readonly OCTET: number = 19
+    public static readonly OCTET: number = 20
     // OPAQUE The meta object id for the data type Opaque.
-    public static readonly OPAQUE: number = 20
+    public static readonly OPAQUE: number = 21
     // POINT The meta object id for the data type Point.
-    public static readonly POINT: number = 17
+    public static readonly POINT: number = 18
     // SHORT_TYPE The meta object id for the data type ShortType.
     public static readonly SHORT_TYPE: number = 7
     // STRING_TYPE The meta object id for the data type StringType.
     public static readonly STRING_TYPE: number = 1
     // UNKNOWN_TYPE The meta object id for the data type UnknownType.
-    public static readonly UNKNOWN_TYPE: number = 15
+    public static readonly UNKNOWN_TYPE: number = 16
 }

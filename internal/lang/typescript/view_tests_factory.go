@@ -107,12 +107,7 @@ func (g *gen) factoryTestFile(p ecore.EPackage) engine.File {
 			add("tests/factory.convertto", test, false)
 			continue
 		}
-		switch t := g.instanceTypeName(dt); t {
-		case "string", "number", "byte", "Uint8Array", "boolean", "Date":
-			test.Strategy = t
-		default:
-			test.Strategy = "unknown"
-		}
+		test.Strategy, _, _, _ = g.dataTypeConversion(dt)
 		add("tests/factory.createfrom", test, true)
 		add("tests/factory.convertto", test, true)
 	}
