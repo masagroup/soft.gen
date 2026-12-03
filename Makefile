@@ -1,5 +1,6 @@
 # soft.gen: the generators.
 #
+#   make all         build, test, image and image.test (the default target)
 #   make build       build ./bin/soft.gen
 #   make test        go vet + go test
 #   make lint        golangci-lint (.golangci.yaml), built by go run
@@ -69,6 +70,9 @@ ifndef GO
 		-e GOWORK=off -e GOFLAGS=-buildvcs=false \
 		$(GOLANG_IMAGE) go
 endif
+
+.PHONY: all
+all: build test image image.test
 
 .PHONY: build
 build:
