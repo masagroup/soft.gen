@@ -27,7 +27,7 @@ const (
 	NS_PREFIX = "attributes"
 
 	// HOLDER is the meta object id for the class Holder.
-	HOLDER = 21
+	HOLDER = 22
 
 	// HOLDER__LABEL is the feature id for the Holder 'Label' attribute.
 	HOLDER__LABEL = 0
@@ -94,19 +94,21 @@ const (
 	// BYTE_TYPE The meta object id for the data type ByteType.
 	BYTE_TYPE = 8
 	// BYTES_TYPE The meta object id for the data type BytesType.
-	BYTES_TYPE = 9
+	BYTES_TYPE = 10
 	// CELSIUS The meta object id for the data type Celsius.
-	CELSIUS = 16
+	CELSIUS = 17
+	// CHAR_TYPE The meta object id for the data type CharType.
+	CHAR_TYPE = 9
 	// CLASS_TYPE The meta object id for the data type ClassType.
-	CLASS_TYPE = 12
+	CLASS_TYPE = 13
 	// DATE_TYPE The meta object id for the data type DateType.
-	DATE_TYPE = 13
+	DATE_TYPE = 14
 	// DOUBLE_TYPE The meta object id for the data type DoubleType.
-	DOUBLE_TYPE = 10
+	DOUBLE_TYPE = 11
 	// ECHAR The meta object id for the data type EChar.
-	ECHAR = 18
+	ECHAR = 19
 	// FLOAT_TYPE The meta object id for the data type FloatType.
-	FLOAT_TYPE = 11
+	FLOAT_TYPE = 12
 	// INT32_TYPE The meta object id for the data type Int32Type.
 	INT32_TYPE = 5
 	// INT8_TYPE The meta object id for the data type Int8Type.
@@ -116,19 +118,19 @@ const (
 	// LONG_TYPE The meta object id for the data type LongType.
 	LONG_TYPE = 4
 	// OBJECT_TYPE The meta object id for the data type ObjectType.
-	OBJECT_TYPE = 14
+	OBJECT_TYPE = 15
 	// OCTET The meta object id for the data type Octet.
-	OCTET = 19
+	OCTET = 20
 	// OPAQUE The meta object id for the data type Opaque.
-	OPAQUE = 20
+	OPAQUE = 21
 	// POINT The meta object id for the data type Point.
-	POINT = 17
+	POINT = 18
 	// SHORT_TYPE The meta object id for the data type ShortType.
 	SHORT_TYPE = 7
 	// STRING_TYPE The meta object id for the data type StringType.
 	STRING_TYPE = 1
 	// UNKNOWN_TYPE The meta object id for the data type UnknownType.
-	UNKNOWN_TYPE = 15
+	UNKNOWN_TYPE = 16
 )
 
 // AttributesPackage is The Metamodel Package for the attributes metamodel.
@@ -185,6 +187,8 @@ type AttributesPackage interface {
 	GetBytesType() ecore.EDataType
 	// Returns the meta object for the Celsius
 	GetCelsius() ecore.EDataType
+	// Returns the meta object for the CharType
+	GetCharType() ecore.EDataType
 	// Returns the meta object for the ClassType
 	GetClassType() ecore.EDataType
 	// Returns the meta object for the DateType

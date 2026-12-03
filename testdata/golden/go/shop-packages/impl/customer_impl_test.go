@@ -228,15 +228,15 @@ func TestCustomerReferrerSet(t *testing.T) {
 
 	// first value
 	mockValue1 := github_com_x_p_mock.NewMockCustomer(t)
-	mockValue1.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRALS, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(github_com_stretchr_testify_mock.Anything).Once()
 	o.SetReferrer(mockValue1)
 	github_com_stretchr_testify_mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := github_com_x_p_mock.NewMockCustomer(t)
-	mockValue1.EXPECT().EInverseRemove(o, shop.CUSTOMER__REFERRALS, nil).Return(nil).Once()
-	mockValue2.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRALS, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, shop.CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(github_com_stretchr_testify_mock.Anything).Once()
 	o.SetReferrer(mockValue2)
 	github_com_stretchr_testify_mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -299,7 +299,7 @@ func TestCustomerESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := github_com_x_p_mock.NewMockOrder(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
-		mockValue.EXPECT().EInverseAdd(o, shop.ORDER__CUSTOMER, github_com_stretchr_testify_mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, shop.ORDER__CUSTOMER, GetPackage().GetOrder(), github_com_stretchr_testify_mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(shop.CUSTOMER__ORDERS, l)
@@ -313,7 +313,7 @@ func TestCustomerESetFromID(t *testing.T) {
 		mockValue := github_com_x_p_mock.NewMockCustomer(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
-		mockValue.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRER, github_com_stretchr_testify_mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRER, GetPackage().GetCustomer(), github_com_stretchr_testify_mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(shop.CUSTOMER__REFERRALS, l)
@@ -324,12 +324,12 @@ func TestCustomerESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := github_com_x_p_mock.NewMockCustomer(t)
-		mockValue.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRALS, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.ESetFromID(shop.CUSTOMER__REFERRER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(shop.CUSTOMER__REFERRER, false))
 		github_com_stretchr_testify_mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, shop.CUSTOMER__REFERRALS, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, shop.CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.ESetFromID(shop.CUSTOMER__REFERRER, nil)
 		github_com_stretchr_testify_mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(shop.CUSTOMER__REFERRER, false))
@@ -415,7 +415,7 @@ func TestCustomerEBasicInverseAdd(t *testing.T) {
 
 		mockObject2 := github_com_x_p_mock.NewMockCustomer(t)
 		mockObject2.EXPECT().EIsProxy().Return(false)
-		mockObject.EXPECT().EInverseRemove(o, shop.CUSTOMER__REFERRALS, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, shop.CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, shop.CUSTOMER__REFERRER, nil)
 		assert.Equal(t, mockObject2, o.GetReferrer())
 		github_com_stretchr_testify_mock.AssertExpectationsForObjects(t, mockObject2)
@@ -433,7 +433,7 @@ func TestCustomerEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := github_com_x_p_mock.NewMockOrder(t)
-		mockObject.EXPECT().EInverseAdd(o, shop.ORDER__CUSTOMER, github_com_stretchr_testify_mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, shop.ORDER__CUSTOMER, GetPackage().GetOrder(), github_com_stretchr_testify_mock.Anything).Return(nil).Once()
 
 		l := o.GetOrders()
 		l.Add(mockObject)
@@ -448,7 +448,7 @@ func TestCustomerEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := github_com_x_p_mock.NewMockCustomer(t)
-		mockObject.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRER, github_com_stretchr_testify_mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, shop.CUSTOMER__REFERRER, GetPackage().GetCustomer(), github_com_stretchr_testify_mock.Anything).Return(nil).Once()
 
 		l := o.GetReferrals()
 		l.Add(mockObject)

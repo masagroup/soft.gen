@@ -12,6 +12,7 @@
 package impl
 
 import (
+	"fmt"
 	"github.com/masagroup/soft.go/ecore"
 	shop "github.com/x/a"
 	"strconv"
@@ -127,9 +128,12 @@ func (shopFactoryImpl *shopFactoryImpl) createCategoryFromString(eDataType ecore
 }
 
 func (shopFactoryImpl *shopFactoryImpl) convertCategoryToString(eDataType ecore.EDataType, instanceValue any) string {
-	category, ok := instanceValue.(shop.Category)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case shop.Category:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return category.ToString()
 }

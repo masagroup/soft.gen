@@ -64,14 +64,14 @@ func (c *childImpl) SetParent(newParent Root) {
 			notifications = c.EBasicRemoveFromContainer(notifications)
 		}
 		if newParentInternal, _ := newParent.(ecore.EObjectInternal); newParentInternal != nil {
-			notifications = newParentInternal.EInverseAdd(c.AsEObject(), ROOT__CHILDREN, notifications)
+			notifications = newParentInternal.EInverseAdd(c.AsEObject(), ROOT__CHILDREN, GetPackage().GetRoot(), notifications)
 		}
 		notifications = c.asBasics().basicSetParent(newParent, notifications)
 		if notifications != nil {
 			notifications.Dispatch()
 		}
 	} else if c.ENotificationRequired() {
-		c.ENotify(ecore.NewNotificationByFeatureID(c, ecore.SET, CHILD__PARENT, newParent, newParent, ecore.NO_INDEX))
+		c.ENotify(ecore.NewNotificationByFeatureID(c.AsEObject(), ecore.SET, CHILD__PARENT, newParent, newParent, ecore.NO_INDEX))
 	}
 }
 

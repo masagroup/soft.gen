@@ -37,6 +37,13 @@ type featureView struct {
 	// opposite in its class ("" without opposite); InverseID the id given to
 	// EInverseAdd/EInverseRemove: ReverseID, else EOPPOSITE_FEATURE_BASE - ID.
 	ID, ReverseID, InverseID string
+	// InverseClass is the class given with InverseID to EInverseAdd/EInverseRemove
+	// of the other end: the class declaring the opposite, whose id ReverseID is,
+	// mapped by the other end with EDerivedFeatureID (EMF passes that class to
+	// eInverseAdd, which calls eDerivedStructuralFeatureID); nil without opposite,
+	// InverseID is then in the class of the receiver. In the ecore package the
+	// class is read once the package is built: its setters run while it builds.
+	InverseClass string
 	// Default is the default value of an attribute ("" when many), nil for a
 	// reference (v1 getDefaultValue).
 	Default string
@@ -125,10 +132,16 @@ func (g *gen) featureView(c ecore.EClass, f ecore.EStructuralFeature, scope *fil
 		v.Cast = ".(" + v.Type + ")"
 	}
 	if info.Opposite != nil {
-		v.ReverseID = g.featureID(info.Opposite.GetEContainingClass(), info.Opposite, scope)
+		oppositeClass := info.Opposite.GetEContainingClass()
+		v.ReverseID = g.featureID(oppositeClass, info.Opposite, scope)
 		v.InverseID = v.ReverseID
+		v.InverseClass = scope.qualify(g.packageInstance(oppositeClass.GetEPackage())) + "." + g.reflectiveGetterName(oppositeClass) + "()"
+		if g.m.IsEcore(oppositeClass.GetEPackage()) {
+			v.InverseClass = "ecoreClassWhenBuilt(func() " + e.EClass + " { return " + v.InverseClass + " })"
+		}
 	} else {
 		v.InverseID = e.EOPPOSITE_FEATURE_BASE + " - " + v.ID
+		v.InverseClass = "nil"
 	}
 	v.Guard = "nil"
 	if info.Attribute != nil && v.Default != "" {

@@ -226,15 +226,15 @@ func TestCustomerReferrerSet(t *testing.T) {
 
 	// first value
 	mockValue1 := NewMockCustomer(t)
-	mockValue1.EXPECT().EInverseAdd(o, CUSTOMER__REFERRALS, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetReferrer(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockCustomer(t)
-	mockValue1.EXPECT().EInverseRemove(o, CUSTOMER__REFERRALS, nil).Return(nil).Once()
-	mockValue2.EXPECT().EInverseAdd(o, CUSTOMER__REFERRALS, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetReferrer(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -297,7 +297,7 @@ func TestCustomerESetFromID(t *testing.T) {
 		// list with a value
 		mockValue := NewMockOrder(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
-		mockValue.EXPECT().EInverseAdd(o, ORDER__CUSTOMER, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, ORDER__CUSTOMER, GetPackage().GetOrder(), mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(CUSTOMER__ORDERS, l)
@@ -311,7 +311,7 @@ func TestCustomerESetFromID(t *testing.T) {
 		mockValue := NewMockCustomer(t)
 		l := ecore.NewImmutableEList([]any{mockValue})
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
-		mockValue.EXPECT().EInverseAdd(o, CUSTOMER__REFERRER, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, CUSTOMER__REFERRER, GetPackage().GetCustomer(), mock.Anything).Return(nil).Once()
 
 		// set list with new contents
 		o.ESetFromID(CUSTOMER__REFERRALS, l)
@@ -322,12 +322,12 @@ func TestCustomerESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := NewMockCustomer(t)
-		mockValue.EXPECT().EInverseAdd(o, CUSTOMER__REFERRALS, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.ESetFromID(CUSTOMER__REFERRER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(CUSTOMER__REFERRER, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, CUSTOMER__REFERRALS, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.ESetFromID(CUSTOMER__REFERRER, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(CUSTOMER__REFERRER, false))
@@ -413,7 +413,7 @@ func TestCustomerEBasicInverseAdd(t *testing.T) {
 
 		mockObject2 := NewMockCustomer(t)
 		mockObject2.EXPECT().EIsProxy().Return(false)
-		mockObject.EXPECT().EInverseRemove(o, CUSTOMER__REFERRALS, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, CUSTOMER__REFERRALS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, CUSTOMER__REFERRER, nil)
 		assert.Equal(t, mockObject2, o.GetReferrer())
 		mock.AssertExpectationsForObjects(t, mockObject2)
@@ -431,7 +431,7 @@ func TestCustomerEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockOrder(t)
-		mockObject.EXPECT().EInverseAdd(o, ORDER__CUSTOMER, mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, ORDER__CUSTOMER, GetPackage().GetOrder(), mock.Anything).Return(nil).Once()
 
 		l := o.GetOrders()
 		l.Add(mockObject)
@@ -446,7 +446,7 @@ func TestCustomerEBasicInverseRemove(t *testing.T) {
 	{
 		// initialize list with a mock object
 		mockObject := NewMockCustomer(t)
-		mockObject.EXPECT().EInverseAdd(o, CUSTOMER__REFERRER, mock.Anything).Return(nil).Once()
+		mockObject.EXPECT().EInverseAdd(o, CUSTOMER__REFERRER, GetPackage().GetCustomer(), mock.Anything).Return(nil).Once()
 
 		l := o.GetReferrals()
 		l.Add(mockObject)

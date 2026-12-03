@@ -127,18 +127,25 @@ func compareVersions(a, b string) int {
 // the instanceTypeName annotation, else the instance type name of the model,
 // else the interface of a class; mapped through the data type table.
 func (g *gen) instanceTypeName(c ecore.EClassifier) string {
-	name := ""
-	if v, ok := g.KeyValue(c, "instanceTypeName"); ok {
-		name = v
-	} else if n := c.GetInstanceTypeName(); n != "" {
-		name = n
-	} else if class, ok := c.(ecore.EClass); ok {
-		name = g.classInterface(class)
-	}
+	name := g.declaredInstanceTypeName(c)
 	if row, ok := g.findDataType(name); ok {
 		return row.goType
 	}
 	return name
+}
+
+// declaredInstanceTypeName is the instance type name of a classifier as the
+// model declares it, before the data type table maps it to a Go type: the
+// instanceTypeName annotation, the instance type name, or the interface of a class.
+func (g *gen) declaredInstanceTypeName(c ecore.EClassifier) string {
+	if v, ok := g.KeyValue(c, "instanceTypeName"); ok {
+		return v
+	} else if n := c.GetInstanceTypeName(); n != "" {
+		return n
+	} else if class, ok := c.(ecore.EClass); ok {
+		return g.classInterface(class)
+	}
+	return ""
 }
 
 // typeOfClassifier is the qualified Go type of a classifier (v1 getType): the

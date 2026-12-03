@@ -39,7 +39,7 @@ func Test{{ .Class }}EBasicInverseAdd(t *{{ .T }}) {
 		mockOther.EXPECT().EIsProxy().Return(false).Once()
 		mockObject.EXPECT().EResource().Return(nil).Once()
 		mockObject.EXPECT().EClass().Return({{ .TypeClass }}).Once()
-		mockObject.EXPECT().EInverseRemove(o, {{ .RemoveID }}, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, {{ .RemoveID }}, nil, nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockOther, {{ .ID }}, nil)
 		{{ .Assert }}Equal(t, mockOther, o.{{ .Getter }}())
 		{{ .Mock }}AssertExpectationsForObjects(t, mockObject, mockOther)
@@ -60,7 +60,7 @@ func Test{{ .Class }}EBasicInverseAdd(t *{{ .T }}) {
 {{- if .IsProxy }}
 		mockObject2.EXPECT().EIsProxy().Return(false)
 {{- end }}
-		mockObject.EXPECT().EInverseRemove(o, {{ .RemoveID }}, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, {{ .RemoveID }}, {{ .RemoveClass }}, nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, {{ .ID }}, nil)
 		{{ .Assert }}Equal(t, mockObject2, o.{{ .Getter }}())
 		{{ .Mock }}AssertExpectationsForObjects(t, mockObject2)

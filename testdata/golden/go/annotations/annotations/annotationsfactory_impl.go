@@ -12,6 +12,7 @@
 package annotations
 
 import (
+	"fmt"
 	"github.com/masagroup/soft.go/ecore"
 	"strconv"
 )
@@ -80,9 +81,12 @@ func (annotationsFactoryImpl *annotationsFactoryImpl) createFormatFromString(eDa
 }
 
 func (annotationsFactoryImpl *annotationsFactoryImpl) convertFormatToString(eDataType ecore.EDataType, instanceValue any) string {
-	format, ok := instanceValue.(Format)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Format:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return format.ToString()
 }

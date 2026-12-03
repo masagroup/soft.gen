@@ -84,7 +84,7 @@ func (r *ReportImpl) GetType() reports.ReportType {
 		if newType_ != oldType_ {
 			r.type_ = newType_
 			if r.ENotificationRequired() {
-				r.ENotify(ecore.NewNotificationByFeatureID(r, ecore.RESOLVE, REPORT__TYPE, oldType_, newType_, ecore.NO_INDEX))
+				r.ENotify(ecore.NewNotificationByFeatureID(r.AsEObject(), ecore.RESOLVE, REPORT__TYPE, oldType_, newType_, ecore.NO_INDEX))
 			}
 		}
 	}

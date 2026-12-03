@@ -1,90 +1,44 @@
-{{/* The conversion of a data type value to a string, by kind of Go type (v1 generateConvertToString). */}}
+{{/* The conversion of a data type value to a string, by kind of Go type (v1 generateConvertToString).
+     nil is the empty string, as EMF null; a value of another type is printed, as EMF toString. */}}
 {{ define "factory/converttostring.enum" -}}
 func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	{{ .Var }}, ok := instanceValue.({{ .Type }})
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case {{ .Type }}:
+		return v.ToString()
+	default:
+		return {{ .Sprint }}(v)
 	}
-	return {{ .Var }}.ToString()
 }
 {{- end }}
 
-{{ define "factory/converttostring.string" -}}
+{{/* The switch of a conversion: the nil case, the case of the type, the default. */}}
+{{ define "factory/converttostring.switch" -}}
 func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(string)
-	return v
+	switch v := instanceValue.(type) {
+	case nil:
+		return ""
+	case {{ .GoType }}:
+		return {{ .Formatted }}
+	default:
+		return {{ .Sprint }}(v)
+	}
 }
 {{- end }}
 
-{{ define "factory/converttostring.bool" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(bool)
-	return {{ .Format }}(v)
-}
-{{- end }}
-
-{{ define "factory/converttostring.int" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(int)
-	return {{ .Format }}(v)
-}
-{{- end }}
-
-{{ define "factory/converttostring.int64" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(int64)
-	return {{ .Format }}(v, 10)
-}
-{{- end }}
-
-{{ define "factory/converttostring.int32" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(int32)
-	return {{ .Format }}(int64(v), 10)
-}
-{{- end }}
-
-{{ define "factory/converttostring.int16" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(int16)
-	return {{ .Format }}(int64(v), 10)
-}
-{{- end }}
-
-{{ define "factory/converttostring.int8" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(int8)
-	return {{ .Format }}(int64(v), 10)
-}
-{{- end }}
-
-{{ define "factory/converttostring.byte" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	b := instanceValue.(byte)
-	return string([]byte{b})
-}
-{{- end }}
-
-{{ define "factory/converttostring.bytes" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	b := instanceValue.([]byte)
-	return string(b)
-}
-{{- end }}
-
-{{ define "factory/converttostring.float64" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(float64)
-	return {{ .Format }}(v, 'f', -1, 64)
-}
-{{- end }}
-
-{{ define "factory/converttostring.float32" -}}
-func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	v, _ := instanceValue.(float32)
-	return {{ .Format }}(float64(v), 'f', -1, 32)
-}
-{{- end }}
+{{ define "factory/converttostring.string" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.bool" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.int" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.int64" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.int32" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.int16" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.int8" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.byte" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.char" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.bytes" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.float64" }}{{ include "factory/converttostring.switch" . }}{{ end }}
+{{ define "factory/converttostring.float32" }}{{ include "factory/converttostring.switch" . }}{{ end }}
 
 {{ define "factory/converttostring.reflect" -}}
 func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
@@ -92,10 +46,22 @@ func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDa
 }
 {{- end }}
 
+{{/* A date is written in UTC with milliseconds, as soft.ts toISOString. */}}
 {{ define "factory/converttostring.time" -}}
 func ({{ .Receiver }} *{{ .Impl }}) convert{{ .Name }}ToString(eDataType {{ .EDataType }}, instanceValue {{ .Any }}) string {
-	t, _ := instanceValue.({{ .Type }})
-	return t.Format(dateFormat)
+	switch v := instanceValue.(type) {
+	case nil:
+		return ""
+	case {{ .Type }}:
+		if v == nil {
+			return ""
+		}
+		return v.UTC().Format("2006-01-02T15:04:05.000Z")
+	case {{ .Time }}:
+		return v.UTC().Format("2006-01-02T15:04:05.000Z")
+	default:
+		return {{ .Sprint }}(v)
+	}
 }
 {{- end }}
 

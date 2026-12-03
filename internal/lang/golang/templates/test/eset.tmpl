@@ -19,7 +19,7 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 		mockValue := {{ .TestValue }}
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
-		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, mockValue)
 		{{ .Assert }}Equal(t, mockValue, o.EGetFromID({{ .ID }}, false))
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)
@@ -58,7 +58,7 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 {{- end }}
 {{- if .InverseAddID }}
-		mockValue.EXPECT().EInverseAdd(o, {{ .InverseAddID }}, {{ .Mock }}Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, {{ .InverseAddID }}, {{ .InverseAddClass }}, {{ .Mock }}Anything).Return(nil).Once()
 {{- end }}
 
 		// set list with new contents
@@ -81,12 +81,12 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 {{ define "test/eset.bidirectional" -}}
 	{
 		mockValue := {{ .TestValue }}
-		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, mockValue)
 		{{ .Assert }}Equal(t, mockValue, {{ .ReadBack }})
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, nil)
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)
 		{{ .Assert }}Nil(t, {{ .ReadBack }})
@@ -97,12 +97,12 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 {{ define "test/eset.containment" -}}
 	{
 		mockValue := {{ .TestValue }}
-		mockValue.EXPECT().EInverseAdd(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, {{ .Mock }}Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil, {{ .Mock }}Anything).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, mockValue)
 		{{ .Assert }}Equal(t, mockValue, {{ .ReadBack }})
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, {{ .Mock }}Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, {{ .Ecore }}EOPPOSITE_FEATURE_BASE-{{ .ID }}, nil, {{ .Mock }}Anything).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, nil)
 		{{ .Mock }}AssertExpectationsForObjects(t, mockValue)
 		{{ .Assert }}Nil(t, {{ .ReadBack }})

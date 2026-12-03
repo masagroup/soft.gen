@@ -80,7 +80,7 @@ func (b *bottomImpl) GetPartner() Left {
 		if newPartner != oldPartner {
 			b.partner = newPartner
 			if b.ENotificationRequired() {
-				b.ENotify(ecore.NewNotificationByFeatureID(b, ecore.RESOLVE, BOTTOM__PARTNER, oldPartner, newPartner, ecore.NO_INDEX))
+				b.ENotify(ecore.NewNotificationByFeatureID(b.AsEObject(), ecore.RESOLVE, BOTTOM__PARTNER, oldPartner, newPartner, ecore.NO_INDEX))
 			}
 		}
 	}

@@ -84,15 +84,15 @@ func TestOwnerOptionalSet(t *testing.T) {
 	mock.AssertExpectationsForObjects(t, mockAdapter)
 
 	mockValue1 := NewMockPart(t)
-	mockValue1.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, mock.Anything).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, mock.Anything).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetOptional(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockPart(t)
-	mockValue1.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil).Return(nil).Once()
-	mockValue2.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetOptional(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -195,15 +195,15 @@ func TestOwnerPartnerSet(t *testing.T) {
 
 	// first value
 	mockValue1 := NewMockPartner(t)
-	mockValue1.EXPECT().EInverseAdd(o, PARTNER__OWNER, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseAdd(o, PARTNER__OWNER, GetPackage().GetPartner(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetPartner(mockValue1)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1)
 
 	// second value
 	mockValue2 := NewMockPartner(t)
-	mockValue1.EXPECT().EInverseRemove(o, PARTNER__OWNER, nil).Return(nil).Once()
-	mockValue2.EXPECT().EInverseAdd(o, PARTNER__OWNER, nil).Return(nil).Once()
+	mockValue1.EXPECT().EInverseRemove(o, PARTNER__OWNER, GetPackage().GetPartner(), nil).Return(nil).Once()
+	mockValue2.EXPECT().EInverseAdd(o, PARTNER__OWNER, GetPackage().GetPartner(), nil).Return(nil).Once()
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetPartner(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue1, mockValue2)
@@ -293,24 +293,24 @@ func TestOwnerESetFromID(t *testing.T) {
 	}
 	{
 		mockValue := NewMockPart(t)
-		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, mock.Anything).Return(nil).Once()
 		o.ESetFromID(OWNER__OPTIONAL, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(OWNER__OPTIONAL, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, mock.Anything).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, mock.Anything).Return(nil).Once()
 		o.ESetFromID(OWNER__OPTIONAL, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(OWNER__OPTIONAL, false))
 	}
 	{
 		mockValue := NewMockPartner(t)
-		mockValue.EXPECT().EInverseAdd(o, PARTNER__OWNER, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseAdd(o, PARTNER__OWNER, GetPackage().GetPartner(), nil).Return(nil).Once()
 		o.ESetFromID(OWNER__PARTNER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(OWNER__PARTNER, false))
 		mock.AssertExpectationsForObjects(t, mockValue)
 
-		mockValue.EXPECT().EInverseRemove(o, PARTNER__OWNER, nil).Return(nil).Once()
+		mockValue.EXPECT().EInverseRemove(o, PARTNER__OWNER, GetPackage().GetPartner(), nil).Return(nil).Once()
 		o.ESetFromID(OWNER__PARTNER, nil)
 		mock.AssertExpectationsForObjects(t, mockValue)
 		assert.Nil(t, o.EGetFromID(OWNER__PARTNER, false))
@@ -370,7 +370,7 @@ func TestOwnerEBasicInverseAdd(t *testing.T) {
 
 		mockObject2 := NewMockPartner(t)
 		mockObject2.EXPECT().EIsProxy().Return(false)
-		mockObject.EXPECT().EInverseRemove(o, PARTNER__OWNER, nil).Return(nil).Once()
+		mockObject.EXPECT().EInverseRemove(o, PARTNER__OWNER, GetPackage().GetPartner(), nil).Return(nil).Once()
 		o.EBasicInverseAdd(mockObject2, OWNER__PARTNER, nil)
 		assert.Equal(t, mockObject2, o.GetPartner())
 		mock.AssertExpectationsForObjects(t, mockObject2)

@@ -65,7 +65,7 @@ func (l *leafImpl) GetNext() Leaf {
 		if newNext != oldNext {
 			l.next = newNext
 			if l.ENotificationRequired() {
-				l.ENotify(NewNotificationByFeatureID(l, RESOLVE, LEAF__NEXT, oldNext, newNext, NO_INDEX))
+				l.ENotify(NewNotificationByFeatureID(l.AsEObject(), RESOLVE, LEAF__NEXT, oldNext, newNext, NO_INDEX))
 			}
 		}
 	}

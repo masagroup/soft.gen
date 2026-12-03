@@ -89,10 +89,10 @@ func (o *ownerImpl) SetOptional(newOptional Part) {
 	if newOptional != o.optional {
 		var notifications ecore.ENotificationChain
 		if oldOptionalInternal, _ := o.optional.(ecore.EObjectInternal); oldOptionalInternal != nil {
-			notifications = oldOptionalInternal.EInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, notifications)
+			notifications = oldOptionalInternal.EInverseRemove(o.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, notifications)
 		}
 		if newOptionalInternal, _ := newOptional.(ecore.EObjectInternal); newOptionalInternal != nil {
-			notifications = newOptionalInternal.EInverseAdd(o.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, notifications)
+			notifications = newOptionalInternal.EInverseAdd(o.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, notifications)
 		}
 		notifications = o.asBasics().basicSetOptional(newOptional, notifications)
 		if notifications != nil {
@@ -123,7 +123,8 @@ func (o *ownerImpl) basicSetOptional(newOptional Part, msgs ecore.ENotificationC
 func (o *ownerImpl) UnsetOptional() {
 	if o.optional != nil {
 		var notifications ecore.ENotificationChain
-		notifications = o.optional.(ecore.EObjectInternal).EInverseRemove(o.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, notifications)
+		oldOptionalInternal := o.optional.(ecore.EObjectInternal)
+		notifications = oldOptionalInternal.EInverseRemove(o.AsEObject(), ecore.EOPPOSITE_FEATURE_BASE-OWNER__OPTIONAL, nil, notifications)
 		notifications = o.asBasics().basicUnsetOptional(notifications)
 		if notifications != nil {
 			notifications.Dispatch()
@@ -165,7 +166,7 @@ func (o *ownerImpl) GetPartner() Partner {
 		if newPartner != oldPartner {
 			o.partner = newPartner
 			if o.ENotificationRequired() {
-				o.ENotify(ecore.NewNotificationByFeatureID(o, ecore.RESOLVE, OWNER__PARTNER, oldPartner, newPartner, ecore.NO_INDEX))
+				o.ENotify(ecore.NewNotificationByFeatureID(o.AsEObject(), ecore.RESOLVE, OWNER__PARTNER, oldPartner, newPartner, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -181,10 +182,10 @@ func (o *ownerImpl) SetPartner(newPartner Partner) {
 	if newPartner != o.partner {
 		var notifications ecore.ENotificationChain
 		if oldPartnerInternal, _ := o.partner.(ecore.EObjectInternal); oldPartnerInternal != nil {
-			notifications = oldPartnerInternal.EInverseRemove(o, PARTNER__OWNER, notifications)
+			notifications = oldPartnerInternal.EInverseRemove(o.AsEObject(), PARTNER__OWNER, GetPackage().GetPartner(), notifications)
 		}
 		if newPartnerInternal, _ := newPartner.(ecore.EObjectInternal); newPartnerInternal != nil {
-			notifications = newPartnerInternal.EInverseAdd(o.AsEObject(), PARTNER__OWNER, notifications)
+			notifications = newPartnerInternal.EInverseAdd(o.AsEObject(), PARTNER__OWNER, GetPackage().GetPartner(), notifications)
 		}
 		notifications = o.asBasics().basicSetPartner(newPartner, notifications)
 		if notifications != nil {
@@ -215,7 +216,8 @@ func (o *ownerImpl) basicSetPartner(newPartner Partner, msgs ecore.ENotification
 func (o *ownerImpl) UnsetPartner() {
 	if o.partner != nil {
 		var notifications ecore.ENotificationChain
-		notifications = o.partner.(ecore.EObjectInternal).EInverseRemove(o.AsEObject(), PARTNER__OWNER, notifications)
+		oldPartnerInternal := o.partner.(ecore.EObjectInternal)
+		notifications = oldPartnerInternal.EInverseRemove(o.AsEObject(), PARTNER__OWNER, GetPackage().GetPartner(), notifications)
 		notifications = o.asBasics().basicUnsetPartner(notifications)
 		if notifications != nil {
 			notifications.Dispatch()
@@ -334,7 +336,8 @@ func (o *ownerImpl) EBasicInverseAdd(otherEnd ecore.EObject, featureID int, noti
 		msgs := notifications
 		partner := o.partner
 		if partner != nil {
-			msgs = partner.(ecore.EObjectInternal).EInverseRemove(o.AsEObject(), PARTNER__OWNER, msgs)
+			partnerInternal := partner.(ecore.EObjectInternal)
+			msgs = partnerInternal.EInverseRemove(o.AsEObject(), PARTNER__OWNER, GetPackage().GetPartner(), msgs)
 		}
 		return o.asBasics().basicSetPartner(otherEnd.(Partner), msgs)
 	default:

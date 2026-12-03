@@ -140,7 +140,7 @@ func (h *holderImpl) GetFavorite() Item {
 		if newFavorite != oldFavorite {
 			h.favorite = newFavorite
 			if h.ENotificationRequired() {
-				h.ENotify(ecore.NewNotificationByFeatureID(h, ecore.RESOLVE, HOLDER__FAVORITE, oldFavorite, newFavorite, ecore.NO_INDEX))
+				h.ENotify(ecore.NewNotificationByFeatureID(h.AsEObject(), ecore.RESOLVE, HOLDER__FAVORITE, oldFavorite, newFavorite, ecore.NO_INDEX))
 			}
 		}
 	}
@@ -199,7 +199,7 @@ func (h *holderImpl) GetPreferred() Item {
 		if newPreferred != oldPreferred {
 			h.preferred = newPreferred
 			if h.ENotificationRequired() {
-				h.ENotify(ecore.NewNotificationByFeatureID(h, ecore.RESOLVE, HOLDER__PREFERRED, oldPreferred, newPreferred, ecore.NO_INDEX))
+				h.ENotify(ecore.NewNotificationByFeatureID(h.AsEObject(), ecore.RESOLVE, HOLDER__PREFERRED, oldPreferred, newPreferred, ecore.NO_INDEX))
 			}
 		}
 	}

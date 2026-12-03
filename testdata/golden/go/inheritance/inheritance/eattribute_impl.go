@@ -85,14 +85,14 @@ func (e *eAttributeImpl) SetHolder(newHolder Holder) {
 			notifications = e.EBasicRemoveFromContainer(notifications)
 		}
 		if newHolderInternal, _ := newHolder.(ecore.EObjectInternal); newHolderInternal != nil {
-			notifications = newHolderInternal.EInverseAdd(e.AsEObject(), HOLDER__ATTRIBUTES, notifications)
+			notifications = newHolderInternal.EInverseAdd(e.AsEObject(), HOLDER__ATTRIBUTES, GetPackage().GetHolder(), notifications)
 		}
 		notifications = e.asBasics().basicSetHolder(newHolder, notifications)
 		if notifications != nil {
 			notifications.Dispatch()
 		}
 	} else if e.ENotificationRequired() {
-		e.ENotify(ecore.NewNotificationByFeatureID(e, ecore.SET, EATTRIBUTE__HOLDER, newHolder, newHolder, ecore.NO_INDEX))
+		e.ENotify(ecore.NewNotificationByFeatureID(e.AsEObject(), ecore.SET, EATTRIBUTE__HOLDER, newHolder, newHolder, ecore.NO_INDEX))
 	}
 }
 

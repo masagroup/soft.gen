@@ -12,6 +12,7 @@
 package enums
 
 import (
+	"fmt"
 	"github.com/masagroup/soft.go/ecore"
 	"strconv"
 )
@@ -110,11 +111,14 @@ func (enumsFactoryImpl *enumsFactoryImpl) createColorFromString(eDataType ecore.
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) convertColorToString(eDataType ecore.EDataType, instanceValue any) string {
-	color, ok := instanceValue.(Color)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Color:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return color.ToString()
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) createEmptyFromString(eDataType ecore.EDataType, literalValue string) any {
@@ -124,11 +128,14 @@ func (enumsFactoryImpl *enumsFactoryImpl) createEmptyFromString(eDataType ecore.
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) convertEmptyToString(eDataType ecore.EDataType, instanceValue any) string {
-	empty, ok := instanceValue.(Empty)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Empty:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return empty.ToString()
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) createLevelFromString(eDataType ecore.EDataType, literalValue string) any {
@@ -138,11 +145,14 @@ func (enumsFactoryImpl *enumsFactoryImpl) createLevelFromString(eDataType ecore.
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) convertLevelToString(eDataType ecore.EDataType, instanceValue any) string {
-	level, ok := instanceValue.(Level)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Level:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return level.ToString()
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) createLightFromString(eDataType ecore.EDataType, literalValue string) any {
@@ -152,11 +162,14 @@ func (enumsFactoryImpl *enumsFactoryImpl) createLightFromString(eDataType ecore.
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) convertLightToString(eDataType ecore.EDataType, instanceValue any) string {
-	light, ok := instanceValue.(Light)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Light:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return light.ToString()
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) createSingleFromString(eDataType ecore.EDataType, literalValue string) any {
@@ -166,11 +179,14 @@ func (enumsFactoryImpl *enumsFactoryImpl) createSingleFromString(eDataType ecore
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) convertSingleToString(eDataType ecore.EDataType, instanceValue any) string {
-	single, ok := instanceValue.(Single)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Single:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return single.ToString()
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) createStatusFromString(eDataType ecore.EDataType, literalValue string) any {
@@ -180,9 +196,12 @@ func (enumsFactoryImpl *enumsFactoryImpl) createStatusFromString(eDataType ecore
 }
 
 func (enumsFactoryImpl *enumsFactoryImpl) convertStatusToString(eDataType ecore.EDataType, instanceValue any) string {
-	status, ok := instanceValue.(Status)
-	if !ok {
+	switch v := instanceValue.(type) {
+	case nil:
 		return ""
+	case Status:
+		return v.ToString()
+	default:
+		return fmt.Sprint(v)
 	}
-	return status.ToString()
 }

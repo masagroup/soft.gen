@@ -16,6 +16,8 @@
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, "test", factory.ConvertToString(mockEDataType, "test"))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "1", factory.ConvertToString(mockEDataType, 1))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -26,6 +28,8 @@
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, "true", factory.ConvertToString(mockEDataType, true))
 		{{ .Assert }}Equal(t, "false", factory.ConvertToString(mockEDataType, false))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -35,6 +39,8 @@
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, "1", factory.ConvertToString(mockEDataType, {{ .Type }}(1)))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -44,6 +50,8 @@
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, "1.2", factory.ConvertToString(mockEDataType, {{ .Type }}(1.2)))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -52,7 +60,22 @@
 	{
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
-		{{ .Assert }}Equal(t, "a", factory.ConvertToString(mockEDataType, byte('a')))
+		{{ .Assert }}Equal(t, "3", factory.ConvertToString(mockEDataType, byte(3)))
+		{{ .Assert }}Equal(t, "-56", factory.ConvertToString(mockEDataType, byte(200)))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
+		mockEDataType.AssertExpectations(t)
+	}
+{{- end }}
+
+{{ define "test/converttostring.char" -}}
+	{
+		mockEDataType := {{ .MockEDataType }}(t)
+		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
+		{{ .Assert }}Equal(t, "97", factory.ConvertToString(mockEDataType, byte('a')))
+		{{ .Assert }}Equal(t, "233", factory.ConvertToString(mockEDataType, byte(233)))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -61,7 +84,9 @@
 	{
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
-		{{ .Assert }}Equal(t, "ab", factory.ConvertToString(mockEDataType, []byte("ab")))
+		{{ .Assert }}Equal(t, "AB0C", factory.ConvertToString(mockEDataType, []byte{0xab, 0x0c}))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}
@@ -70,10 +95,12 @@
 	{
 		mockEDataType := {{ .MockEDataType }}(t)
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
-		date := {{ .Time }}Date(2020, {{ .Time }}May, 12, 17, 33, 10, 770000000, {{ .Time }}UTC)
-		dateStr := factory.ConvertToString(mockEDataType, &date)
-		expected := "2020-05-12T17:33:10.77Z"
-		{{ .Assert }}Equal(t, expected, dateStr)
+		date := {{ .Time }}Date(2020, {{ .Time }}May, 12, 19, 33, 10, 770000000, {{ .Time }}FixedZone("", 2*60*60))
+		{{ .Assert }}Equal(t, "2020-05-12T17:33:10.770Z", factory.ConvertToString(mockEDataType, &date))
+		{{ .Assert }}Equal(t, "2020-05-12T17:33:10.770Z", factory.ConvertToString(mockEDataType, date))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, (*{{ .Time }}Time)(nil)))
+		{{ .Assert }}Equal(t, "", factory.ConvertToString(mockEDataType, nil))
+		{{ .Assert }}Equal(t, "wrong", factory.ConvertToString(mockEDataType, "wrong"))
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}

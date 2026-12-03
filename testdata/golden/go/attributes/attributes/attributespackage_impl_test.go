@@ -54,6 +54,7 @@ func TestPackageDataTypes(t *testing.T) {
 	assert.NotNil(t, p.GetByteType())
 	assert.NotNil(t, p.GetBytesType())
 	assert.NotNil(t, p.GetCelsius())
+	assert.NotNil(t, p.GetCharType())
 	assert.NotNil(t, p.GetClassType())
 	assert.NotNil(t, p.GetDateType())
 	assert.NotNil(t, p.GetDoubleType())

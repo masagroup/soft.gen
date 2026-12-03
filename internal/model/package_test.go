@@ -31,7 +31,7 @@ func TestPackageClassifiers(t *testing.T) {
 			model:   "attributes",
 			classes: []string{"Holder"},
 			dataTypes: []string{
-				"StringType", "BoolType", "IntType", "LongType", "Int32Type", "Int8Type", "ShortType", "ByteType",
+				"StringType", "BoolType", "IntType", "LongType", "Int32Type", "Int8Type", "ShortType", "ByteType", "CharType",
 				"BytesType", "DoubleType", "FloatType", "ClassType", "DateType", "ObjectType", "UnknownType",
 				"Celsius", "Point", "EChar", "Octet", "Opaque",
 			},

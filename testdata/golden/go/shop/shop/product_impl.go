@@ -160,14 +160,14 @@ func (p *productImpl) SetShop(newShop Shop) {
 			notifications = p.EBasicRemoveFromContainer(notifications)
 		}
 		if newShopInternal, _ := newShop.(ecore.EObjectInternal); newShopInternal != nil {
-			notifications = newShopInternal.EInverseAdd(p.AsEObject(), SHOP__PRODUCTS, notifications)
+			notifications = newShopInternal.EInverseAdd(p.AsEObject(), SHOP__PRODUCTS, GetPackage().GetShop(), notifications)
 		}
 		notifications = p.asBasics().basicSetShop(newShop, notifications)
 		if notifications != nil {
 			notifications.Dispatch()
 		}
 	} else if p.ENotificationRequired() {
-		p.ENotify(ecore.NewNotificationByFeatureID(p, ecore.SET, PRODUCT__SHOP, newShop, newShop, ecore.NO_INDEX))
+		p.ENotify(ecore.NewNotificationByFeatureID(p.AsEObject(), ecore.SET, PRODUCT__SHOP, newShop, newShop, ecore.NO_INDEX))
 	}
 }
 
