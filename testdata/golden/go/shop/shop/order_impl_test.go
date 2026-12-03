@@ -69,6 +69,7 @@ func TestOrderCustomerSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockCustomer(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EContainer().Return(nil).Once()
 	mockValue.EXPECT().EInverseAdd(o, CUSTOMER__ORDERS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -87,6 +88,7 @@ func TestOrderCustomerSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetCustomer()).Once()
 	mockValue.EXPECT().EInverseRemove(o, CUSTOMER__ORDERS, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EContainer().Return(nil).Once()
 	mockValue2.EXPECT().EInverseAdd(o, CUSTOMER__ORDERS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -94,6 +96,12 @@ func TestOrderCustomerSet(t *testing.T) {
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetCustomer(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue, mockResource, mockValue2, mockResource2)
+
+	// one of the contents of the object as container: recursive containment, as EMF
+	mockValue3 := NewMockCustomer(t)
+	mockValue3.EXPECT().EContainer().Return(o.AsEObject()).Once()
+	assert.Panics(t, func() { o.SetCustomer(mockValue3) })
+	mock.AssertExpectationsForObjects(t, mockValue3)
 }
 
 func TestOrderCustomerBasicSet(t *testing.T) {
@@ -158,6 +166,7 @@ func TestOrderESetFromID(t *testing.T) {
 		mockValue := NewMockCustomer(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EContainer().Return(nil).Once()
 		mockValue.EXPECT().EInverseAdd(o, CUSTOMER__ORDERS, GetPackage().GetCustomer(), nil).Return(nil).Once()
 		o.ESetFromID(ORDER__CUSTOMER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(ORDER__CUSTOMER, false))

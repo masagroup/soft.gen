@@ -87,6 +87,7 @@ func TestNodeParentSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockTree(t)
 	mockResource := NewMockEResource(t)
+	mockValue.EXPECT().EContainer().Return(nil).Once()
 	mockValue.EXPECT().EInverseAdd(o, TREE__NODES, GetPackage().GetTree(), nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -105,6 +106,7 @@ func TestNodeParentSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetTree()).Once()
 	mockValue.EXPECT().EInverseRemove(o, TREE__NODES, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EContainer().Return(nil).Once()
 	mockValue2.EXPECT().EInverseAdd(o, TREE__NODES, GetPackage().GetTree(), nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -112,6 +114,12 @@ func TestNodeParentSet(t *testing.T) {
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetParent(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue, mockResource, mockValue2, mockResource2)
+
+	// one of the contents of the object as container: recursive containment, as EMF
+	mockValue3 := NewMockTree(t)
+	mockValue3.EXPECT().EContainer().Return(o.AsEObject()).Once()
+	assert.Panics(t, func() { o.SetParent(mockValue3) })
+	mock.AssertExpectationsForObjects(t, mockValue3)
 }
 
 func TestNodeParentBasicSet(t *testing.T) {
@@ -157,6 +165,7 @@ func TestNodeESetFromID(t *testing.T) {
 		mockValue := NewMockTree(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EContainer().Return(nil).Once()
 		mockValue.EXPECT().EInverseAdd(o, TREE__NODES, GetPackage().GetTree(), nil).Return(nil).Once()
 		o.ESetFromID(NODE__PARENT, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(NODE__PARENT, false))

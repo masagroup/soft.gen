@@ -67,6 +67,9 @@ func (p *PartStruct) ReadOwner() ItemItf {
 // WriteOwner set the value of owner
 func (p *PartStruct) WriteOwner(newOwner ItemItf) {
 	if newOwner != p.EInternalContainer() || (newOwner != nil && p.EContainerFeatureID() != PART__OWNER) {
+		if ecore.IsAncestor(p.AsEObject(), newOwner) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications ecore.ENotificationChain
 		if p.EInternalContainer() != nil {
 			notifications = p.EBasicRemoveFromContainer(notifications)

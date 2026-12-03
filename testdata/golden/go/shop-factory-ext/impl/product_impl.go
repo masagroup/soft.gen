@@ -81,6 +81,9 @@ func (p *productImpl) GetShop() shop.Shop {
 // SetShop set the value of shop
 func (p *productImpl) SetShop(newShop shop.Shop) {
 	if newShop != p.EInternalContainer() || (newShop != nil && p.EContainerFeatureID() != shop.PRODUCT__SHOP) {
+		if ecore.IsAncestor(p.AsEObject(), newShop) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications ecore.ENotificationChain
 		if p.EInternalContainer() != nil {
 			notifications = p.EBasicRemoveFromContainer(notifications)

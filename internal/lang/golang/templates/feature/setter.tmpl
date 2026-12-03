@@ -14,9 +14,12 @@ func ({{ .Receiver }} *{{ .Impl }}) {{ .Setter }}({{ .NewVar }} {{ .Type }}) {
 	{{ .Receiver }}.ESetFromID({{ .ID }}, {{ .NewVar }})
 {{- end }}
 
-{{/* A container reference: leave the current container, join the new one. */}}
+{{/* A container reference: leave the current container, join the new one, which must not be the object or one of its contents (EMF "Recursive containment not allowed"). */}}
 {{ define "feature/setter.container" -}}
 	if {{ .NewVar }} != {{ .Receiver }}.EInternalContainer() || ({{ .NewVar }} != nil && {{ .Receiver }}.EContainerFeatureID() != {{ .ID }}) {
+		if {{ .IsAncestor }}({{ .Receiver }}.AsEObject(), {{ .NewVar }}) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications {{ .ENotificationChain }}
 		if {{ .Receiver }}.EInternalContainer() != nil {
 			notifications = {{ .Receiver }}.EBasicRemoveFromContainer(notifications)

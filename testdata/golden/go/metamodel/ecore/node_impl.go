@@ -81,6 +81,9 @@ func (n *nodeImpl) GetParent() Tree {
 // SetParent set the value of parent
 func (n *nodeImpl) SetParent(newParent Tree) {
 	if newParent != n.EInternalContainer() || (newParent != nil && n.EContainerFeatureID() != NODE__PARENT) {
+		if IsAncestor(n.AsEObject(), newParent) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications ENotificationChain
 		if n.EInternalContainer() != nil {
 			notifications = n.EBasicRemoveFromContainer(notifications)

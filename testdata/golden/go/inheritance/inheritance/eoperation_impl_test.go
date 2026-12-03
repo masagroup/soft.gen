@@ -68,6 +68,7 @@ func TestEOperationHolderSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockHolder(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EContainer().Return(nil).Once()
 	mockValue.EXPECT().EInverseAdd(o, HOLDER__OPERATION, GetPackage().GetHolder(), nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -86,6 +87,7 @@ func TestEOperationHolderSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetHolder()).Once()
 	mockValue.EXPECT().EInverseRemove(o, HOLDER__OPERATION, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EContainer().Return(nil).Once()
 	mockValue2.EXPECT().EInverseAdd(o, HOLDER__OPERATION, GetPackage().GetHolder(), nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -93,6 +95,12 @@ func TestEOperationHolderSet(t *testing.T) {
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetHolder(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue, mockResource, mockValue2, mockResource2)
+
+	// one of the contents of the object as container: recursive containment, as EMF
+	mockValue3 := NewMockHolder(t)
+	mockValue3.EXPECT().EContainer().Return(o.AsEObject()).Once()
+	assert.Panics(t, func() { o.SetHolder(mockValue3) })
+	mock.AssertExpectationsForObjects(t, mockValue3)
 }
 
 func TestEOperationHolderBasicSet(t *testing.T) {
@@ -149,6 +157,7 @@ func TestEOperationESetFromID(t *testing.T) {
 		mockValue := NewMockHolder(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EContainer().Return(nil).Once()
 		mockValue.EXPECT().EInverseAdd(o, HOLDER__OPERATION, GetPackage().GetHolder(), nil).Return(nil).Once()
 		o.ESetFromID(EOPERATION__HOLDER, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(EOPERATION__HOLDER, false))
