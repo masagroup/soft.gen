@@ -90,7 +90,11 @@
 		mockEDataType.EXPECT().GetClassifierID().Return({{ .ID }})
 		{{ .Assert }}Equal(t, true, factory.CreateFromString(mockEDataType, "true"))
 		{{ .Assert }}Equal(t, false, factory.CreateFromString(mockEDataType, "false"))
+		{{ .Assert }}Equal(t, true, factory.CreateFromString(mockEDataType, "tRuE"))
+		{{ .Assert }}Equal(t, false, factory.CreateFromString(mockEDataType, "FALSE"))
 		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "1") })
+		{{ .Assert }}Panics(t, func() { factory.CreateFromString(mockEDataType, "t") })
 		mockEDataType.AssertExpectations(t)
 	}
 {{- end }}

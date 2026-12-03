@@ -166,7 +166,7 @@ type conversionView struct {
 	Type string
 	// Var is the variable holding an enum value: its name, lower-cased first.
 	Var string
-	// Parse is the standard function the creation uses (strconv.ParseBool,
+	// Parse is the standard function the creation uses (strings.EqualFold,
 	// time.Parse...) or the value it references (reflect.Ptr).
 	Parse string
 	// Format is the standard function the conversion uses (strconv.FormatBool...).
@@ -436,7 +436,8 @@ func (g *gen) conversionView(dt ecore.EDataType, scope *fileScope, view factoryI
 	case "string":
 		c.Formatted = "v"
 	case "bool":
-		c.Parse, c.Format = strconvFunc("ParseBool"), strconvFunc("FormatBool")
+		// EMF booleanValueOf: true or false in any case, nothing else (strconv.ParseBool takes 1, t, T...)
+		c.Parse, c.Format = scope.qualify("strings/strings.EqualFold"), strconvFunc("FormatBool")
 		c.Formatted = c.Format + "(v)"
 	case "int":
 		c.Parse, c.Format = strconvFunc("Atoi"), strconvFunc("Itoa")

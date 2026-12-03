@@ -18,13 +18,16 @@ func ({{ .Receiver }} *{{ .Impl }}) create{{ .Name }}FromString(eDataType {{ .ED
 }
 {{- end }}
 
+{{/* A boolean is true or false in any case, as EMF (booleanValueOf). */}}
 {{ define "factory/createfromstring.bool" -}}
 func ({{ .Receiver }} *{{ .Impl }}) create{{ .Name }}FromString(eDataType {{ .EDataType }}, literalValue string) {{ .Any }} {
-	value, err := {{ .Parse }}(literalValue)
-	if err != nil {
-{{ include "factory/createfromstring.invalid" . }}
+	switch {
+	case {{ .Parse }}(literalValue, "true"):
+		return true
+	case {{ .Parse }}(literalValue, "false"):
+		return false
 	}
-	return value
+	panic({{ .Errorf }}("the value '%v' is not a valid literal of '{{ .Name }}': expecting true or false", literalValue))
 }
 {{- end }}
 
