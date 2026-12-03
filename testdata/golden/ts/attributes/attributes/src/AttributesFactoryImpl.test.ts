@@ -117,6 +117,9 @@ describe("AttributesFactoryImpl", () => {
         expect(() => factory.createFromString(eDataType, "x")).toThrow(
             "the value 'x' is not a valid literal of 'Celsius'"
         )
+        expect(factory.createFromString(eDataType, " 10")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "10 ")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "\t10")).toStrictEqual(10)
     })
     test("convertCelsiusToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -187,6 +190,28 @@ describe("AttributesFactoryImpl", () => {
         )
         expect(factory.convertToString(eDataType, null)).toStrictEqual("")
     })
+    test("createDecimalTypeFromString", () => {
+        const factory = AttributesFactoryImpl.getInstance()
+        const mockDataType = mock<ecore.EDataType>()
+        const eDataType = instance(mockDataType)
+        when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.DECIMAL_TYPE)
+        expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+        expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
+        expect(() => factory.createFromString(eDataType, "x")).toThrow(
+            "the value 'x' is not a valid literal of 'DecimalType'"
+        )
+        expect(() => factory.createFromString(eDataType, " 10")).toThrow(
+            "the value ' 10' is not a valid literal of 'DecimalType'"
+        )
+    })
+    test("convertDecimalTypeToString", () => {
+        const factory = AttributesFactoryImpl.getInstance()
+        const mockDataType = mock<ecore.EDataType>()
+        const eDataType = instance(mockDataType)
+        when(mockDataType.getClassifierID()).thenReturn(AttributesConstants.DECIMAL_TYPE)
+        expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
+        expect(factory.convertToString(eDataType, null)).toStrictEqual("")
+    })
     test("createDoubleTypeFromString", () => {
         const factory = AttributesFactoryImpl.getInstance()
         const mockDataType = mock<ecore.EDataType>()
@@ -197,6 +222,9 @@ describe("AttributesFactoryImpl", () => {
         expect(() => factory.createFromString(eDataType, "x")).toThrow(
             "the value 'x' is not a valid literal of 'DoubleType'"
         )
+        expect(factory.createFromString(eDataType, " 10")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "10 ")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "\t10")).toStrictEqual(10)
     })
     test("convertDoubleTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -237,6 +265,9 @@ describe("AttributesFactoryImpl", () => {
         expect(() => factory.createFromString(eDataType, "x")).toThrow(
             "the value 'x' is not a valid literal of 'FloatType'"
         )
+        expect(factory.createFromString(eDataType, " 10")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "10 ")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "\t10")).toStrictEqual(10)
     })
     test("convertFloatTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -270,6 +301,9 @@ describe("AttributesFactoryImpl", () => {
         expect(() => factory.createFromString(eDataType, "x")).toThrow(
             "the value 'x' is not a valid literal of 'Int8Type'"
         )
+        expect(factory.createFromString(eDataType, " 10")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "10 ")).toStrictEqual(10)
+        expect(factory.createFromString(eDataType, "\t10")).toStrictEqual(10)
     })
     test("convertInt8TypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -290,6 +324,9 @@ describe("AttributesFactoryImpl", () => {
         expect(() => factory.createFromString(eDataType, "x")).toThrow(
             "the value 'x' is not a valid literal of 'IntType'"
         )
+        expect(() => factory.createFromString(eDataType, " 10")).toThrow(
+            "the value ' 10' is not a valid literal of 'IntType'"
+        )
     })
     test("convertIntTypeToString", () => {
         const factory = AttributesFactoryImpl.getInstance()
@@ -309,6 +346,9 @@ describe("AttributesFactoryImpl", () => {
         expect(() => factory.createFromString(eDataType, "3.5")).toThrow(Error)
         expect(() => factory.createFromString(eDataType, "x")).toThrow(
             "the value 'x' is not a valid literal of 'LongType'"
+        )
+        expect(() => factory.createFromString(eDataType, " 10")).toThrow(
+            "the value ' 10' is not a valid literal of 'LongType'"
         )
     })
     test("convertLongTypeToString", () => {

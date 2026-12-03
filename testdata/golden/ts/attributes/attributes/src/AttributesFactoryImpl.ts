@@ -51,6 +51,8 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
                 return this.createClassTypeFromString(eDataType, literalValue)
             case AttributesConstants.DATE_TYPE:
                 return this.createDateTypeFromString(eDataType, literalValue)
+            case AttributesConstants.DECIMAL_TYPE:
+                return this.createDecimalTypeFromString(eDataType, literalValue)
             case AttributesConstants.DOUBLE_TYPE:
                 return this.createDoubleTypeFromString(eDataType, literalValue)
             case AttributesConstants.ECHAR:
@@ -98,6 +100,8 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
                 return this.convertClassTypeToString(eDataType, instanceValue)
             case AttributesConstants.DATE_TYPE:
                 return this.convertDateTypeToString(eDataType, instanceValue)
+            case AttributesConstants.DECIMAL_TYPE:
+                return this.convertDecimalTypeToString(eDataType, instanceValue)
             case AttributesConstants.DOUBLE_TYPE:
                 return this.convertDoubleTypeToString(eDataType, instanceValue)
             case AttributesConstants.ECHAR:
@@ -183,6 +187,14 @@ export class AttributesFactoryImpl extends ecore.EFactoryExt implements Attribut
 
     convertDateTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
         return ecore.DataTypeConversions.dateToString(instanceValue)
+    }
+
+    createDecimalTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {
+        return ecore.DataTypeConversions.decimalFromString(literalValue, "DecimalType")
+    }
+
+    convertDecimalTypeToString(eDataType: ecore.EDataType, instanceValue: any): string {
+        return ecore.DataTypeConversions.numberToString(instanceValue)
     }
 
     createDoubleTypeFromString(eDataType: ecore.EDataType, literalValue: string): any {

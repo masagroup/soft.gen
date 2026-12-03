@@ -17,7 +17,7 @@ export class AttributesConstants {
     public static readonly eNS_PREFIX: string = "attributes"
 
     // HOLDER is the meta object id for the class Holder.
-    public static readonly HOLDER: number = 22
+    public static readonly HOLDER: number = 23
 
     // HOLDER__LABEL is the feature id for the Holder 'Label' attribute.
     public static readonly HOLDER__LABEL: number = 0
@@ -93,6 +93,8 @@ export class AttributesConstants {
     public static readonly CLASS_TYPE: number = 13
     // DATE_TYPE The meta object id for the data type DateType.
     public static readonly DATE_TYPE: number = 14
+    // DECIMAL_TYPE The meta object id for the data type DecimalType.
+    public static readonly DECIMAL_TYPE: number = 22
     // DOUBLE_TYPE The meta object id for the data type DoubleType.
     public static readonly DOUBLE_TYPE: number = 11
     // ECHAR The meta object id for the data type EChar.
