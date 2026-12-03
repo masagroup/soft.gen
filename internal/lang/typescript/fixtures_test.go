@@ -71,7 +71,7 @@ func withV1DataConversions(fixtures ...fixture) []fixture {
 	for i, f := range fixtures {
 		dir := filepath.Join(suite.GoldenDir, f.Name)
 		_ = filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
-			if err != nil || d.IsDir() || !(strings.HasSuffix(path, "FactoryImpl.ts") || strings.HasSuffix(path, "FactoryImpl.test.ts")) {
+			if err != nil || d.IsDir() || !strings.HasSuffix(path, "FactoryImpl.ts") && !strings.HasSuffix(path, "FactoryImpl.test.ts") {
 				return nil
 			}
 			content, err := os.ReadFile(path)
