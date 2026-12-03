@@ -145,7 +145,9 @@ describe("PartImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getWhole())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, getReferencesPackage().getWhole(), null)
+        ).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setWhole(value)
         verify(mockResource.attached(o)).once()
@@ -173,9 +175,11 @@ describe("PartImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getReferencesPackage().getWhole())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ReferencesConstants.WHOLE__PARTS, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, ReferencesConstants.WHOLE__PARTS, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, null)).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, getReferencesPackage().getWhole(), null)
+        ).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setWhole(other)
         verify(mockResource.detached(o)).once()
@@ -250,12 +254,16 @@ describe("PartImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, getReferencesPackage().getWhole(), null)
+            ).thenReturn(null)
             o.eSetFromID(ReferencesConstants.PART__WHOLE, value)
             expect(o.eGetFromID(ReferencesConstants.PART__WHOLE, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, ReferencesConstants.WHOLE__PARTS, getReferencesPackage().getWhole(), null)
+            ).once()
         }
     })
 
@@ -309,7 +317,9 @@ describe("PartImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, ReferencesConstants.WHOLE__PARTS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, ReferencesConstants.WHOLE__PARTS, getReferencesPackage().getWhole(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ReferencesConstants.PART__WHOLE, null)
             expect(o.getWhole()).toBe(other)
         }

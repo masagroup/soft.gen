@@ -53,7 +53,9 @@ describe("EOperationImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getInheritancePackage().getHolder())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, InheritanceConstants.HOLDER__OPERATION, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, InheritanceConstants.HOLDER__OPERATION, getInheritancePackage().getHolder(), null)
+        ).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setHolder(value)
         verify(mockResource.attached(o)).once()
@@ -81,9 +83,11 @@ describe("EOperationImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getInheritancePackage().getHolder())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, InheritanceConstants.HOLDER__OPERATION, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, InheritanceConstants.HOLDER__OPERATION, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, InheritanceConstants.HOLDER__OPERATION, null)).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, InheritanceConstants.HOLDER__OPERATION, getInheritancePackage().getHolder(), null)
+        ).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setHolder(other)
         verify(mockResource.detached(o)).once()
@@ -172,12 +176,26 @@ describe("EOperationImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, InheritanceConstants.HOLDER__OPERATION, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(
+                    o,
+                    InheritanceConstants.HOLDER__OPERATION,
+                    getInheritancePackage().getHolder(),
+                    null
+                )
+            ).thenReturn(null)
             o.eSetFromID(InheritanceConstants.EOPERATION__HOLDER, value)
             expect(o.eGetFromID(InheritanceConstants.EOPERATION__HOLDER, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, InheritanceConstants.HOLDER__OPERATION, null)).once()
+            verify(
+                mockValue.eInverseAdd(
+                    o,
+                    InheritanceConstants.HOLDER__OPERATION,
+                    getInheritancePackage().getHolder(),
+                    null
+                )
+            ).once()
         }
         {
             const value = 45
@@ -232,7 +250,14 @@ describe("EOperationImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, InheritanceConstants.HOLDER__OPERATION, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(
+                    o,
+                    InheritanceConstants.HOLDER__OPERATION,
+                    getInheritancePackage().getHolder(),
+                    null
+                )
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, InheritanceConstants.EOPERATION__HOLDER, null)
             expect(o.getHolder()).toBe(other)
         }

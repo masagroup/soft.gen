@@ -49,7 +49,8 @@ export class PartStruct extends ecore.EObjectImpl implements IPart {
             if (ecore.isEObjectInternal(newOwner)) {
                 notifications = newOwner.eInverseAdd(
                     this,
-                    newOwner.eClass().getFeatureID(getINamingMeta().getItem_Parts()),
+                    NamingValues.ITEM__PARTS,
+                    getINamingMeta().getItem(),
                     notifications
                 )
             }

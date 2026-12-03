@@ -298,7 +298,7 @@ describe("HolderImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, anything())
+                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, null, anything())
             ).thenReturn(null)
 
             // set list with new contents
@@ -309,7 +309,7 @@ describe("HolderImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             verify(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, anything())
+                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, null, anything())
             ).once()
         }
 
@@ -445,7 +445,7 @@ describe("HolderImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, anything())
+                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - LazyConstants.HOLDER__ITEMS, null, anything())
             ).thenReturn(null)
 
             o.getItems().add(value)

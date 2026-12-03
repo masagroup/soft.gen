@@ -57,12 +57,12 @@ expect(() => o.eSetFromID({{ .ID }}, null)).toThrow(Error)
     when(mockValue.eStaticClass()).thenReturn(null!)
     when(mockValue.eIsProxy()).thenReturn(false)
     when(mockValue.eResource()).thenReturn(null)
-    when(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
+    when(mockValue.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
     o.eSetFromID({{ .ID }}, value)
     expect(o.eGetFromID({{ .ID }}, false)).toBe(value)
     verify(mockValue.eIsProxy()).once()
     verify(mockValue.eResource()).once()
-    verify(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).once()
+    verify(mockValue.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).once()
 }
 {{- end }}
 
@@ -116,10 +116,10 @@ expect(() => o.eSetFromID({{ .ID }}, null)).toThrow(Error)
     {{ indent 1 (.TestValue "value") | trimLeft }}
     when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
     when(mockValue.eStaticClass()).thenReturn(null!)
-    when(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
+    when(mockValue.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
     o.eSetFromID({{ .ID }}, value)
     expect(o.eGetFromID({{ .ID }}, false)).toBe(value)
-    verify(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).once()
+    verify(mockValue.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).once()
 }
 {{- end }}
 
@@ -128,10 +128,10 @@ expect(() => o.eSetFromID({{ .ID }}, null)).toThrow(Error)
     {{ indent 1 (.TestValue "value") | trimLeft }}
     when(mockValue.eClass()).thenReturn(null!)
     when(mockValue.eStaticClass()).thenReturn(null!)
-    when(mockValue.eInverseAdd(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, anything())).thenReturn(null)
+    when(mockValue.eInverseAdd(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, null, anything())).thenReturn(null)
     o.eSetFromID({{ .ID }}, value)
     expect(o.eGetFromID({{ .ID }}, false)).toBe(value)
-    verify(mockValue.eInverseAdd(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, anything())).once()
+    verify(mockValue.eInverseAdd(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, null, anything())).once()
 }
 {{- end }}
 
@@ -241,9 +241,9 @@ test("eBasicInverseAdd", () => {
     when(mockOther.eIsProxy()).thenReturn(false)
     when(mockValue.eResource()).thenReturn(null)
 {{- if .IsContainment }}
-    when(mockValue.eInverseRemove(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, null)).thenReturn(null)
+    when(mockValue.eInverseRemove(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, null, null)).thenReturn(null)
 {{- else }}
-    when(mockValue.eInverseRemove(o, {{ .ReverseID }}, null)).thenReturn(null)
+    when(mockValue.eInverseRemove(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
 {{- end }}
     o.eBasicInverseAdd(other, {{ .ID }}, null)
     expect(o.{{ .GetCall }}).toBe(other)
@@ -267,10 +267,10 @@ test("eBasicInverseAdd", () => {
     when(mockOther.eIsProxy()).thenReturn(false)
 {{- end }}
 {{- if .IsContainment }}
-    when(mockValue.eInverseRemove(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, null)).thenReturn(null)
+    when(mockValue.eInverseRemove(o, {{ .Ecore "EOPPOSITE_FEATURE_BASE" }} - {{ .ID }}, null, null)).thenReturn(null)
 {{- else }}
     when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
-    when(mockValue.eInverseRemove(o, {{ .ReverseID }}, null)).thenReturn(null)
+    when(mockValue.eInverseRemove(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
 {{- end }}
     o.eBasicInverseAdd(other, {{ .ID }}, null)
     expect(o.{{ .GetCall }}).toBe(other)

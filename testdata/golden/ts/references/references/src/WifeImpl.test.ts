@@ -75,7 +75,9 @@ describe("WifeImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__FRIENDS, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__FRIENDS, getReferencesPackage().getHusband(), null)
+        ).thenReturn(null)
         o.setFriend(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -94,8 +96,12 @@ describe("WifeImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ReferencesConstants.HUSBAND__FRIENDS, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, ReferencesConstants.HUSBAND__FRIENDS, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(o, ReferencesConstants.HUSBAND__FRIENDS, getReferencesPackage().getHusband(), null)
+        ).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, ReferencesConstants.HUSBAND__FRIENDS, getReferencesPackage().getHusband(), null)
+        ).thenReturn(null)
         o.setFriend(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -189,7 +195,9 @@ describe("WifeImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, getReferencesPackage().getHusband(), null)
+        ).thenReturn(null)
         o.setHusband(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -208,8 +216,12 @@ describe("WifeImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ReferencesConstants.HUSBAND__WIFE, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(o, ReferencesConstants.HUSBAND__WIFE, getReferencesPackage().getHusband(), null)
+        ).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, getReferencesPackage().getHusband(), null)
+        ).thenReturn(null)
         o.setHusband(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -265,20 +277,38 @@ describe("WifeImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__FRIENDS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(
+                    o,
+                    ReferencesConstants.HUSBAND__FRIENDS,
+                    getReferencesPackage().getHusband(),
+                    null
+                )
+            ).thenReturn(null)
             o.eSetFromID(ReferencesConstants.WIFE__FRIEND, value)
             expect(o.eGetFromID(ReferencesConstants.WIFE__FRIEND, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__FRIENDS, null)).once()
+            verify(
+                mockValue.eInverseAdd(
+                    o,
+                    ReferencesConstants.HUSBAND__FRIENDS,
+                    getReferencesPackage().getHusband(),
+                    null
+                )
+            ).once()
         }
         {
             const mockValue = mock<HusbandInternal>()
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, getReferencesPackage().getHusband(), null)
+            ).thenReturn(null)
             o.eSetFromID(ReferencesConstants.WIFE__HUSBAND, value)
             expect(o.eGetFromID(ReferencesConstants.WIFE__HUSBAND, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, ReferencesConstants.HUSBAND__WIFE, getReferencesPackage().getHusband(), null)
+            ).once()
         }
     })
 
@@ -325,7 +355,14 @@ describe("WifeImpl", () => {
             const other = instance(mockOther)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
-            when(mockValue.eInverseRemove(o, ReferencesConstants.HUSBAND__FRIENDS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(
+                    o,
+                    ReferencesConstants.HUSBAND__FRIENDS,
+                    getReferencesPackage().getHusband(),
+                    null
+                )
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ReferencesConstants.WIFE__FRIEND, null)
             expect(o.getFriend()).toBe(other)
         }
@@ -343,7 +380,14 @@ describe("WifeImpl", () => {
             const other = instance(mockOther)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eClass()).thenReturn(getReferencesPackage().getHusband())
-            when(mockValue.eInverseRemove(o, ReferencesConstants.HUSBAND__WIFE, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(
+                    o,
+                    ReferencesConstants.HUSBAND__WIFE,
+                    getReferencesPackage().getHusband(),
+                    null
+                )
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ReferencesConstants.WIFE__HUSBAND, null)
             expect(o.getHusband()).toBe(other)
         }

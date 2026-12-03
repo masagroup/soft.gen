@@ -126,7 +126,14 @@ describe("HolderImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getInheritancePackage().getEOperation())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(
+                o,
+                InheritanceConstants.EOPERATION__HOLDER,
+                getInheritancePackage().getEOperation(),
+                null
+            )
+        ).thenReturn(null)
         o.setOperation(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -145,8 +152,22 @@ describe("HolderImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getInheritancePackage().getEOperation())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(
+                o,
+                InheritanceConstants.EOPERATION__HOLDER,
+                getInheritancePackage().getEOperation(),
+                null
+            )
+        ).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(
+                o,
+                InheritanceConstants.EOPERATION__HOLDER,
+                getInheritancePackage().getEOperation(),
+                null
+            )
+        ).thenReturn(null)
         o.setOperation(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -281,7 +302,7 @@ describe("HolderImpl", () => {
             const l = new ecore.ImmutableEList<EAttribute>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(InheritanceConstants.HOLDER__ATTRIBUTES, l)
@@ -290,7 +311,7 @@ describe("HolderImpl", () => {
             expect(o.getAttributes().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, anything())).once()
+            verify(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, null, anything())).once()
         }
 
         {
@@ -300,7 +321,7 @@ describe("HolderImpl", () => {
             const l = new ecore.ImmutableEList<EClass>([value])
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, null, anything())).thenReturn(null)
 
             // set list with new contents
             o.eSetFromID(InheritanceConstants.HOLDER__CLASSES, l)
@@ -309,7 +330,7 @@ describe("HolderImpl", () => {
             expect(o.getClasses().get(0)).toBe(value)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            verify(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, anything())).once()
+            verify(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, null, anything())).once()
         }
 
         {
@@ -323,10 +344,24 @@ describe("HolderImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getInheritancePackage().getEOperation())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(
+                    o,
+                    InheritanceConstants.EOPERATION__HOLDER,
+                    getInheritancePackage().getEOperation(),
+                    null
+                )
+            ).thenReturn(null)
             o.eSetFromID(InheritanceConstants.HOLDER__OPERATION, value)
             expect(o.eGetFromID(InheritanceConstants.HOLDER__OPERATION, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, InheritanceConstants.EOPERATION__HOLDER, null)).once()
+            verify(
+                mockValue.eInverseAdd(
+                    o,
+                    InheritanceConstants.EOPERATION__HOLDER,
+                    getInheritancePackage().getEOperation(),
+                    null
+                )
+            ).once()
         }
         {
             const mockValue = mock<EObjectInternal>()
@@ -410,7 +445,12 @@ describe("HolderImpl", () => {
             const mockOther = mock<EOperationInternal>()
             const other = instance(mockOther)
             when(
-                mockValue.eInverseRemove(o, ecore.EOPPOSITE_FEATURE_BASE - InheritanceConstants.HOLDER__OPERATION, null)
+                mockValue.eInverseRemove(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - InheritanceConstants.HOLDER__OPERATION,
+                    null,
+                    null
+                )
             ).thenReturn(null)
             o.eBasicInverseAdd(other, InheritanceConstants.HOLDER__OPERATION, null)
             expect(o.getOperation()).toBe(other)
@@ -432,7 +472,7 @@ describe("HolderImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, InheritanceConstants.EATTRIBUTE__HOLDER, null, anything())).thenReturn(null)
 
             o.getAttributes().add(value)
 
@@ -448,7 +488,7 @@ describe("HolderImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, anything())).thenReturn(null)
+            when(mockValue.eInverseAdd(o, InheritanceConstants.ECLASS__HOLDER, null, anything())).thenReturn(null)
 
             o.getClasses().add(value)
 

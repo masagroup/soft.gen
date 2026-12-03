@@ -194,11 +194,13 @@ func (attributesFactoryImpl *attributesFactoryImpl) ConvertToString(eDataType ec
 	}
 }
 func (attributesFactoryImpl *attributesFactoryImpl) createBoolTypeFromString(eDataType ecore.EDataType, literalValue string) any {
-	value, err := strconv.ParseBool(literalValue)
-	if err != nil {
-		panic(fmt.Errorf("the value '%v' is not a valid literal of 'BoolType': %w", literalValue, err))
+	switch {
+	case strings.EqualFold(literalValue, "true"):
+		return true
+	case strings.EqualFold(literalValue, "false"):
+		return false
 	}
-	return value
+	panic(fmt.Errorf("the value '%v' is not a valid literal of 'BoolType': expecting true or false", literalValue))
 }
 
 func (attributesFactoryImpl *attributesFactoryImpl) convertBoolTypeToString(eDataType ecore.EDataType, instanceValue any) string {

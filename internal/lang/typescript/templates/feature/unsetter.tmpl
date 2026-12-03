@@ -30,7 +30,7 @@ if (this.{{ .Var }} != null) {
 if (this.{{ .Var }} != null) {
     let notifications: {{ .Ecore "ENotificationChain" }} | null = null
     if ({{ .Ecore "isEObjectInternal" }}(this.{{ .Var }})) {
-        notifications = this.{{ .Var }}.eInverseRemove(this, {{ .InverseThis }}, notifications)
+        notifications = this.{{ .Var }}.eInverseRemove(this, {{ .Inverse }}, notifications)
     }
     notifications = this.{{ .BasicUnsetter }}(notifications)
     if (notifications != null) {

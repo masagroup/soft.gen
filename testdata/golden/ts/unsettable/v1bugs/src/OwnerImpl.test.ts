@@ -193,7 +193,9 @@ describe("OwnerImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getV1bugsPackage().getPartner())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, getV1bugsPackage().getPartner(), null)
+        ).thenReturn(null)
         o.setPartner(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -212,8 +214,12 @@ describe("OwnerImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getV1bugsPackage().getPartner())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, V1bugsConstants.PARTNER__OWNER, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(o, V1bugsConstants.PARTNER__OWNER, getV1bugsPackage().getPartner(), null)
+        ).thenReturn(null)
+        when(
+            mockOther.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, getV1bugsPackage().getPartner(), null)
+        ).thenReturn(null)
         o.setPartner(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -336,12 +342,22 @@ describe("OwnerImpl", () => {
             when(mockValue.eClass()).thenReturn(null!)
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL,
+                    null,
+                    anything()
+                )
             ).thenReturn(null)
             o.eSetFromID(V1bugsConstants.OWNER__OPTIONAL, value)
             expect(o.eGetFromID(V1bugsConstants.OWNER__OPTIONAL, false)).toBe(value)
             verify(
-                mockValue.eInverseAdd(o, ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL, anything())
+                mockValue.eInverseAdd(
+                    o,
+                    ecore.EOPPOSITE_FEATURE_BASE - V1bugsConstants.OWNER__OPTIONAL,
+                    null,
+                    anything()
+                )
             ).once()
         }
         {
@@ -349,10 +365,14 @@ describe("OwnerImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getV1bugsPackage().getPartner())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, getV1bugsPackage().getPartner(), null)
+            ).thenReturn(null)
             o.eSetFromID(V1bugsConstants.OWNER__PARTNER, value)
             expect(o.eGetFromID(V1bugsConstants.OWNER__PARTNER, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, V1bugsConstants.PARTNER__OWNER, getV1bugsPackage().getPartner(), null)
+            ).once()
         }
         {
             const value = null
@@ -414,7 +434,9 @@ describe("OwnerImpl", () => {
             const other = instance(mockOther)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eClass()).thenReturn(getV1bugsPackage().getPartner())
-            when(mockValue.eInverseRemove(o, V1bugsConstants.PARTNER__OWNER, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, V1bugsConstants.PARTNER__OWNER, getV1bugsPackage().getPartner(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, V1bugsConstants.OWNER__PARTNER, null)
             expect(o.getPartner()).toBe(other)
         }

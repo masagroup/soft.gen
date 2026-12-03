@@ -194,7 +194,7 @@ describe("ProductImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getShopPackage().getShop())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
+        when(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, getShopPackage().getShop(), null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setShop(value)
         verify(mockResource.attached(o)).once()
@@ -222,9 +222,9 @@ describe("ProductImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getShopPackage().getShop())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, ShopConstants.SHOP__PRODUCTS, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
+        when(mockOther.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, getShopPackage().getShop(), null)).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setShop(other)
         verify(mockResource.detached(o)).once()
@@ -351,12 +351,14 @@ describe("ProductImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
+            when(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, getShopPackage().getShop(), null)).thenReturn(
+                null
+            )
             o.eSetFromID(ShopConstants.PRODUCT__SHOP, value)
             expect(o.eGetFromID(ShopConstants.PRODUCT__SHOP, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, null)).once()
+            verify(mockValue.eInverseAdd(o, ShopConstants.SHOP__PRODUCTS, getShopPackage().getShop(), null)).once()
         }
     })
 
@@ -431,7 +433,9 @@ describe("ProductImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, ShopConstants.SHOP__PRODUCTS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, ShopConstants.SHOP__PRODUCTS, getShopPackage().getShop(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ShopConstants.PRODUCT__SHOP, null)
             expect(o.getShop()).toBe(other)
         }

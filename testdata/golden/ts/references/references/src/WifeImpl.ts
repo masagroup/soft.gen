@@ -80,14 +80,16 @@ export class WifeImpl extends ecore.EObjectImpl implements Wife {
             if (ecore.isEObjectInternal(oldFriend)) {
                 notifications = oldFriend.eInverseRemove(
                     this,
-                    oldFriend.eClass().getFeatureID(getReferencesPackage().getHusband_Friends()),
+                    ReferencesConstants.HUSBAND__FRIENDS,
+                    getReferencesPackage().getHusband(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newFriend)) {
                 notifications = newFriend.eInverseAdd(
                     this,
-                    newFriend.eClass().getFeatureID(getReferencesPackage().getHusband_Friends()),
+                    ReferencesConstants.HUSBAND__FRIENDS,
+                    getReferencesPackage().getHusband(),
                     notifications
                 )
             }
@@ -178,14 +180,16 @@ export class WifeImpl extends ecore.EObjectImpl implements Wife {
             if (ecore.isEObjectInternal(oldHusband)) {
                 notifications = oldHusband.eInverseRemove(
                     this,
-                    oldHusband.eClass().getFeatureID(getReferencesPackage().getHusband_Wife()),
+                    ReferencesConstants.HUSBAND__WIFE,
+                    getReferencesPackage().getHusband(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newHusband)) {
                 notifications = newHusband.eInverseAdd(
                     this,
-                    newHusband.eClass().getFeatureID(getReferencesPackage().getHusband_Wife()),
+                    ReferencesConstants.HUSBAND__WIFE,
+                    getReferencesPackage().getHusband(),
                     notifications
                 )
             }
@@ -309,7 +313,8 @@ export class WifeImpl extends ecore.EObjectImpl implements Wife {
                 if (ecore.isEObjectInternal(friend)) {
                     msgs = friend.eInverseRemove(
                         this,
-                        friend.eClass().getFeatureID(getReferencesPackage().getHusband_Friends()),
+                        ReferencesConstants.HUSBAND__FRIENDS,
+                        getReferencesPackage().getHusband(),
                         msgs
                     )
                 }
@@ -321,7 +326,8 @@ export class WifeImpl extends ecore.EObjectImpl implements Wife {
                 if (ecore.isEObjectInternal(husband)) {
                     msgs = husband.eInverseRemove(
                         this,
-                        husband.eClass().getFeatureID(getReferencesPackage().getHusband_Wife()),
+                        ReferencesConstants.HUSBAND__WIFE,
+                        getReferencesPackage().getHusband(),
                         msgs
                     )
                 }

@@ -169,14 +169,16 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
             if (ecore.isEObjectInternal(oldFixed)) {
                 notifications = oldFixed.eInverseRemove(
                     this,
-                    oldFixed.eClass().getFeatureID(getReferencesPackage().getFixed_Owner()),
+                    ReferencesConstants.FIXED__OWNER,
+                    getReferencesPackage().getFixed(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newFixed)) {
                 notifications = newFixed.eInverseAdd(
                     this,
-                    newFixed.eClass().getFeatureID(getReferencesPackage().getFixed_Owner()),
+                    ReferencesConstants.FIXED__OWNER,
+                    getReferencesPackage().getFixed(),
                     notifications
                 )
             }
@@ -330,6 +332,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                 notifications = oldOptional.eInverseRemove(
                     this,
                     ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL,
+                    null,
                     notifications
                 )
             }
@@ -337,6 +340,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                 notifications = newOptional.eInverseAdd(
                     this,
                     ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__OPTIONAL,
+                    null,
                     notifications
                 )
             }
@@ -650,6 +654,7 @@ export class RootImpl extends ecore.EObjectImpl implements Root {
                     msgs = fixed.eInverseRemove(
                         this,
                         ecore.EOPPOSITE_FEATURE_BASE - ReferencesConstants.ROOT__FIXED,
+                        null,
                         msgs
                     )
                 }

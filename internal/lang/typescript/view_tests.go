@@ -492,7 +492,7 @@ func (t testView) inverseAddID() string {
 func (t testView) AddedExpectations() string {
 	lines := []string{"when(mockValue.eClass()).thenReturn(null!)", "when(mockValue.eStaticClass()).thenReturn(null!)"}
 	if id := t.inverseAddID(); id != "" {
-		lines = append(lines, "when(mockValue.eInverseAdd(o, "+id+", anything())).thenReturn(null)")
+		lines = append(lines, "when(mockValue.eInverseAdd(o, "+id+", null, anything())).thenReturn(null)")
 	}
 	// v1 leaves a blank line after them
 	return strings.Join(lines, "\n") + "\n"
@@ -504,7 +504,7 @@ func (t testView) AddedExpectations() string {
 func (t testView) AddedVerifications() string {
 	lines := []string{"when(mockValue.eClass()).thenReturn(null!)", "when(mockValue.eStaticClass()).thenReturn(null!)"}
 	if id := t.inverseAddID(); id != "" {
-		lines = append(lines, "verify(mockValue.eInverseAdd(o, "+id+", anything())).once()")
+		lines = append(lines, "verify(mockValue.eInverseAdd(o, "+id+", null, anything())).once()")
 	}
 	return strings.Join(lines, "\n")
 }

@@ -19,6 +19,9 @@ type packageImplView struct {
 	// factory created by getInstance; EcoreFactory the type of the ecore
 	// factory and GetEcoreFactory its getter.
 	Factory, Instance, EcoreFactory, GetEcoreFactory string
+	// Ready is the call telling that the ecore package is built, made by its
+	// getInstance; "" for another package.
+	Ready string
 	// Constants is the class of the constants.
 	Constants string
 	// Lines are the statements of a method, built in Go ("" is a blank line).
@@ -91,6 +94,9 @@ func (g *gen) packageImplementationFile(p ecore.EPackage) engine.File {
 		instance.Factory = s.qualify(g.interfaceIdentifier(p, g.factoryName(p)))
 	}
 	instance.GetEcoreFactory = s.qualify(g.ecoreIdentifier("getEcoreFactory")) + "()"
+	if g.m.IsEcore(p) {
+		instance.Ready = s.qualify(g.ecoreIdentifier("setEcorePackageReady")) + "()"
+	}
 	view.add("package/impl.instance", instance)
 	view.add("package/impl.initialize", instance)
 

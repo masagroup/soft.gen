@@ -54,7 +54,9 @@ describe("OrderImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getShopPackage().getCustomer())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
+        when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, getShopPackage().getCustomer(), null)).thenReturn(
+            null
+        )
         when(mockValue.eResource()).thenReturn(resource)
         o.setCustomer(value)
         verify(mockResource.attached(o)).once()
@@ -82,9 +84,11 @@ describe("OrderImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getShopPackage().getCustomer())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__ORDERS, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
+        when(mockOther.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, getShopPackage().getCustomer(), null)).thenReturn(
+            null
+        )
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setCustomer(other)
         verify(mockResource.detached(o)).once()
@@ -185,12 +189,16 @@ describe("OrderImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, getShopPackage().getCustomer(), null)
+            ).thenReturn(null)
             o.eSetFromID(ShopConstants.ORDER__CUSTOMER, value)
             expect(o.eGetFromID(ShopConstants.ORDER__CUSTOMER, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, null)).once()
+            verify(
+                mockValue.eInverseAdd(o, ShopConstants.CUSTOMER__ORDERS, getShopPackage().getCustomer(), null)
+            ).once()
         }
         {
             const value = new Date()
@@ -270,7 +278,9 @@ describe("OrderImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__ORDERS, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, ShopConstants.CUSTOMER__ORDERS, getShopPackage().getCustomer(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, ShopConstants.ORDER__CUSTOMER, null)
             expect(o.getCustomer()).toBe(other)
         }

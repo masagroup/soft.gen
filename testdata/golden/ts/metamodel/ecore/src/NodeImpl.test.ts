@@ -90,7 +90,7 @@ describe("NodeImpl", () => {
         // set value
         when(mockValue.eClass()).thenReturn(getEcorePackage().getTree())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
+        when(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, getEcorePackage().getTree(), null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
         o.setParent(value)
         verify(mockResource.attached(o)).once()
@@ -118,9 +118,9 @@ describe("NodeImpl", () => {
         when(mockValue.eStaticClass()).thenReturn(null!)
         when(mockOther.eClass()).thenReturn(getEcorePackage().getTree())
         when(mockOther.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
+        when(mockValue.eInverseRemove(o, EcoreConstants.TREE__NODES, null, null)).thenReturn(null)
         when(mockValue.eResource()).thenReturn(resource)
-        when(mockOther.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
+        when(mockOther.eInverseAdd(o, EcoreConstants.TREE__NODES, getEcorePackage().getTree(), null)).thenReturn(null)
         when(mockOther.eResource()).thenReturn(otherResource)
         o.setParent(other)
         verify(mockResource.detached(o)).once()
@@ -192,12 +192,14 @@ describe("NodeImpl", () => {
             when(mockValue.eStaticClass()).thenReturn(null!)
             when(mockValue.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
+            when(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, getEcorePackage().getTree(), null)).thenReturn(
+                null
+            )
             o.eSetFromID(EcoreConstants.NODE__PARENT, value)
             expect(o.eGetFromID(EcoreConstants.NODE__PARENT, false)).toBe(value)
             verify(mockValue.eIsProxy()).once()
             verify(mockValue.eResource()).once()
-            verify(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, null)).once()
+            verify(mockValue.eInverseAdd(o, EcoreConstants.TREE__NODES, getEcorePackage().getTree(), null)).once()
         }
     })
 
@@ -253,7 +255,9 @@ describe("NodeImpl", () => {
             when(mockOther.eResource()).thenReturn(null)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eResource()).thenReturn(null)
-            when(mockValue.eInverseRemove(o, EcoreConstants.TREE__NODES, null)).thenReturn(null)
+            when(mockValue.eInverseRemove(o, EcoreConstants.TREE__NODES, getEcorePackage().getTree(), null)).thenReturn(
+                null
+            )
             o.eBasicInverseAdd(other, EcoreConstants.NODE__PARENT, null)
             expect(o.getParent()).toBe(other)
         }

@@ -48,7 +48,8 @@ export class EOperationImpl extends ecore.EObjectImpl implements EOperation {
             if (ecore.isEObjectInternal(newHolder)) {
                 notifications = newHolder.eInverseAdd(
                     this,
-                    newHolder.eClass().getFeatureID(getInheritancePackage().getHolder_Operation()),
+                    InheritanceConstants.HOLDER__OPERATION,
+                    getInheritancePackage().getHolder(),
                     notifications
                 )
             }

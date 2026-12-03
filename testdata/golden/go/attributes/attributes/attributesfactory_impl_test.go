@@ -67,7 +67,11 @@ func TestFactoryConvert(t *testing.T) {
 		mockEDataType.EXPECT().GetClassifierID().Return(BOOL_TYPE)
 		assert.Equal(t, true, factory.CreateFromString(mockEDataType, "true"))
 		assert.Equal(t, false, factory.CreateFromString(mockEDataType, "false"))
+		assert.Equal(t, true, factory.CreateFromString(mockEDataType, "tRuE"))
+		assert.Equal(t, false, factory.CreateFromString(mockEDataType, "FALSE"))
 		assert.Panics(t, func() { factory.CreateFromString(mockEDataType, "") })
+		assert.Panics(t, func() { factory.CreateFromString(mockEDataType, "1") })
+		assert.Panics(t, func() { factory.CreateFromString(mockEDataType, "t") })
 		mockEDataType.AssertExpectations(t)
 	}
 	{

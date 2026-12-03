@@ -170,14 +170,16 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
             if (ecore.isEObjectInternal(oldOperation)) {
                 notifications = oldOperation.eInverseRemove(
                     this,
-                    oldOperation.eClass().getFeatureID(getInheritancePackage().getEOperation_Holder()),
+                    InheritanceConstants.EOPERATION__HOLDER,
+                    getInheritancePackage().getEOperation(),
                     notifications
                 )
             }
             if (ecore.isEObjectInternal(newOperation)) {
                 notifications = newOperation.eInverseAdd(
                     this,
-                    newOperation.eClass().getFeatureID(getInheritancePackage().getEOperation_Holder()),
+                    InheritanceConstants.EOPERATION__HOLDER,
+                    getInheritancePackage().getEOperation(),
                     notifications
                 )
             }
@@ -421,6 +423,7 @@ export class HolderImpl extends ecore.EObjectImpl implements Holder {
                     msgs = operation.eInverseRemove(
                         this,
                         ecore.EOPPOSITE_FEATURE_BASE - InheritanceConstants.HOLDER__OPERATION,
+                        null,
                         msgs
                     )
                 }

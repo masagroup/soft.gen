@@ -82,7 +82,8 @@ export class OrderImpl extends ecore.EObjectImpl implements Order {
             if (ecore.isEObjectInternal(newCustomer)) {
                 notifications = newCustomer.eInverseAdd(
                     this,
-                    newCustomer.eClass().getFeatureID(getShopPackage().getCustomer_Orders()),
+                    ShopConstants.CUSTOMER__ORDERS,
+                    getShopPackage().getCustomer(),
                     notifications
                 )
             }

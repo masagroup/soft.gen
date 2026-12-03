@@ -255,14 +255,16 @@ export class CustomerImpl extends core.EObjectImpl implements Customer {
             if (core.isEObjectInternal(oldReferrer)) {
                 notifications = oldReferrer.eInverseRemove(
                     this,
-                    oldReferrer.eClass().getFeatureID(getShopPackage().getCustomer_Referrals()),
+                    ShopConstants.CUSTOMER__REFERRALS,
+                    getShopPackage().getCustomer(),
                     notifications
                 )
             }
             if (core.isEObjectInternal(newReferrer)) {
                 notifications = newReferrer.eInverseAdd(
                     this,
-                    newReferrer.eClass().getFeatureID(getShopPackage().getCustomer_Referrals()),
+                    ShopConstants.CUSTOMER__REFERRALS,
+                    getShopPackage().getCustomer(),
                     notifications
                 )
             }
@@ -457,7 +459,8 @@ export class CustomerImpl extends core.EObjectImpl implements Customer {
                 if (core.isEObjectInternal(referrer)) {
                     msgs = referrer.eInverseRemove(
                         this,
-                        referrer.eClass().getFeatureID(getShopPackage().getCustomer_Referrals()),
+                        ShopConstants.CUSTOMER__REFERRALS,
+                        getShopPackage().getCustomer(),
                         msgs
                     )
                 }

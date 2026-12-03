@@ -49,7 +49,7 @@ return this.eBasicSetContainer(otherEnd, {{ .ID }}, msgs)
 let msgs = notifications
 const {{ .Local }} = this.{{ .Value }}
 if ({{ .Ecore "isEObjectInternal" }}({{ .Local }})) {
-    msgs = {{ .Local }}.eInverseRemove(this, {{ .InverseRemoveOf .Local }}, msgs)
+    msgs = {{ .Local }}.eInverseRemove(this, {{ .InverseRemove }}, msgs)
 }
 return this.{{ .SetterBasic }}(otherEnd as {{ .Type }}, msgs)
 {{- end }}

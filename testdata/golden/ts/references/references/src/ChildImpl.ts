@@ -45,7 +45,8 @@ export class ChildImpl extends ecore.EObjectImpl implements Child {
             if (ecore.isEObjectInternal(newParent)) {
                 notifications = newParent.eInverseAdd(
                     this,
-                    newParent.eClass().getFeatureID(getReferencesPackage().getRoot_Children()),
+                    ReferencesConstants.ROOT__CHILDREN,
+                    getReferencesPackage().getRoot(),
                     notifications
                 )
             }

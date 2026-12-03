@@ -75,7 +75,9 @@ describe("PartnerImpl", () => {
         const value = instance(mockValue)
         when(mockValue.eClass()).thenReturn(getV1bugsPackage().getOwner())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, null)).thenReturn(null)
+        when(mockValue.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, getV1bugsPackage().getOwner(), null)).thenReturn(
+            null
+        )
         o.setOwner(value)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -94,8 +96,12 @@ describe("PartnerImpl", () => {
         when(mockOther.eStaticClass()).thenReturn(null!)
         when(mockValue.eClass()).thenReturn(getV1bugsPackage().getOwner())
         when(mockValue.eStaticClass()).thenReturn(null!)
-        when(mockValue.eInverseRemove(o, V1bugsConstants.OWNER__PARTNER, null)).thenReturn(null)
-        when(mockOther.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, null)).thenReturn(null)
+        when(
+            mockValue.eInverseRemove(o, V1bugsConstants.OWNER__PARTNER, getV1bugsPackage().getOwner(), null)
+        ).thenReturn(null)
+        when(mockOther.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, getV1bugsPackage().getOwner(), null)).thenReturn(
+            null
+        )
         o.setOwner(other)
         verify(mockAdapter.notifyChanged(anything())).once()
         {
@@ -150,10 +156,12 @@ describe("PartnerImpl", () => {
             const value = instance(mockValue)
             when(mockValue.eClass()).thenReturn(getV1bugsPackage().getOwner())
             when(mockValue.eStaticClass()).thenReturn(null!)
-            when(mockValue.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, null)).thenReturn(null)
+            when(
+                mockValue.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, getV1bugsPackage().getOwner(), null)
+            ).thenReturn(null)
             o.eSetFromID(V1bugsConstants.PARTNER__OWNER, value)
             expect(o.eGetFromID(V1bugsConstants.PARTNER__OWNER, false)).toBe(value)
-            verify(mockValue.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, null)).once()
+            verify(mockValue.eInverseAdd(o, V1bugsConstants.OWNER__PARTNER, getV1bugsPackage().getOwner(), null)).once()
         }
     })
 
@@ -195,7 +203,9 @@ describe("PartnerImpl", () => {
             const other = instance(mockOther)
             when(mockOther.eIsProxy()).thenReturn(false)
             when(mockValue.eClass()).thenReturn(getV1bugsPackage().getOwner())
-            when(mockValue.eInverseRemove(o, V1bugsConstants.OWNER__PARTNER, null)).thenReturn(null)
+            when(
+                mockValue.eInverseRemove(o, V1bugsConstants.OWNER__PARTNER, getV1bugsPackage().getOwner(), null)
+            ).thenReturn(null)
             o.eBasicInverseAdd(other, V1bugsConstants.PARTNER__OWNER, null)
             expect(o.getOwner()).toBe(other)
         }

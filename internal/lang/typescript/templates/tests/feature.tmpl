@@ -131,7 +131,7 @@ o.eAdapters().add(adapter)
 // set value
 when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
 when(mockValue.eStaticClass()).thenReturn(null!)
-when(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
+when(mockValue.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
 when(mockValue.eResource()).thenReturn(resource)
 o.{{ .SetCall "value" }}
 verify(mockResource.attached(o)).once()
@@ -158,9 +158,9 @@ when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
 when(mockValue.eStaticClass()).thenReturn(null!)
 when(mockOther.eClass()).thenReturn({{ .ReverseClass }})
 when(mockOther.eStaticClass()).thenReturn(null!)
-when(mockValue.eInverseRemove(o, {{ .ReverseID }}, null)).thenReturn(null)
+when(mockValue.eInverseRemove(o, {{ .ReverseID }}, null, null)).thenReturn(null)
 when(mockValue.eResource()).thenReturn(resource)
-when(mockOther.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
+when(mockOther.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
 when(mockOther.eResource()).thenReturn(otherResource)
 o.{{ .SetCall "other" }}
 verify(mockResource.detached(o)).once()
@@ -186,7 +186,7 @@ o.eAdapters().add(adapter)
 {{ .TestValue "value" }}
 when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
 when(mockValue.eStaticClass()).thenReturn(null!)
-when(mockValue.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
+when(mockValue.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
 o.{{ .SetCall "value" }}
 verify(mockAdapter.notifyChanged(anything())).once()
 {
@@ -204,8 +204,8 @@ when(mockOther.eClass()).thenReturn({{ .ReverseClass }})
 when(mockOther.eStaticClass()).thenReturn(null!)
 when(mockValue.eClass()).thenReturn({{ .ReverseClass }})
 when(mockValue.eStaticClass()).thenReturn(null!)
-when(mockValue.eInverseRemove(o, {{ .ReverseID }}, null)).thenReturn(null)
-when(mockOther.eInverseAdd(o, {{ .ReverseID }}, null)).thenReturn(null)
+when(mockValue.eInverseRemove(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
+when(mockOther.eInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, null)).thenReturn(null)
 o.{{ .SetCall "other" }}
 verify(mockAdapter.notifyChanged(anything())).once()
 {
