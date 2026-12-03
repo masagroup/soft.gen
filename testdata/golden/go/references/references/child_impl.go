@@ -59,6 +59,9 @@ func (c *childImpl) GetParent() Root {
 // SetParent set the value of parent
 func (c *childImpl) SetParent(newParent Root) {
 	if newParent != c.EInternalContainer() || (newParent != nil && c.EContainerFeatureID() != CHILD__PARENT) {
+		if ecore.IsAncestor(c.AsEObject(), newParent) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications ecore.ENotificationChain
 		if c.EInternalContainer() != nil {
 			notifications = c.EBasicRemoveFromContainer(notifications)

@@ -83,6 +83,9 @@ func (o *ownedEntryImpl) GetTypedHolder() Holder {
 // SetTypedHolder set the value of holder
 func (o *ownedEntryImpl) SetTypedHolder(newHolder Holder) {
 	if newHolder != o.EInternalContainer() || (newHolder != nil && o.EContainerFeatureID() != OWNED_ENTRY__HOLDER) {
+		if ecore.IsAncestor(o.AsEObject(), newHolder) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications ecore.ENotificationChain
 		if o.EInternalContainer() != nil {
 			notifications = o.EBasicRemoveFromContainer(notifications)

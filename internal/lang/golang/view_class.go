@@ -67,6 +67,8 @@ func (g *gen) interfaceFile(c ecore.EClass) []engine.File {
 type ecoreNames struct {
 	EObject, EClass, EList, EFactory, ENotificationChain, EObjectInternal, EObjectList, ENotifyingList string
 	NewNotificationByFeatureID, SET, UNSET, RESOLVE, NO_INDEX, EOPPOSITE_FEATURE_BASE                  string
+	// IsAncestor is the check of a container setter (EMF EcoreUtil.isAncestor).
+	IsAncestor string
 }
 
 // ecoreNames qualifies the ecore identifiers for the scope.
@@ -74,7 +76,7 @@ func (g *gen) ecoreNames(scope *fileScope) ecoreNames {
 	q := func(name string) string { return scope.qualify(g.qualifiedInterfaceIdentifier(g.m.Ecore(), name)) }
 	return ecoreNames{
 		EObject: q("EObject"), EClass: q("EClass"), EList: q("EList"), EFactory: q("EFactory"),
-		ENotificationChain: q("ENotificationChain"), EObjectInternal: q("EObjectInternal"),
+		ENotificationChain: q("ENotificationChain"), EObjectInternal: q("EObjectInternal"), IsAncestor: q("IsAncestor"),
 		EObjectList: q("EObjectList"), ENotifyingList: q("ENotifyingList"),
 		NewNotificationByFeatureID: q("NewNotificationByFeatureID"),
 		SET:                        q("SET"), UNSET: q("UNSET"), RESOLVE: q("RESOLVE"), NO_INDEX: q("NO_INDEX"),

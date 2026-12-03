@@ -90,6 +90,7 @@ func TestProductShopSet(t *testing.T) {
 	// set with the mock value
 	mockValue := NewMockShop(t)
 	mockResource := ecore.NewMockEResource(t)
+	mockValue.EXPECT().EContainer().Return(nil).Once()
 	mockValue.EXPECT().EInverseAdd(o, shop.SHOP__PRODUCTS, GetPackage().GetShop(), nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
 	mockResource.EXPECT().Attached(o).Once()
@@ -108,6 +109,7 @@ func TestProductShopSet(t *testing.T) {
 	mockValue.EXPECT().EClass().Return(GetPackage().GetShop()).Once()
 	mockValue.EXPECT().EInverseRemove(o, shop.SHOP__PRODUCTS, nil, nil).Return(nil).Once()
 	mockValue.EXPECT().EResource().Return(mockResource).Once()
+	mockValue2.EXPECT().EContainer().Return(nil).Once()
 	mockValue2.EXPECT().EInverseAdd(o, shop.SHOP__PRODUCTS, GetPackage().GetShop(), nil).Return(nil).Once()
 	mockValue2.EXPECT().EResource().Return(mockResource2).Once()
 	mockResource.EXPECT().Detached(o).Once()
@@ -115,6 +117,12 @@ func TestProductShopSet(t *testing.T) {
 	mockAdapter.EXPECT().NotifyChanged(mock.Anything).Once()
 	o.SetShop(mockValue2)
 	mock.AssertExpectationsForObjects(t, mockAdapter, mockValue, mockResource, mockValue2, mockResource2)
+
+	// one of the contents of the object as container: recursive containment, as EMF
+	mockValue3 := NewMockShop(t)
+	mockValue3.EXPECT().EContainer().Return(o.AsEObject()).Once()
+	assert.Panics(t, func() { o.SetShop(mockValue3) })
+	mock.AssertExpectationsForObjects(t, mockValue3)
 }
 
 func TestProductShopBasicSet(t *testing.T) {
@@ -155,6 +163,7 @@ func TestProductESetFromID(t *testing.T) {
 		mockValue := NewMockShop(t)
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EContainer().Return(nil).Once()
 		mockValue.EXPECT().EInverseAdd(o, shop.SHOP__PRODUCTS, GetPackage().GetShop(), nil).Return(nil).Once()
 		o.ESetFromID(shop.PRODUCT__SHOP, mockValue)
 		assert.Equal(t, mockValue, o.EGetFromID(shop.PRODUCT__SHOP, false))

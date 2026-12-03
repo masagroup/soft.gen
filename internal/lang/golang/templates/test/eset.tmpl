@@ -19,6 +19,7 @@ func Test{{ .Class }}ESetFromID(t *{{ .T }}) {
 		mockValue := {{ .TestValue }}
 		mockValue.EXPECT().EIsProxy().Return(false).Once()
 		mockValue.EXPECT().EResource().Return(nil).Once()
+		mockValue.EXPECT().EContainer().Return(nil).Once()
 		mockValue.EXPECT().EInverseAdd(o, {{ .ReverseID }}, {{ .ReverseClass }}, nil).Return(nil).Once()
 		o.ESetFromID({{ .ID }}, mockValue)
 		{{ .Assert }}Equal(t, mockValue, o.EGetFromID({{ .ID }}, false))

@@ -69,6 +69,9 @@ func (o *orderImpl) GetCustomer() shop.Customer {
 // SetCustomer set the value of customer
 func (o *orderImpl) SetCustomer(newCustomer shop.Customer) {
 	if newCustomer != o.EInternalContainer() || (newCustomer != nil && o.EContainerFeatureID() != shop.ORDER__CUSTOMER) {
+		if ecore.IsAncestor(o.AsEObject(), newCustomer) {
+			panic("recursive containment not allowed: the new container is contained by the object")
+		}
 		var notifications ecore.ENotificationChain
 		if o.EInternalContainer() != nil {
 			notifications = o.EBasicRemoveFromContainer(notifications)
