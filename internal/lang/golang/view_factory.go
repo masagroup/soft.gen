@@ -179,6 +179,11 @@ type conversionView struct {
 	GoType, Formatted string
 	// DecodeRune is utf8.DecodeRuneInString (kind char).
 	DecodeRune string
+	// TrimFunc is strings.TrimFunc when the creation ignores the whitespace
+	// around the literal: a float (kinds float64 and float32) but a big
+	// decimal, as EMF Double.valueOf and Float.valueOf trim it and new
+	// BigDecimal does not; empty otherwise.
+	TrimFunc string
 	// Time is time.Time and RFC3339Nano time.RFC3339Nano (kind time).
 	Time, RFC3339Nano string
 }
@@ -466,6 +471,9 @@ func (g *gen) conversionView(dt ecore.EDataType, scope *fileScope, view factoryI
 		c.Formatted = c.Format + "(float64(v), 'f', -1, 32)"
 		if c.Kind == "float64" {
 			c.Formatted = c.Format + "(v, 'f', -1, 64)"
+		}
+		if g.declaredInstanceTypeName(dt) != "java.math.BigDecimal" {
+			c.TrimFunc = scope.qualify("strings/strings.TrimFunc")
 		}
 	case "reflect":
 		c.Parse = scope.qualify("reflect/reflect.Ptr")

@@ -66,4 +66,5 @@
   <eClassifiers xsi:type="ecore:EDataType" name="Octet" instanceClassName="byte"/>
   <eClassifiers xsi:type="ecore:EDataType" name="Opaque" instanceClassName="java.lang.Object"
       serializable="false"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="DecimalType" instanceClassName="java.math.BigDecimal"/>
 </ecore:EPackage>

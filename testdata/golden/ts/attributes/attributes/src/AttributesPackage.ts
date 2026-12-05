@@ -67,6 +67,8 @@ export interface AttributesPackage extends ecore.EPackage {
     getClassType(): ecore.EDataType
     // Returns the meta object for the DateType
     getDateType(): ecore.EDataType
+    // Returns the meta object for the DecimalType
+    getDecimalType(): ecore.EDataType
     // Returns the meta object for the DoubleType
     getDoubleType(): ecore.EDataType
     // Returns the meta object for the EChar

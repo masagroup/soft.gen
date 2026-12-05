@@ -92,7 +92,7 @@ type dataTypeView struct {
 
 // dataTypeConversion is the conversion of the values of a data type that is
 // not an enum: its variant (string, boolean, integer, short, float, double,
-// byte, char, bytes, date or unknown), the functions of DataTypeConversions
+// decimal, byte, char, bytes, date or unknown), the functions of DataTypeConversions
 // converting it and the arguments of its creation after the literal and the
 // data type name. Its variant is the one of its instance type name as the
 // model declares it, else the one of its TypeScript type (a number is a
@@ -113,8 +113,11 @@ func (g *gen) dataTypeConversion(dt ecore.EDataType) (variant, fromString, toStr
 		variant = "short"
 	case "float", "java.lang.Float":
 		variant = "float"
-	case "double", "java.lang.Double", "java.math.BigDecimal":
+	case "double", "java.lang.Double":
 		variant = "double"
+	case "java.math.BigDecimal":
+		// a double, without the whitespace around it: new BigDecimal does not trim it
+		variant = "decimal"
 	case "byte", "java.lang.Byte":
 		variant = "byte"
 	case "char", "java.lang.Character":
@@ -150,6 +153,8 @@ func (g *gen) dataTypeConversion(dt ecore.EDataType) (variant, fromString, toStr
 		return variant, "floatFromString", "numberToString", ", true"
 	case "double":
 		return variant, "floatFromString", "numberToString", ""
+	case "decimal":
+		return variant, "decimalFromString", "numberToString", ""
 	}
 	return variant, variant + "FromString", variant + "ToString", ""
 }

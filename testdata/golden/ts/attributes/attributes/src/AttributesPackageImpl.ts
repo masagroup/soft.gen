@@ -23,6 +23,7 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
     private _charTypeType!: ecore.EDataType
     private _classTypeType!: ecore.EDataType
     private _dateTypeType!: ecore.EDataType
+    private _decimalTypeType!: ecore.EDataType
     private _doubleTypeType!: ecore.EDataType
     private _eCharType!: ecore.EDataType
     private _floatTypeType!: ecore.EDataType
@@ -136,6 +137,9 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
     getDateType(): ecore.EDataType {
         return this._dateTypeType
     }
+    getDecimalType(): ecore.EDataType {
+        return this._decimalTypeType
+    }
     getDoubleType(): ecore.EDataType {
         return this._doubleTypeType
     }
@@ -207,6 +211,10 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
         this._charTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.CHAR_TYPE)
         this._classTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.CLASS_TYPE)
         this._dateTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(this, AttributesConstants.DATE_TYPE)
+        this._decimalTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(
+            this,
+            AttributesConstants.DECIMAL_TYPE
+        )
         this._doubleTypeType = ecoreFactory.createEDataTypeFromContainerAndClassID(
             this,
             AttributesConstants.DOUBLE_TYPE
@@ -533,6 +541,7 @@ export class AttributesPackageImpl extends ecore.EPackageExt implements Attribut
         this.initEDataType(this.getCharType(), "CharType", "number", " ", true)
         this.initEDataType(this.getClassType(), "ClassType", "any", "", true)
         this.initEDataType(this.getDateType(), "DateType", "Date", "", true)
+        this.initEDataType(this.getDecimalType(), "DecimalType", "number", "0", true)
         this.initEDataType(this.getDoubleType(), "DoubleType", "number", "0", true)
         this.initEDataType(this.getEChar(), "EChar", "byte", "", true)
         this.initEDataType(this.getFloatType(), "FloatType", "number", "0", true)

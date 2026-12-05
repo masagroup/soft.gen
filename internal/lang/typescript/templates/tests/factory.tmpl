@@ -91,6 +91,18 @@ expect(factory.createFromString(eDataType, "test")).toStrictEqual("test")
 expect(() => factory.createFromString(eDataType, "x")).toThrow("the value 'x' is not a valid literal of '{{ .DataType }}'")
 {{- end }}
 
+{{/* The whitespace around a float or a double is ignored, as Java Double.valueOf and Float.valueOf trim it. */}}
+{{ define "tests/factory.createfrom.trimmed" -}}
+expect(factory.createFromString(eDataType, " 10")).toStrictEqual(10)
+expect(factory.createFromString(eDataType, "10 ")).toStrictEqual(10)
+expect(factory.createFromString(eDataType, "\t10")).toStrictEqual(10)
+{{- end }}
+
+{{/* The whitespace around an integer or a decimal is not, as Java Integer.valueOf and new BigDecimal. */}}
+{{ define "tests/factory.createfrom.untrimmed" -}}
+expect(() => factory.createFromString(eDataType, " 10")).toThrow("the value ' 10' is not a valid literal of '{{ .DataType }}'")
+{{- end }}
+
 {{ define "tests/factory.createfrom.boolean" -}}
 expect(factory.createFromString(eDataType, "true")).toStrictEqual(true)
 expect(factory.createFromString(eDataType, "FALSE")).toStrictEqual(false)
@@ -102,6 +114,7 @@ expect(factory.createFromString(eDataType, "3")).toStrictEqual(3)
 expect(factory.createFromString(eDataType, "-3")).toStrictEqual(-3)
 expect(() => factory.createFromString(eDataType, "3.5")).toThrow(Error)
 {{ include "tests/factory.createfrom.invalid" . }}
+{{ include "tests/factory.createfrom.untrimmed" . }}
 {{- end }}
 
 {{ define "tests/factory.createfrom.short" -}}
@@ -114,12 +127,21 @@ expect(() => factory.createFromString(eDataType, "32768")).toThrow(Error)
 expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
 expect(() => factory.createFromString(eDataType, "1e39")).toThrow(Error)
 {{ include "tests/factory.createfrom.invalid" . }}
+{{ include "tests/factory.createfrom.trimmed" . }}
 {{- end }}
 
 {{ define "tests/factory.createfrom.double" -}}
 expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
 expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
 {{ include "tests/factory.createfrom.invalid" . }}
+{{ include "tests/factory.createfrom.trimmed" . }}
+{{- end }}
+
+{{ define "tests/factory.createfrom.decimal" -}}
+expect(factory.createFromString(eDataType, "3.5")).toStrictEqual(3.5)
+expect(factory.createFromString(eDataType, "-Infinity")).toStrictEqual(-Infinity)
+{{ include "tests/factory.createfrom.invalid" . }}
+{{ include "tests/factory.createfrom.untrimmed" . }}
 {{- end }}
 
 {{ define "tests/factory.createfrom.byte" -}}
@@ -201,6 +223,8 @@ expect(factory.convertToString(eDataType, 3.5)).toStrictEqual("3.5")
 {{- end }}
 
 {{ define "tests/factory.convertto.double" }}{{ include "tests/factory.convertto.float" . }}{{ end }}
+
+{{ define "tests/factory.convertto.decimal" }}{{ include "tests/factory.convertto.float" . }}{{ end }}
 
 {{ define "tests/factory.convertto.byte" -}}
 expect(factory.convertToString(eDataType, 97)).toStrictEqual("97")
