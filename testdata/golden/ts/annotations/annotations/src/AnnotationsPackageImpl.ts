@@ -182,7 +182,7 @@ export class AnnotationsPackageImpl extends ecore.EPackageExt implements Annotat
         }
         {
             const eAnnotation = ecoreFactory.createEAnnotationFromContainer(
-                this.getFormat().getEEnumLiteralByName("Text")
+                this.getFormat().getEEnumLiteralByName("Text")!
             )
             eAnnotation.setSource(source)
             eAnnotation.getDetails().put("documentation", "Plain text.")
