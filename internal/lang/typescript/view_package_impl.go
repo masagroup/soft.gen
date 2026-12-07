@@ -414,8 +414,8 @@ func nestedAnnotations(nested []model.NestedAnnotation, parent string, depth int
 
 // annotatedElementGetter is the expression of the element an annotation is
 // created in (v1 getPackageGetter(EModelElement)): this for the package, the
-// literal found by name in its enum, the getter of a named element, null
-// otherwise. As in the Go language, a parameter is reached through its
+// literal found by name in its enum (non-null asserted, for strict mode), the
+// getter of a named element, null otherwise. As in the Go language, a parameter is reached through its
 // operation, where v1 got it wrong, and a nested annotation is created in its
 // parent.
 func (g *gen) annotatedElementGetter(el ecore.EModelElement, s *scope) string {
@@ -423,7 +423,7 @@ func (g *gen) annotatedElementGetter(el ecore.EModelElement, s *scope) string {
 	case ecore.EPackage:
 		return "this"
 	case ecore.EEnumLiteral:
-		return g.elementGetter(el.GetEEnum()) + `.getEEnumLiteralByName("` + el.GetName() + `")`
+		return g.elementGetter(el.GetEEnum()) + `.getEEnumLiteralByName("` + el.GetName() + `")!`
 	case ecore.EParameter:
 		op := el.GetEOperation()
 		return g.elementGetter(op) + ".getEParameters().get(" + strconv.Itoa(op.GetEParameters().IndexOf(el)) + ") as " +
